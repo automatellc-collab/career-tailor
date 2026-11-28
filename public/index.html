@@ -667,7 +667,8 @@ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.
       pie.style.setProperty("--rot", still.matches ? "0deg" : `${Math.min(progress, 0.85) * 60}deg`);
       let active = 0;
       fade.forEach((f, k) => { if (f > 0.6) active = k; });
-      labels.forEach(l => l.classList.toggle("on", +l.dataset.at === active));
+      // labels only while the pizza is at rest, so they never tilt with it
+      labels.forEach(l => l.classList.toggle("on", u === undefined && +l.dataset.at === active));
       // label colour follows the section currently behind the pizza
       const behind = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= vh * 0.54 && r.bottom > vh * 0.54; });
       pin.dataset.tone = behind && behind.dataset.bg !== "cream" ? "light" : "dark";
