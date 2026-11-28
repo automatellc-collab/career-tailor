@@ -1355,3 +1355,9 @@ html.popup-lock { overflow: hidden; }
 }
 .site-footer a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 .sb-sec[data-bg="concrete"] .sb-copy p, .sb-sec[data-bg="concrete"] .label { color: var(--ink); }
+
+/* Real job photos (Nov 2026): slab-build stages and the broom-finish tile */
+.sb-slab { aspect-ratio: 4 / 5; }
+.sb-f { object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 6px var(--paper); filter: drop-shadow(0 24px 30px rgba(34, 34, 31, 0.3)); }
+.mosaic-photo { overflow: hidden; }
+.mosaic-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
