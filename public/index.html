@@ -642,7 +642,7 @@ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.
       fade.forEach((f, k) => { if (f >= 1) top = k; });
       frames.forEach((im, k) => { im.style.opacity = k < top ? 0 : k === top ? 1 : fade[k]; });
       // the dough ball spreads out while the stretched round fades in over it
-      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + fade[1] * 0.7);
+      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + fade[1] * 0.95);
       const rect = root.getBoundingClientRect();
       const progress = clamp(-rect.top / (rect.height - vh));
       pie.style.setProperty("--rot", still.matches ? "0deg" : `${Math.min(progress, 0.85) * 60}deg`);
