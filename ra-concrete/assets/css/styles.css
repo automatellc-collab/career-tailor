@@ -1376,3 +1376,41 @@ html.popup-lock { overflow: hidden; }
 .ig-video-toggle span { width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
 .ig-video-toggle[aria-pressed="true"] span { border: 0; border-left: 12px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; width: 0; height: 0; margin-left: 4px; }
 @media (max-width: 640px) { .ig-card-caption { position: static !important; order: 10; align-self: flex-start; margin-right: 52px; } .ig-card--video { padding-top: 96px; } }
+
+/* --- Open-now status (hours from R&A's Google listing: Mon-Sat 8-7) ---- */
+.open-status { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.04em; color: var(--stone); }
+.open-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--concrete-3); }
+.open-status[data-state="open"] { color: var(--ink); }
+.open-status[data-state="open"]::before { background: #2f7a4e; box-shadow: 0 0 0 3px rgba(47, 122, 78, 0.18); }
+
+/* --- Recent jobs & reviews --------------------------------------------- */
+.proof { padding-block: clamp(64px, 9vw, 120px); background: var(--paper); }
+.jobs { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 28px; }
+.job h3 { margin: 14px 0 0; font-size: 20px; }
+.job p { margin: 6px 0 0; color: var(--stone); max-width: 40ch; }
+.job-media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--concrete-1); }
+.job-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s var(--ease); }
+.job--compare .job-before { opacity: 0; }
+.job--compare [data-showing="before"] .job-before { opacity: 1; }
+.job--compare [data-showing="before"] .job-after { opacity: 0; }
+.compare-toggle { position: absolute; left: 12px; bottom: 12px; display: flex; padding: 3px; border-radius: 999px; background: rgba(34, 34, 31, 0.78); }
+.compare-toggle button { min-height: 40px; min-width: 76px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ivory); font: 600 14px var(--f-sans); cursor: pointer; }
+.compare-toggle button[aria-pressed="true"] { background: var(--ivory); color: var(--charcoal); }
+.reviews { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 16px; }
+.reviews-score { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; padding: 22px 24px; border-radius: var(--radius); background: var(--charcoal); color: var(--ivory); text-decoration: none; }
+.reviews-num { grid-row: span 2; font-size: 52px; font-weight: 700; font-stretch: 112%; line-height: 1; }
+.reviews-stars { color: #f0b429; letter-spacing: 2px; font-size: 20px; }
+.reviews-count { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #c9c4b9; }
+.reviews-link { grid-column: 1 / -1; margin-top: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.review { margin: 0; padding: 22px 24px; border-radius: var(--radius); background: var(--ivory); border-left: 4px solid var(--oxide); }
+.review blockquote { margin: 0; }
+.review p { margin: 0; font-size: 18px; line-height: 1.45; }
+.review figcaption { margin-top: 10px; font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--stone); }
+@media (min-width: 760px) {
+  .jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reviews { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) { .reviews { grid-template-columns: 0.8fr 1fr 1fr 1fr; } }
+
+/* Spam trap for the estimate form: hidden from people, filled in by bots */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

@@ -25,7 +25,7 @@
   <link rel="icon" href="../assets/img/favicon-32.png?v=599f54cf" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=da0332b9">
   <link rel="preload" href="../assets/fonts/archivo-var.woff2?v=0316d5d0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=185c3c30">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=8b90ecbf">
 
   <link rel="alternate" hreflang="en" href="https://raconcreteatl.com/">
   <link rel="alternate" hreflang="es" href="https://raconcreteatl.com/es/">
@@ -144,6 +144,7 @@
             </a>
             <a class="btn btn--dark" href="tel:+14703920670"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5h3.6l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.3 6.3l1.5-2.3 4.6 1.8v3.6a2 2 0 0 1-2 2A17.5 17.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Llame al (470) 392-0670</a>
           </div>
+          <p class="open-status" data-open-status hidden></p>
           <p class="lang-note"><span>Hablamos español.</span> ¿Prefiere mandar un mensaje? <a href="sms:+14703920670">Envíenos fotos de su proyecto</a>.</p>
           <ul class="hero-services" aria-label="Servicios">
             <li>Entradas de autos</li>
@@ -357,6 +358,62 @@
     </section>
 
     <!-- ============================ ESTIMATE ============================ -->
+    <section class="proof" id="reviews" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">Trabajos recientes y reseñas</span>
+          <h2 id="proof-title">Trabajos reales. Reseñas reales.</h2>
+        </div>
+
+        <ul class="jobs reveal">
+          <li class="job job--compare">
+            <div class="job-media" data-compare>
+              <img class="job-before" src="../assets/img/before-patio-steel.jpg?v=4f162d4e" alt="Amarrando el acero de refuerzo dentro de cimbras curvas para un patio trasero" width="900" height="1125" loading="lazy" decoding="async">
+              <img class="job-after" src="../assets/img/after-patio-finished.jpg?v=4940abe8" alt="El mismo patio terminado: acabado escobillado, orilla curva limpia y juntas de control" width="900" height="1125" loading="lazy" decoding="async">
+              <div class="compare-toggle" role="group" aria-label="Mostrar antes o después">
+                <button type="button" data-show="before" aria-pressed="false">Antes</button>
+                <button type="button" data-show="after" aria-pressed="true">Después</button>
+              </div>
+            </div>
+            <h3>Patio trasero curvo</h3>
+            <p>Acero amarrado dentro de cimbras curvas y después un acabado escobillado con juntas de control.</p>
+            <span class="confirm">El dueño debe confirmar que ambas fotos son del mismo patio</span>
+          </li>
+          <li class="job">
+            <div class="job-media"><img src="../assets/img/job-slab-trowel.jpg?v=9d11ceb8" alt="Un trabajador de R&amp;A allanando con máquina una losa grande nueva" width="720" height="900" loading="lazy" decoding="async"></div>
+            <h3>Losa grande, allanada a máquina</h3>
+            <p>Un colado amplio terminado con allanadora para una superficie lisa y pareja.</p>
+          </li>
+          <li class="job">
+            <div class="job-media"><img src="../assets/img/job-rome-finish.jpg?v=750bc6a6" alt="Terminando una losa nueva en Rome, Georgia" width="720" height="900" loading="lazy" decoding="async"></div>
+            <h3>Losa en Rome, GA</h3>
+            <p>Cimbras, base de grava, barrera de vapor y acero; después el colado y el acabado, en dos días.</p>
+          </li>
+        </ul>
+
+        <div class="reviews reveal">
+          <a class="reviews-score" href="https://www.google.com/maps?cid=15862467050837583042" target="_blank" rel="noopener">
+            <span class="reviews-num">5.0</span>
+            <span class="reviews-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="reviews-count">4 reseñas en Google</span>
+            <span class="reviews-link">Léalas en Google<span class="visually-hidden"> (se abre en otra pestaña)</span></span>
+          </a>
+          <figure class="review">
+            <blockquote><p>&ldquo;Highly recommend does great work very professional and will do anything needed to get the job done correctly and for longevity&rdquo;</p></blockquote>
+            <figcaption>Colby K. &middot; reseña en Google (en inglés)</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>&ldquo;amazing work i am very satisfied by the way my experience with r&amp;a concrete went, great communication and work would definitely recommend.&rdquo;</p></blockquote>
+            <figcaption>Tony S. &middot; reseña en Google (en inglés)</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>&ldquo;Very reliable and very good work&rdquo;</p></blockquote>
+            <figcaption>Rosa Maria S. &middot; reseña en Google (en inglés)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="estimate on-dark" id="estimate" aria-labelledby="estimate-title">
       <div class="wrap">
         <div class="estimate-aside">
@@ -384,6 +441,7 @@
           <p class="form-note" id="form-note">Al enviar se abre su correo electrónico con sus datos ya escritos para R&amp;A. Presione enviar ahí para entregarlo.</p>
           <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
           <form id="estimate-form" novalidate>
+            <div class="hp" aria-hidden="true"><label>Deje este campo vacío <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
             <input type="hidden" name="language" value="es">
             <div class="form-grid">
               <div class="field">
@@ -787,6 +845,6 @@
     </div>
   </div>
 
-  <script src="../assets/js/main.js?v=73944a5c" defer></script>
+  <script src="../assets/js/main.js?v=de6992c8" defer></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
   <link rel="icon" href="assets/img/favicon-32.png?v=599f54cf" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=da0332b9">
   <link rel="preload" href="assets/fonts/archivo-var.woff2?v=0316d5d0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=185c3c30">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8b90ecbf">
 
   <link rel="alternate" hreflang="es" href="https://raconcreteatl.com/es/">
   <link rel="alternate" hreflang="en" href="https://raconcreteatl.com/">
@@ -149,6 +149,7 @@
             </a>
             <a class="btn btn--dark" href="tel:+14703920670"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5h3.6l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.3 6.3l1.5-2.3 4.6 1.8v3.6a2 2 0 0 1-2 2A17.5 17.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Call (470) 392-0670</a>
           </div>
+          <p class="open-status" data-open-status hidden></p>
           <p class="lang-note"><span lang="es">Se habla español.</span> Prefer to text? <a href="sms:+14703920670">Send us photos of your project</a>.</p>
           <ul class="hero-services" aria-label="Services">
             <li>Driveways</li>
@@ -362,6 +363,62 @@
     </section>
 
     <!-- ============================ ESTIMATE ============================ -->
+    <section class="proof" id="reviews" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">Recent jobs &amp; reviews</span>
+          <h2 id="proof-title">Real jobs. Real reviews.</h2>
+        </div>
+
+        <ul class="jobs reveal">
+          <li class="job job--compare">
+            <div class="job-media" data-compare>
+              <img class="job-before" src="assets/img/before-patio-steel.jpg?v=4f162d4e" alt="Steel reinforcement being tied inside curved forms for a backyard patio" width="900" height="1125" loading="lazy" decoding="async">
+              <img class="job-after" src="assets/img/after-patio-finished.jpg?v=4940abe8" alt="The same patio finished: broom finish, clean curved edge and control joints" width="900" height="1125" loading="lazy" decoding="async">
+              <div class="compare-toggle" role="group" aria-label="Show before or after">
+                <button type="button" data-show="before" aria-pressed="false">Before</button>
+                <button type="button" data-show="after" aria-pressed="true">After</button>
+              </div>
+            </div>
+            <h3>Curved backyard patio</h3>
+            <p>Steel tied inside curved forms, then a broom finish with control joints.</p>
+            <span class="confirm">Owner to confirm both photos are the same patio</span>
+          </li>
+          <li class="job">
+            <div class="job-media"><img src="assets/img/job-slab-trowel.jpg?v=9d11ceb8" alt="An R&amp;A crew member power-troweling a large new slab" width="720" height="900" loading="lazy" decoding="async"></div>
+            <h3>Large slab, power-troweled</h3>
+            <p>A wide pour finished with a riding trowel for a smooth, even surface.</p>
+          </li>
+          <li class="job">
+            <div class="job-media"><img src="assets/img/job-rome-finish.jpg?v=750bc6a6" alt="Finishing a new slab in Rome, Georgia" width="720" height="900" loading="lazy" decoding="async"></div>
+            <h3>Slab in Rome, GA</h3>
+            <p>Forms, gravel base, vapor barrier and steel, then the pour and finish over two days.</p>
+          </li>
+        </ul>
+
+        <div class="reviews reveal">
+          <a class="reviews-score" href="https://www.google.com/maps?cid=15862467050837583042" target="_blank" rel="noopener">
+            <span class="reviews-num">5.0</span>
+            <span class="reviews-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="reviews-count">4 Google reviews</span>
+            <span class="reviews-link">Read them on Google<span class="visually-hidden"> (opens in a new tab)</span></span>
+          </a>
+          <figure class="review">
+            <blockquote><p>&ldquo;Highly recommend does great work very professional and will do anything needed to get the job done correctly and for longevity&rdquo;</p></blockquote>
+            <figcaption>Colby K. &middot; Google review</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>&ldquo;amazing work i am very satisfied by the way my experience with r&amp;a concrete went, great communication and work would definitely recommend.&rdquo;</p></blockquote>
+            <figcaption>Tony S. &middot; Google review</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>&ldquo;Very reliable and very good work&rdquo;</p></blockquote>
+            <figcaption>Rosa Maria S. &middot; Google review</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="estimate on-dark" id="estimate" aria-labelledby="estimate-title">
       <div class="wrap">
         <div class="estimate-aside">
@@ -389,6 +446,7 @@
           <p class="form-note" id="form-note">Sending opens your email app with your details filled in, addressed to R&amp;A. Press send there to deliver it.</p>
           <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
           <form id="estimate-form" novalidate>
+            <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
             <input type="hidden" name="language" value="en">
             <div class="form-grid">
               <div class="field">
@@ -792,6 +850,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=73944a5c" defer></script>
+  <script src="assets/js/main.js?v=de6992c8" defer></script>
 </body>
 </html>

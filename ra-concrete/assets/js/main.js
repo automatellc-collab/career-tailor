@@ -479,3 +479,47 @@
     });
   }, { threshold: 0.25 }).observe(v);
 })();
+
+/* Open-now status next to the hero buttons, in Atlanta time.
+   Hours from R&A's Google Business Profile: Mon-Sat 8 AM-7 PM, closed Sunday. Update both here if they change. */
+(function () {
+  var el = document.querySelector("[data-open-status]");
+  if (!el || !window.Intl) return;
+  var es = document.documentElement.lang === "es";
+  var OPEN = 8, CLOSE = 19; // 24h clock
+  var DAYS = es ? ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"] : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function render() {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    var get = function (t) { var p = parts.filter(function (x) { return x.type === t; })[0]; return p ? p.value : ""; };
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    var h = parseInt(get("hour"), 10) % 24, m = parseInt(get("minute"), 10);
+    var mins = h * 60 + m, openDay = day !== 0;
+    var isOpen = openDay && mins >= OPEN * 60 && mins < CLOSE * 60;
+    var text;
+    if (isOpen) text = es ? "Abierto ahora · hasta las 7 PM" : "Open now · until 7 PM";
+    else {
+      var next = day, sameDay = openDay && mins < OPEN * 60;
+      if (!sameDay) { next = (day + 1) % 7; if (next === 0) next = 1; }
+      var when = sameDay ? (es ? "hoy" : "today") : (next === (day + 1) % 7 ? (es ? "mañana" : "tomorrow") : DAYS[next]);
+      text = es ? "Cerrado ahora · abre " + when + " a las 8 AM" : "Closed now · opens " + when + " at 8 AM";
+    }
+    el.textContent = text;
+    el.dataset.state = isOpen ? "open" : "closed";
+    el.hidden = false;
+  }
+  render();
+  setInterval(render, 60000);
+})();
+
+/* Before / after toggle on the curved-patio job card */
+(function () {
+  [].slice.call(document.querySelectorAll("[data-compare]")).forEach(function (box) {
+    var buttons = [].slice.call(box.querySelectorAll("[data-show]"));
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        box.dataset.showing = b.dataset.show;
+        buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+  });
+})();
