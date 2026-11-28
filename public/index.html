@@ -242,6 +242,56 @@ footer{background:var(--red);color:#fff;padding:3rem 0 6rem}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+/* ===== JJ's pie-build scroll section (drop-in) ===== */
+.piebuild { position: relative; height: 640vh; }
+.pb-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; background: var(--cream); transition: background-color .5s ease; }
+.pb-stage[data-bg="red"] { background: var(--red); color: var(--paper); }
+.pb-stage[data-bg="ink"] { background: var(--ink); color: var(--paper); }
+.pb-inner { width: min(1200px, 100%); margin: 0 auto; padding: 72px 20px 24px; display: grid; grid-template-rows: auto 1fr; gap: 8px; box-sizing: border-box; }
+.pb-copy { position: relative; min-height: 250px; }
+.pb-step { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.pb-step.on { opacity: 1; transform: none; pointer-events: auto; }
+.pb-step .pb-kicker { font: 26px/1 var(--script); color: var(--red); margin: 0 0 6px; opacity: 1; }
+.pb-stage[data-bg="red"] .pb-step .pb-kicker, .pb-stage[data-bg="ink"] .pb-step .pb-kicker { color: var(--mustard); }
+.pb-step h2 { font: 400 clamp(40px, 7vw, 84px)/.95 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .005em; max-width: 12ch; color: inherit; }
+.pb-step p { margin: 10px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.5; color: inherit; opacity: .85; }
+.pb-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 16px; border-radius: 999px; background: var(--red); color: #fff; font: 700 16px var(--body); text-decoration: none; }
+.pb-cta:hover { background: var(--red-deep); }
+.pb-price { display: block; margin-top: 8px; font: 22px var(--script); color: var(--mustard); }
+
+.pb-pie { position: relative; align-self: center; justify-self: center; width: min(80vw, 48vh, 560px); aspect-ratio: 1; }
+.pb-pie img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; will-change: opacity, transform; transform: rotate(var(--rot, 0deg)) scale(var(--s, 1)); filter: drop-shadow(0 24px 30px rgba(30,25,21,.28)); }
+.pb-pie img.base { opacity: 1; }
+.pb-label { position: absolute; font: 600 13px/1.2 var(--body); white-space: nowrap; display: flex; align-items: center; gap: 8px; opacity: 0; transition: opacity .3s ease; }
+.pb-label::before { content: ""; width: 34px; height: 1.5px; background: currentColor; }
+.pb-label.right { flex-direction: row-reverse; }
+.pb-label.on { opacity: .9; }
+
+.pb-dots { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); display: grid; gap: 8px; }
+.pb-dots i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .25; transition: opacity .2s, transform .2s; }
+.pb-dots i.on { opacity: 1; transform: scale(1.3); }
+
+@media (min-width: 900px) {
+  .pb-inner { grid-template-columns: 1fr 1.1fr; grid-template-rows: 1fr; align-items: center; padding-top: 24px; }
+  .pb-copy { min-height: 320px; }
+  .pb-step { top: 50%; transform: translateY(calc(-50% + 14px)); }
+  .pb-step.on { transform: translateY(-50%); }
+  .pb-pie { width: min(44vw, 74vh, 620px); }
+  .pb-label { font-size: 14px; }
+  .pb-price { display: inline-block; margin: 0 0 0 12px; }
+}
+
+/* Reduced motion: no scroll scrubbing, show the steps as a simple list */
+@media (prefers-reduced-motion: reduce) {
+  .piebuild { height: auto; }
+  .pb-stage { position: static; height: auto; }
+  .pb-copy { min-height: 0; }
+  .pb-step { position: static; opacity: 1; transform: none; margin-bottom: 28px; }
+  .pb-pie img { opacity: 0 !important; }
+  .pb-pie img.last { opacity: 1 !important; }
+  .pb-dots, .pb-label { display: none; }
+}
+.piebuild{padding:0}
 </style>
 </head>
 <body>
@@ -297,6 +347,39 @@ footer{background:var(--red);color:#fff;padding:3rem 0 6rem}
     <div><h2>Delivery</h2><p>All day · $15 minimum<br>$3 delivery fee</p></div>
   </div>
 </div>
+
+<!-- How a JJ's pie gets built: scroll animation -->
+<section class="piebuild" id="how-its-made" aria-labelledby="pb-title">
+  <div class="pb-stage" data-bg="cream">
+    <div class="pb-inner">
+      <div class="pb-copy">
+        <h2 id="pb-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">How a JJ's pie gets built</h2>
+        <div class="pb-step on" data-bg="cream"><p class="pb-kicker">Step one</p><h2>Every pie starts as a ball of dough.</h2><p>Keep scrolling and watch a JJ's pie come together.</p></div>
+        <div class="pb-step" data-bg="red"><p class="pb-kicker">Step two</p><h2>Hand-tossed. New York thin.</h2><p>Stretched wide, with a rim that puffs up in the oven.</p></div>
+        <div class="pb-step" data-bg="red"><p class="pb-kicker">Step three</p><h2>Red sauce, edge to edge.</h2><p>Spread thin so every slice folds the way it should.</p></div>
+        <div class="pb-step" data-bg="cream"><p class="pb-kicker">Step four</p><h2>Then the mozz.</h2><p>A full layer of mozzarella, right to the crust.</p></div>
+        <div class="pb-step" data-bg="cream"><p class="pb-kicker">Step five</p><h2>Half veggie. Half pepperoni.</h2><p>Or go all in on one side. Your pie, your call.</p></div>
+        <div class="pb-step" data-bg="ink"><p class="pb-kicker">Hot out of the oven</p><h2>Your next great pizza.</h2><p>Pickup, delivery or a slice at the counter on Roswell Rd.</p>
+          <a class="pb-cta" href="tel:+17705097794">Call to order (770) 509-7794</a><span class="pb-price">Cheese slice $3.75</span></div>
+      </div>
+      <div class="pb-pie" aria-hidden="true">
+        <img class="base" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201142_28390414-df1a-4e00-be1d-63f69392ce41.png" alt="">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201042_454e636b-29d0-4389-917d-e8553644b6df.png" alt="">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201140_9b5568a6-001e-4e2d-b051-cc637aebcbc0.png" alt="">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201241_3f52d70a-c04d-4681-8115-206d6135bea2.png" alt="">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201348_2d506eb3-ee3f-4cbd-b9a0-f3a61b1da099.png" alt="">
+        <img class="last" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201440_64891452-676b-4ae4-b366-f18f6ab3671b.png" alt="">
+        <span class="pb-label right" data-at="1" style="right:-4%;top:22%;transform:translateX(100%)">Hand-stretched</span>
+        <span class="pb-label right" data-at="1" style="right:-4%;top:70%;transform:translateX(100%)">Puffy rim</span>
+        <span class="pb-label right" data-at="2" style="right:-4%;top:34%;transform:translateX(100%)">Tomato sauce</span>
+        <span class="pb-label right" data-at="3" style="right:-4%;top:26%;transform:translateX(100%)">Mozzarella</span>
+        <span class="pb-label right" data-at="4" style="right:-4%;top:24%;transform:translateX(100%)">Peppers, onion, olives</span>
+        <span class="pb-label right" data-at="4" style="right:-4%;top:64%;transform:translateX(100%)">Pepperoni</span>
+      </div>
+    </div>
+    <div class="pb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
 
 <section class="lunch" id="specials">
   <div class="wrap">
@@ -546,6 +629,55 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 /* ---------- reveal on scroll ---------- */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+</script>
+<script>
+{
+  const sec = document.querySelector(".piebuild");
+  const stage = sec.querySelector(".pb-stage");
+  const imgs = [...sec.querySelectorAll(".pb-pie img")];
+  const steps = [...sec.querySelectorAll(".pb-step")];
+  const dots = [...sec.querySelectorAll(".pb-dots i")];
+  const labels = [...sec.querySelectorAll(".pb-label")];
+  const pie = sec.querySelector(".pb-pie");
+  const N = imgs.length;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 899px)");
+  let ticking = false, current = -1;
+
+  function update() {
+    ticking = false;
+    if (reduce.matches) return;
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    const s = p * (N - 1);                    // 0 .. 5, continuous
+    const i = Math.floor(s), t = s - i;
+    // crossfade: frame i fully on, frame i+1 fades in over the second half of each step
+    const fade = Math.min(1, Math.max(0, (t - 0.45) / 0.35));
+    imgs.forEach((im, k) => {
+      let o = k < i ? 0 : k === i ? 1 : k === i + 1 ? fade : 0;
+      if (k === 0) o = i === 0 ? 1 : 0;   // dough ball stays under the stretched frame while it fades in
+      im.style.opacity = o;
+    });
+    // dough ball grows into the stretched round
+    const grow = i === 0 ? 1 + fade * 0.25 : 1;
+    imgs[0].style.setProperty("--s", grow);
+    // slow spin for life, stops on the finished pie
+    pie.style.setProperty("--rot", `${Math.min(s, N - 1.2) * 9}deg`);
+    const active = Math.min(N - 1, Math.round(s - 0.1));
+    if (active !== current) {
+      current = active;
+      steps.forEach((el, k) => el.classList.toggle("on", k === active));
+      dots.forEach((el, k) => el.classList.toggle("on", k === active));
+      labels.forEach(el => el.classList.toggle("on", !narrow.matches && +el.dataset.at === active));
+      stage.dataset.bg = steps[active].dataset.bg;
+    }
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+}
 </script>
 </body>
 </html>
