@@ -1341,3 +1341,17 @@ html.popup-lock { overflow: hidden; }
   .sb-copy > * { max-width: 44% !important; }
   .sb-slab { left: 72%; top: 54%; width: min(38vw, 64vh, 560px); }
 }
+
+/* --- Small-phone fixes (found with Playwright at 390px) -------------------
+   1. The header was 36px wider than a 390px screen, pushing the menu button off-screen.
+   2. Footer and contact links were 16-28px tall; give them a 44px touch area without changing the look.
+   3. Slab-build text on the concrete-colored sections needed a little more contrast. */
+@media (max-width: 420px) {
+  .site-header .header-tools { gap: 6px; }
+  .site-header .wrap { gap: 10px; }
+  .site-header .brand-mark { height: 38px; }
+  .site-header .brand-word b { font-size: 24px; }
+  .site-header .brand-word i { font-size: 12px; letter-spacing: 0.1em; }
+}
+.site-footer a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.sb-sec[data-bg="concrete"] .sb-copy p, .sb-sec[data-bg="concrete"] .label { color: var(--ink); }
