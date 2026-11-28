@@ -640,9 +640,11 @@ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.
       if (still.matches) fade.forEach((f, k) => { fade[k] = f >= 0.5 ? 1 : 0; });
       let top = 0;
       fade.forEach((f, k) => { if (f >= 1) top = k; });
-      frames.forEach((im, k) => { im.style.opacity = k < top ? 0 : k === top ? 1 : fade[k]; });
+      // step 2 snaps in fast over a ball that has already grown to full size, so no background shows through
+      const op = fade.map((f, k) => k === 1 ? clamp((f - 0.55) / 0.15) : f);
+      frames.forEach((im, k) => { im.style.opacity = k < top ? 0 : k === top ? 1 : op[k]; });
       // the dough ball spreads out while the stretched round fades in over it
-      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + fade[1] * 0.6);
+      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + clamp(fade[1] / 0.55) * 0.75);
       const rect = root.getBoundingClientRect();
       const progress = clamp(-rect.top / (rect.height - vh));
       pie.style.setProperty("--rot", still.matches ? "0deg" : `${Math.min(progress, 0.85) * 60}deg`);
