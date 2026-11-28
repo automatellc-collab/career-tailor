@@ -452,3 +452,30 @@
   window.addEventListener("resize", queue);
   update();
 })();
+
+/* Job video behind the Instagram card: plays muted while on screen, never with reduced motion, and can be paused. */
+(function () {
+  var v = document.querySelector(".ig-card-video");
+  var btn = document.querySelector(".ig-video-toggle");
+  if (!v || !btn) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // poster only
+  var paused = false;
+  btn.hidden = false;
+  function setLabel() {
+    btn.setAttribute("aria-pressed", paused ? "true" : "false");
+    var es = document.documentElement.lang === "es";
+    btn.setAttribute("aria-label", paused ? (es ? "Reproducir el video del trabajo" : "Play the job video") : (es ? "Pausar el video del trabajo" : "Pause the job video"));
+  }
+  setLabel();
+  btn.addEventListener("click", function () {
+    paused = !paused; setLabel();
+    if (paused) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  if (!("IntersectionObserver" in window)) { v.preload = "auto"; v.play(); return; }
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && !paused) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 }).observe(v);
+})();

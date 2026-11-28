@@ -375,8 +375,8 @@ PAIRS = [
      '<h3>Estampado y de color</h3>'),
     ('<h3>Pavers</h3>',
      '<h3>Adoquines</h3>'),
-    ('The broom-finish photo is an R&amp;A project. The stamped and paver tiles are illustrations.',
-     'La foto del acabado escobillado es un proyecto de R&amp;A. Los mosaicos de estampado y adoquines son ilustraciones.'),
+    ('The broom-finish photo is an R&amp;A project. The stamped and paver images are AI illustrations of those finishes, not R&amp;A jobs.',
+     'La foto del acabado escobillado es un proyecto de R&amp;A. Las imágenes de estampado y adoquines son ilustraciones hechas con IA, no trabajos de R&amp;A.'),
     ('<p class="why-ask">Ask us how each one applies to your project: <a',
      '<p class="why-ask">Pregúntenos cómo aplica cada uno a su proyecto: <a'),
     # How a slab is built (scroll section)
@@ -416,4 +416,17 @@ PAIRS = [
      '<a class="sb-phone" href="tel:+14703920670">Llame al (470) 392-0670</a>'),
     ('alt="Curved broom-finish patio with control joints, poured by R&amp;A"',
      'alt="Patio curvo con acabado escobillado y juntas de control, colado por R&amp;A"'),
+    ('<span class="mosaic-badge">Illustration</span>',
+     '<span class="mosaic-badge">Ilustración</span>'),
+    ('alt="Illustration of stamped and colored concrete in a slate pattern"',
+     'alt="Ilustración de concreto estampado y coloreado con patrón de pizarra"'),
+    ('alt="Illustration of a herringbone paver patio with a border"',
+     'alt="Ilustración de un patio de adoquines en espiga con borde"'),
+    ('<span class="ig-card-caption">One R&amp;A slab, start to finish &middot; Rome, GA</span>',
+     '<span class="ig-card-caption">Una losa de R&amp;A, de principio a fin &middot; Rome, GA</span>'),
+    ('aria-label="Pause the job video"',
+     'aria-label="Pausar el video del trabajo"'),
+    # the Spanish page lives in /es/, and the build only rewrites src/href paths
+    ('poster="assets/img/job-start-to-finish-poster.jpg',
+     'poster="../assets/img/job-start-to-finish-poster.jpg'),
 ]
