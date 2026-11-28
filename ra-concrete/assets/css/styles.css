@@ -1330,6 +1330,7 @@ html.popup-lock { overflow: hidden; }
 .sb-sec[data-bg="charcoal"] { background: var(--charcoal); color: var(--ivory); }
 .sb-copy h2 { margin: 10px 0 0; font-size: clamp(32px, 5.2vw, 64px); line-height: 1.02; max-width: 14ch; }
 .sb-copy p { margin: 12px 0 0; max-width: 40ch; color: var(--stone); }
+.sb-sec.on-dark .sb-copy h2 { color: var(--ivory); }
 .sb-sec.on-dark .sb-copy p { color: #c9c4b9; }
 .sb-sec.on-dark .label { color: var(--oxide-light); }
 .sb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px !important; }
