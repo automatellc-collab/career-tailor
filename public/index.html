@@ -245,7 +245,8 @@ footer{background:var(--red);color:#fff;padding:3rem 0 6rem}
 /* ===== How a JJ's pie gets built: page sections scroll behind a pinned pizza ===== */
 .pj { position: relative; }
 .pj-pin { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; z-index: 4; pointer-events: none; overflow: clip; }
-.pj-pie { position: absolute; left: 50%; top: 68%; width: min(80vw, 40svh, 520px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.pj-pin { perspective: 1100px; }
+.pj-pie { position: absolute; left: 50%; top: 68%; width: min(80vw, 40svh, 520px); aspect-ratio: 1; transform: translate(-50%, -50%) translateY(var(--dy, 0px)) rotateX(var(--tilt, 0deg)) scale(var(--ps, 1)); transform-origin: 50% 60%; will-change: transform; }
 .pj-f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: rotate(var(--rot, 0deg)) scale(var(--s, 1)); will-change: opacity, transform; filter: drop-shadow(0 24px 30px rgba(30,25,21,.3)); }
 .pj-f[data-f="0"] { opacity: 1; }
 .pj-label { display: none; position: absolute; left: calc(100% + 12px); font: 600 14px/1.2 var(--body); white-space: nowrap; align-items: center; gap: 8px; opacity: 0; transition: opacity .3s ease; color: var(--ink); }
@@ -641,10 +642,26 @@ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.
       let top = 0;
       fade.forEach((f, k) => { if (f >= 1) top = k; });
       // step 2 snaps in fast over a ball that has already grown to full size, so no background shows through
-      const op = fade.map((f, k) => k === 1 ? clamp((f - 0.55) / 0.15) : f);
+      // next layer swaps in mid-drop, so the change hides inside the motion
+      const op = fade.map(f => clamp((f - 0.45) / 0.2));
       frames.forEach((im, k) => { im.style.opacity = k < top ? 0 : k === top ? 1 : op[k]; });
       // the dough ball spreads out while the stretched round fades in over it
-      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + clamp(fade[1] / 0.55) * 0.75);
+      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + clamp(fade[1] / 0.45) * 0.75);
+      // falling motion for whichever step is changing: lift and tip back, drop with gravity, small bounce on landing
+      let dy = 0, tilt = 0, ps = 1;
+      const u = fade.find((f, k) => k > 0 && f > 0 && f < 1);
+      if (u !== undefined && !still.matches) {
+        const small = innerWidth < 900;
+        const L = vh * (small ? 0.04 : 0.07), D = vh * (small ? 0.02 : 0.035), T = small ? 24 : 38;
+        if (u < 0.3) { const v = u / 0.3; dy = -L * (1 - (1 - v) * (1 - v)); }
+        else if (u < 0.75) { const v = (u - 0.3) / 0.45; dy = -L + (L + D) * v * v; }
+        else { const v = (u - 0.75) / 0.25; dy = D * Math.cos(Math.PI * v * 1.5) * (1 - v); }
+        tilt = Math.sin(Math.PI * Math.min(1, u / 0.8)) * T;
+        ps = 1 - 0.06 * Math.sin(Math.PI * u);
+      }
+      pie.style.setProperty("--dy", dy.toFixed(1) + "px");
+      pie.style.setProperty("--tilt", tilt.toFixed(1) + "deg");
+      pie.style.setProperty("--ps", ps.toFixed(3));
       const rect = root.getBoundingClientRect();
       const progress = clamp(-rect.top / (rect.height - vh));
       pie.style.setProperty("--rot", still.matches ? "0deg" : `${Math.min(progress, 0.85) * 60}deg`);
