@@ -1315,3 +1315,28 @@ html.popup-lock { overflow: hidden; }
   border: 1px solid var(--line-strong); border-radius: var(--radius);
   padding: 6px 12px;
 }
+
+/* --- How a slab is built: sections scroll behind a pinned slab ---------- */
+.sb { position: relative; display: grid; }
+.sb-pin, .sb-secs { grid-area: 1 / 1; min-width: 0; }
+/* the pin shares the grid cell with the sections, so it lets go exactly when the last one ends */
+.sb-pin { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; z-index: 3; pointer-events: none; overflow: clip; perspective: 1100px; }
+.sb-slab { position: absolute; left: 50%; top: 66%; width: min(78vw, 40svh, 520px); aspect-ratio: 1; transform: translate(-50%, -50%) translateY(var(--dy, 0px)) rotateX(var(--tilt, 0deg)) scale(var(--ps, 1)); transform-origin: 50% 60%; will-change: transform; }
+.sb-f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; filter: drop-shadow(0 22px 26px rgba(34, 34, 31, 0.28)); }
+.sb-f[data-f="0"] { opacity: 1; }
+.sb-note { position: absolute; right: var(--gutter); bottom: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); }
+.sb-sec { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-start; padding-top: calc(var(--header-h) + 28px); box-sizing: border-box; background: var(--ivory); }
+.sb-sec[data-bg="concrete"] { background: var(--concrete-1); }
+.sb-sec[data-bg="charcoal"] { background: var(--charcoal); color: var(--ivory); }
+.sb-copy h2 { margin: 10px 0 0; font-size: clamp(32px, 5.2vw, 64px); line-height: 1.02; max-width: 14ch; }
+.sb-copy p { margin: 12px 0 0; max-width: 40ch; color: var(--stone); }
+.sb-sec.on-dark .sb-copy p { color: #c9c4b9; }
+.sb-sec.on-dark .label { color: var(--oxide-light); }
+.sb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px !important; }
+.sb-actions a { pointer-events: auto; }
+.sb-phone { color: var(--ivory); font-weight: 600; }
+@media (min-width: 900px) {
+  .sb-sec { align-items: center; padding-top: var(--header-h); }
+  .sb-copy > * { max-width: 44% !important; }
+  .sb-slab { left: 72%; top: 54%; width: min(38vw, 64vh, 560px); }
+}

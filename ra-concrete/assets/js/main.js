@@ -413,3 +413,42 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* How a slab is built: each section that scrolls up under the pinned slab adds the next layer.
+   Between layers the slab lifts, tips back, drops and lands with a small bounce. */
+(function () {
+  var root = document.querySelector(".sb");
+  if (!root) return;
+  var slab = root.querySelector(".sb-slab");
+  var frames = [].slice.call(root.querySelectorAll(".sb-f"));
+  var secs = [].slice.call(root.querySelectorAll(".sb-sec"));
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var queued = false;
+  function clamp(v) { return Math.min(1, Math.max(0, v)); }
+  function update() {
+    queued = false;
+    var vh = window.innerHeight;
+    var fade = secs.map(function (s, k) { return k === 0 ? 1 : clamp((vh * 0.78 - s.getBoundingClientRect().top) / (vh * 0.48)); });
+    if (still.matches) fade = fade.map(function (f) { return f >= 0.5 ? 1 : 0; });
+    var top = 0, moving = -1;
+    fade.forEach(function (f, k) { if (f >= 1) top = k; if (k > 0 && f > 0 && f < 1 && moving < 0) moving = k; });
+    frames.forEach(function (im, k) { im.style.opacity = k < top ? 0 : k === top ? 1 : clamp((fade[k] - 0.45) / 0.2); });
+    var dy = 0, tilt = 0, ps = 1;
+    if (moving > 0 && !still.matches) {
+      var u = fade[moving], small = window.innerWidth < 900;
+      var L = vh * (small ? 0.04 : 0.07), D = vh * (small ? 0.02 : 0.035), T = small ? 24 : 36, v;
+      if (u < 0.3) { v = u / 0.3; dy = -L * (1 - (1 - v) * (1 - v)); }
+      else if (u < 0.75) { v = (u - 0.3) / 0.45; dy = -L + (L + D) * v * v; }
+      else { v = (u - 0.75) / 0.25; dy = D * Math.cos(Math.PI * v * 1.5) * (1 - v); }
+      tilt = Math.sin(Math.PI * Math.min(1, u / 0.8)) * T;
+      ps = 1 - 0.05 * Math.sin(Math.PI * u);
+    }
+    slab.style.setProperty("--dy", dy.toFixed(1) + "px");
+    slab.style.setProperty("--tilt", tilt.toFixed(1) + "deg");
+    slab.style.setProperty("--ps", ps.toFixed(3));
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+})();
