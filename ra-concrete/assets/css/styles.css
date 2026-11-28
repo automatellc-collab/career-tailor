@@ -1394,7 +1394,7 @@ html.popup-lock { overflow: hidden; }
 .job--compare [data-showing="before"] .job-before { opacity: 1; }
 .job--compare [data-showing="before"] .job-after { opacity: 0; }
 .compare-toggle { position: absolute; left: 12px; bottom: 12px; display: flex; padding: 3px; border-radius: 999px; background: rgba(34, 34, 31, 0.78); }
-.compare-toggle button { min-height: 40px; min-width: 76px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ivory); font: 600 14px var(--f-sans); cursor: pointer; }
+.compare-toggle button { min-height: 44px; min-width: 76px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ivory); font: 600 14px var(--f-sans); cursor: pointer; }
 .compare-toggle button[aria-pressed="true"] { background: var(--ivory); color: var(--charcoal); }
 .reviews { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 16px; }
 .reviews-score { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; padding: 22px 24px; border-radius: var(--radius); background: var(--charcoal); color: var(--ivory); text-decoration: none; }
