@@ -333,7 +333,7 @@ footer{background:var(--red);color:#fff;padding:3rem 0 6rem}
 <div class="pj" id="how-its-made">
   <div class="pj-pin" aria-hidden="true">
     <div class="pj-pie">
-      <img class="pj-f" data-f="0" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201142_28390414-df1a-4e00-be1d-63f69392ce41.png" alt="">
+      <img class="pj-f" data-f="0" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_203251_b423b582-ddb8-42cb-aafe-f551e45f072c.png" alt="">
       <img class="pj-f" data-f="1" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201042_454e636b-29d0-4389-917d-e8553644b6df.png" alt="">
       <img class="pj-f" data-f="2" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201140_9b5568a6-001e-4e2d-b051-cc637aebcbc0.png" alt="">
       <img class="pj-f" data-f="3" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/hf_20261128_201241_3f52d70a-c04d-4681-8115-206d6135bea2.png" alt="">
@@ -642,7 +642,7 @@ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.
       fade.forEach((f, k) => { if (f >= 1) top = k; });
       frames.forEach((im, k) => { im.style.opacity = k < top ? 0 : k === top ? 1 : fade[k]; });
       // the dough ball spreads out while the stretched round fades in over it
-      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + fade[1] * 0.95);
+      frames[0].style.setProperty("--s", still.matches ? 1 : 1 + fade[1] * 0.6);
       const rect = root.getBoundingClientRect();
       const progress = clamp(-rect.top / (rect.height - vh));
       pie.style.setProperty("--rot", still.matches ? "0deg" : `${Math.min(progress, 0.85) * 60}deg`);
