@@ -3,169 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mr. Bill's Package Store · Beer, Wine &amp; Spirits on South Cobb Drive, Smyrna, GA</title>
+<title>Mr. Bill's Package Store · Beer, wine &amp; spirits on South Cobb Drive, Smyrna</title>
 <meta name="description" content="Mr. Bill's Package Store: beer, wine and spirits at 3791 S Cobb Dr SE, Suite P, Smyrna, GA. Open 7 days. Call (770) 432-5477 to check if a bottle is in stock.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1d3a8a">
+<meta name="theme-color" content="#2b3bff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Yellowtail&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LiquorStore",
-  "name": "Mr. Bill's Package Store",
-  "telephone": "+1-770-432-5477",
-  "address": { "@type": "PostalAddress", "streetAddress": "3791 S Cobb Dr SE, Ste P", "addressLocality": "Smyrna", "addressRegion": "GA", "postalCode": "30080", "addressCountry": "US" },
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "11:00", "closes": "21:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "11:00", "closes": "22:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:30", "closes": "18:00" }
-  ],
-  "paymentAccepted": "Credit Card, Debit Card, Mobile Payments"
-}
+{"@context":"https://schema.org","@type":"LiquorStore","name":"Mr. Bill's Package Store","telephone":"+1-770-432-5477",
+ "address":{"@type":"PostalAddress","streetAddress":"3791 S Cobb Dr SE, Ste P","addressLocality":"Smyrna","addressRegion":"GA","postalCode":"30080","addressCountry":"US"},
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"11:00","closes":"21:30"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"22:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:30","closes":"18:00"}],
+ "paymentAccepted":"Credit Card, Debit Card, Mobile Payments"}
 </script>
 <style>
 /*
-VOICE  friendly neighborhood shop; short, plain, a little warm. Never pushes drinking.
-IDEA   the store's own storefront: a red-and-white BEER AND WINE box sign next to the blue MR. BILL'S PACKAGE STORE sign
-PICTURE the two signs drawn large in the hero, mounted on the strip-center fascia
-COLOUR sign blue #1d3a8a, sign red #d42a2f, sign white, fascia tan #efe3cc, ink #15171c
-TYPE   Big Shoulders Display (sign lettering) + Yellowtail (the "Mr. Bill's" script) + Public Sans
+Built from Figma frame "Hero / Desktop 1440" + "Hero / Mobile 390" (file: Mr. Bill's Package Store — redesign).
+COLOUR cobalt #2b3bff · cherry #ff3a2e · butter #ffe14d · ink #101014 · paper #ffffff
+TYPE   Bricolage Grotesque 800 (display) + Hanken Grotesk (body)
+IDEA   pop-art bottle shop: the store's own red + blue, turned up loud, with a butter-yellow spotlight
 */
 :root{
-  --blue:#1d3a8a; --blue-dk:#132a68; --red:#d42a2f; --red-dk:#a91d22; --white:#fffdf8;
-  --tan:#efe3cc; --tan-2:#e4d4b6; --brick:#8a4b33; --ink:#15171c; --mute:#545864; --ok:#2f7a4e;
-  --sign:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; --script:"Yellowtail","Brush Script MT",cursive;
-  --body:"Public Sans",system-ui,sans-serif; --max:1160px; --pad:20px;
+  --cobalt:#2b3bff; --cobalt-dk:#1c27c9; --cherry:#ff3a2e; --cherry-dk:#e0241a; --butter:#ffe14d;
+  --ink:#101014; --paper:#fff; --mute:#5b5d6b; --line:#e7e8f0;
+  --display:"Bricolage Grotesque","Arial Black",sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif;
+  --max:1328px; --pad:20px; --ease:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-h1,h2,h3{margin:0;font-family:var(--sign);font-weight:800;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
-h2{font-size:clamp(40px,6vw,64px);color:var(--blue)}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;line-height:.92;letter-spacing:-.02em}
 p{margin:0}
-.lede{color:var(--mute);max-width:52ch}
-
-/* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--tan-2)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.brand{text-decoration:none;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.brand b{font:400 30px/1 var(--script);color:var(--red)}
-.brand span{font:800 18px/1 var(--sign);letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
-.top nav{display:none;gap:24px;font-weight:600;font-size:15px}
-.top nav a{text-decoration:none;padding:10px 0}
-.call{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-.call:hover{background:var(--blue-dk)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s ease,transform .1s ease}
-.btn:active{transform:scale(.98)}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:var(--red-dk)}
-.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-line:hover{background:rgba(21,23,28,.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;font:700 17px var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s var(--ease),background-color .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-cherry{background:var(--cherry);color:#fff}
+.btn-cherry:hover{background:var(--cherry-dk)}
+.btn-paper{background:#fff;color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-cobalt{background:var(--cobalt);color:#fff}
 
-/* hero: the storefront fascia with the store's two signs */
-.hero{background:var(--tan);border-bottom:6px solid var(--brick)}
-.fascia{padding:28px 0 0;background:linear-gradient(180deg,#f6eddc 0%,var(--tan) 100%)}
-.signs{display:grid;gap:14px}
-.sign{border-radius:6px;box-shadow:0 10px 24px rgba(21,23,28,.18), inset 0 0 0 4px rgba(255,255,255,.08);text-align:center;padding:16px 18px}
-.sign-bw{background:var(--white);border:6px solid var(--red);color:var(--red)}
-.sign-bw b{display:block;font:900 clamp(40px,9vw,76px)/.85 var(--sign);letter-spacing:.02em}
-.sign-bw i{display:block;font:800 clamp(16px,2.6vw,22px)/1 var(--sign);font-style:normal;letter-spacing:.3em;margin:6px 0}
-.sign-mb{background:var(--blue);border:6px solid var(--red);color:var(--white);display:grid;align-content:center}
-.sign-mb .mr{font:400 clamp(40px,8vw,68px)/1 var(--script);color:#ff5a5f;text-shadow:0 2px 0 rgba(0,0,0,.25);margin-bottom:-4px}
-.sign-mb .ps{font:900 clamp(38px,8vw,72px)/.9 var(--sign);letter-spacing:.03em;text-shadow:0 3px 0 var(--red-dk)}
-.hero-copy{padding-top:30px;padding-bottom:40px;display:grid;gap:18px}
-.hero h1{font-size:clamp(34px,5vw,56px);color:var(--ink);max-width:18ch}
-.hero .lede{color:#4a4335;font-size:18px}
-.ctas{display:grid;gap:10px}
-.open{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#4a4335}
-.open::before{content:"";width:10px;height:10px;border-radius:50%;background:#a59a86}
-.open[data-state="open"]{color:var(--ink)}
-.open[data-state="open"]::before{background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,78,.18)}
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.mark{font:800 28px/1 var(--display);color:var(--cobalt);text-decoration:none;letter-spacing:-.01em;padding:10px 0;white-space:nowrap}
+.top nav{display:none;gap:32px;font-weight:700;font-size:16px}
+.top nav a{text-decoration:none;padding:12px 0}
+.top nav a:hover{color:var(--cobalt)}
+.top .btn{min-height:46px;padding:0 20px;font-size:16px}
 
-/* today strip */
-.strip{background:var(--blue);color:#fff}
-.strip .wrap{display:grid;gap:14px;padding-top:20px;padding-bottom:20px}
-.strip b{display:block;font:800 15px/1.2 var(--sign);letter-spacing:.12em;text-transform:uppercase;color:#aec2ff}
-.strip a{text-decoration:underline;text-underline-offset:3px}
+/* hero */
+.hero{background:var(--cobalt);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;padding-top:36px;padding-bottom:44px;align-items:center}
+.copy{display:grid;gap:22px;justify-items:start}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--butter);color:var(--ink);font-weight:700;font-size:15px}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pill[data-state="open"]::before{background:#12a150;box-shadow:0 0 0 3px rgba(18,161,80,.25)}
+.hero h1{font-size:clamp(50px,7.4vw,108px)}
+.hero .lede{font-size:clamp(17px,1.5vw,20px);max-width:34ch;color:#e6e9ff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
 
-section.block{padding:72px 0}
-.head{display:grid;gap:12px;margin-bottom:28px}
+.stage{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:center}
+.disc{position:absolute;inset:0;border-radius:50%;background:var(--butter)}
+.bottles{position:absolute;inset:6% 4% 4%;display:flex;align-items:flex-end;justify-content:center}
+.bottles img{height:78%;width:auto;margin:0 -7%;filter:drop-shadow(0 24px 22px rgba(16,16,20,.28));transform-origin:50% 100%}
+.bottles img:nth-child(1){transform:rotate(-9deg)}
+.bottles img:nth-child(2){height:90%;z-index:1}
+.bottles img:nth-child(3){transform:rotate(8deg)}
+.sticker{position:absolute;top:6%;right:0;padding:10px 18px;border-radius:999px;background:var(--cherry);color:#fff;font:800 clamp(18px,2vw,24px)/1 var(--display);transform:rotate(-8deg);box-shadow:0 8px 0 rgba(16,16,20,.18);z-index:2;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){
+  .bottles img{animation:pop .7s var(--ease) both}
+  .bottles img:nth-child(1){--r:-9deg;animation-delay:.1s}
+  .bottles img:nth-child(2){--r:0deg;animation-delay:.2s}
+  .bottles img:nth-child(3){--r:8deg;animation-delay:.3s}
+  .sticker{animation:stamp .5s var(--ease) .55s both}
+}
+@keyframes pop{from{opacity:0;transform:translateY(60px) rotate(var(--r)) scale(.85)}to{opacity:1;transform:translateY(0) rotate(var(--r)) scale(1)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(1.6)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
 
-/* shelves */
-.shelves{display:grid;gap:14px;list-style:none;margin:0;padding:0}
-.shelf{border:2px solid var(--ink);border-radius:8px;padding:22px;background:var(--white);display:grid;gap:8px;position:relative;overflow:hidden}
-.shelf h3{font-size:34px;color:var(--red)}
-.shelf p{color:var(--mute)}
-.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--blue) 0 22px,var(--white) 22px 30px,var(--red) 30px 52px,var(--white) 52px 60px)}
-.ask{margin-top:18px;padding:20px 22px;border-radius:8px;background:var(--tan);display:grid;gap:12px}
-.ask strong{font:800 24px/1 var(--sign);text-transform:uppercase;color:var(--blue)}
+/* marquee */
+.marquee{background:var(--cherry);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee-track{display:inline-flex;gap:48px;padding-right:48px;font:800 clamp(20px,2.2vw,28px)/1.1 var(--display)}
+.marquee-track span::after{content:"✸";margin-left:48px;color:var(--butter)}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:slide 38s linear infinite}}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* owners + reviews */
-.owners{background:var(--tan)}
-.owners .wrap{display:grid;gap:28px}
-.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.score .n{font:900 56px/1 var(--sign);color:var(--blue)}
-.score .stars{color:#f0a400;font-size:22px;letter-spacing:2px}
-.score a{font-weight:600}
-.reviews{display:grid;gap:14px}
-.review{margin:0;padding:20px 22px;border-radius:8px;background:var(--white);border-left:5px solid var(--red)}
-.review p{font-size:18px;line-height:1.45}
-.review figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+section.block{padding:88px 0}
+.head{display:grid;gap:14px;margin-bottom:36px;max-width:720px}
+.head h2{font-size:clamp(44px,6vw,80px)}
+.head p{color:var(--mute);font-size:19px}
+
+/* reviews */
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.score b{font:800 64px/1 var(--display);color:var(--cobalt)}
+.score .stars{color:#f5a500;font-size:22px;letter-spacing:2px}
+.score a{font-weight:700;display:inline-block;padding:12px 0}
+.quotes{display:grid;gap:18px}
+.quote{margin:0;padding:28px;border-radius:28px;display:grid;gap:18px;align-content:space-between}
+.quote p{font:700 clamp(22px,2.1vw,28px)/1.2 var(--display);letter-spacing:-.01em}
+.quote figcaption{font-weight:600;font-size:15px;opacity:.85}
+.q1{background:var(--butter)}
+.q2{background:var(--cobalt);color:#fff}
+.q3{background:var(--cherry);color:#fff}
+.q4{background:var(--ink);color:#fff}
+
+/* shelf tour: pinned bottle in front, panels scroll behind */
+.tour{display:grid;position:relative}
+.tour > *{grid-area:1/1}
+.tour-pin{position:sticky;top:0;height:100vh;height:100svh;align-self:start;z-index:2;pointer-events:none;display:grid;place-items:center}
+.tour-bottle{position:relative;height:38vh;aspect-ratio:688/1024;margin-top:-40vh;will-change:transform}
+.tour-bottle img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 26px rgba(16,16,20,.35))}
+.tour-bottle img + img{opacity:0}
+.panels{z-index:1}
+.panel{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 calc(112px + env(safe-area-inset-bottom))}
+.panel .wrap{width:100%}
+.panel-copy{display:grid;gap:14px;max-width:520px}
+.panel h3{font-size:clamp(64px,10vw,150px)}
+.panel p{font-size:clamp(18px,1.6vw,21px);max-width:30ch}
+.p-beer{background:var(--butter)}
+.p-wine{background:var(--paper)}
+.p-wine h3{color:var(--cherry)}
+.p-spirits{background:var(--ink);color:#fff}
+.p-spirits p{color:#c9cad6}
+.p-spirits .btn{margin-top:10px;justify-self:start}
 
 /* visit */
-.visit{display:grid;gap:32px}
+.visit{background:var(--cobalt);color:#fff}
+.visit .grid{display:grid;gap:40px}
+.visit h2{font-size:clamp(48px,7vw,96px)}
+.addr{font:700 clamp(22px,2.2vw,28px)/1.25 var(--display);margin-top:18px}
+.facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:600;font-size:15px}
+.idcard{margin-top:22px;display:inline-block;padding:12px 18px;border-radius:14px;background:var(--butter);color:var(--ink);font-weight:700}
+.hours-card{background:#fff;color:var(--ink);border-radius:28px;padding:10px 26px}
 .hours{width:100%;border-collapse:collapse}
-.hours td{padding:11px 0;border-bottom:1px solid var(--tan-2)}
+.hours td{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.hours tr:last-child td{border-bottom:0}
 .hours td:last-child{text-align:right;white-space:nowrap}
-.hours tr.today td{font-weight:700;color:var(--blue)}
-.addr{font-size:20px;font-weight:600}
-.facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;color:var(--mute)}
-.facts li::before{content:"✓ ";color:var(--ok);font-weight:700}
-.id-note{margin-top:18px;padding:14px 16px;border:2px dashed var(--red);border-radius:8px;font-weight:600}
+.hours tr.today td{font-weight:700;color:var(--cobalt)}
+.hours tr.today td:first-child::after{content:"Today";margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--butter);color:var(--ink);font-size:12px}
 
-footer{background:var(--ink);color:#c9cbd3;padding:32px 0 110px;font-size:15px}
+footer{background:var(--ink);color:#b9bbc8;padding:40px 0 112px;font-size:15px}
 footer .wrap{display:grid;gap:10px}
+footer .mark{color:#fff;padding:0}
 footer a{color:#fff}
 
-/* phone dock */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(21,23,28,.96)}
-.dock .btn{min-height:48px;font-size:16px}
-.dock .btn-line{border-color:#fff;color:#fff}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.dock .btn{min-height:50px;font-size:16px}
 
 /* 21+ check */
-.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(21,23,28,.86)}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--cobalt);color:#fff;text-align:center}
 .gate[hidden]{display:none}
-.gate-card{width:min(420px,100%);background:var(--white);border-radius:10px;padding:28px 24px;text-align:center;display:grid;gap:14px;border-top:8px solid var(--red)}
-.gate-card .mr{font:400 40px/1 var(--script);color:var(--red)}
-.gate-card h2{font-size:34px}
-.gate-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gate-no{color:var(--mute);font-size:15px}
+.gate-card{display:grid;gap:18px;justify-items:center;max-width:460px}
+.gate .mark{color:var(--butter);font-size:26px;padding:0}
+.gate h2{font-size:clamp(72px,18vw,140px)}
+.gate p{font-size:18px;color:#e6e9ff}
+.gate-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.gate-no{font-weight:600}
 
-@media (min-width:720px){
-  :root{--pad:32px}
-  .signs{grid-template-columns:.9fr 1.4fr;align-items:stretch}
-  .ctas{grid-auto-flow:column;justify-content:start}
-  .strip .wrap{grid-template-columns:repeat(3,1fr)}
-  .shelves{grid-template-columns:repeat(3,1fr)}
-  .reviews{grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){
+  :root{--pad:40px}
+  .quotes{grid-template-columns:repeat(2,1fr)}
+  .q2,.q4{transform:translateY(36px)}
+  .tour-bottle{height:62vh;margin-top:0;margin-left:46%}
+  .panel{align-items:center;padding:0}
 }
-@media (min-width:1000px){
+@media (min-width:1040px){
+  :root{--pad:56px}
   .top nav{display:flex}
-  .hero-copy{grid-template-columns:1.2fr 1fr;align-items:end;padding-top:40px;padding-bottom:56px}
-  .owners .wrap{grid-template-columns:.8fr 1.2fr;align-items:start}
-  .visit{grid-template-columns:1fr 1fr;gap:56px}
+  .hero .wrap{grid-template-columns:1.15fr 1fr;padding-top:72px;padding-bottom:88px}
+  .visit .grid{grid-template-columns:1.1fr 1fr;align-items:center;gap:72px}
   .dock{display:none}
-  footer{padding-bottom:32px}
+  footer{padding-bottom:40px}
 }
-@media (max-width:519px){.call-num{display:none}.brand span{font-size:15px}.brand b{font-size:26px}}
-.strip a,.brand,.score a{display:inline-block;padding-block:12px;margin-block:-12px}
+@media (max-width:519px){.top .btn .num{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -173,167 +193,178 @@ footer a{color:#fff}
 
 <div class="gate" data-gate hidden role="dialog" aria-modal="true" aria-labelledby="gate-h">
   <div class="gate-card">
-    <span class="mr" aria-hidden="true">Mr. Bill's</span>
-    <h2 id="gate-h">Are you 21 or older?</h2>
-    <p>You must be 21 to buy beer, wine or spirits.</p>
+    <span class="mark">MR. BILL'S</span>
+    <h2 id="gate-h">21+?</h2>
+    <p>You must be 21 or older to visit this site.</p>
     <div class="gate-btns">
-      <button class="btn btn-red" type="button" data-gate-yes>Yes, I'm 21+</button>
-      <button class="btn btn-line" type="button" data-gate-no>No</button>
+      <button class="btn btn-cherry" type="button" data-gate-yes>Yes, I'm 21 or older</button>
+      <button class="btn btn-paper" type="button" data-gate-no>No</button>
     </div>
-    <p class="gate-no" data-gate-msg hidden>Sorry, this site is for adults 21 and older. Come back when you're 21.</p>
+    <p class="gate-no" data-gate-msg hidden>Sorry, come back when you're 21.</p>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Mr. Bill's Package Store, home"><b>Mr. Bill's</b><span>Package Store</span></a>
-    <nav aria-label="Main"><a href="#shelves">What we carry</a><a href="#reviews">Reviews</a><a href="#visit">Hours &amp; directions</a></nav>
-    <a class="call" href="tel:+17704325477">Call<span class="call-num"> (770) 432-5477</span></a>
+    <a class="mark" href="#top">MR. BILL'S</a>
+    <nav aria-label="Main"><a href="#reviews">Reviews</a><a href="#shelves">The shelves</a><a href="#visit">Hours &amp; directions</a></nav>
+    <a class="btn btn-cherry" href="tel:+17704325477">Call<span class="num">&nbsp;(770) 432-5477</span></a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
-    <div class="fascia">
-      <div class="wrap signs" role="img" aria-label="The store's two signs: Beer and Wine, and Mr. Bill's Package Store">
-        <div class="sign sign-bw"><b>BEER</b><i>AND</i><b>WINE</b></div>
-        <div class="sign sign-mb"><span class="mr">Mr. Bill's</span><span class="ps">PACKAGE STORE</span></div>
-      </div>
-    </div>
-    <div class="wrap hero-copy">
-      <div>
-        <h1 id="hero-h">Your neighborhood package store on South Cobb Drive.</h1>
-      </div>
-      <div style="display:grid;gap:16px">
-        <p class="lede">Beer, wine and spirits in Smyrna, run by Mr. Bill and his wife. Looking for a certain bottle? Call and we'll check the shelf.</p>
+    <div class="wrap">
+      <div class="copy">
+        <p class="pill" data-open>Open 7 days a week</p>
+        <h1 id="hero-h">Good bottles. Good people. South Cobb Drive.</h1>
+        <p class="lede">Beer, wine and spirits in Smyrna, run by Mr. Bill and his wife. Looking for something? Call and we'll check the shelf.</p>
         <div class="ctas">
-          <a class="btn btn-red" href="tel:+17704325477">Call (770) 432-5477</a>
-          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">Get directions</a>
+          <a class="btn btn-cherry" href="tel:+17704325477">Call the store</a>
+          <a class="btn btn-paper" href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">Get directions</a>
         </div>
-        <p class="open" data-open hidden></p>
+      </div>
+      <div class="stage">
+        <div class="disc"></div>
+        <a class="sticker" href="#reviews">4.1 ★ on Google</a>
+        <div class="bottles" aria-hidden="true">
+          <img data-img="beer" alt="" width="688" height="1024">
+          <img data-img="wine" alt="" width="688" height="1024">
+          <img data-img="whiskey" alt="" width="688" height="1024">
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="strip">
-    <div class="wrap">
-      <div><b>Today</b><span data-today>Open 7 days a week</span></div>
-      <div><b>Where</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">3791 S Cobb Dr SE, Suite P, Smyrna</a></div>
-      <div><b>Call</b><a href="tel:+17704325477">(770) 432-5477</a></div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>“Only store that I shop at!”</span><span>“Great couple and dog”</span><span>“Good selection, good prices”</span><span>“Neat and clean”</span>
+      <span>“Only store that I shop at!”</span><span>“Great couple and dog”</span><span>“Good selection, good prices”</span><span>“Neat and clean”</span>
     </div>
   </div>
 
-  <section class="block" id="shelves" aria-labelledby="shelves-h">
+  <section class="block" id="reviews" aria-labelledby="reviews-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="shelves-h">What's on the shelves</h2>
-        <p class="lede">A small store with a good selection and fair prices. Shopping is in store only.</p>
-      </div>
-      <ul class="shelves">
-        <li class="shelf"><h3>Beer</h3><p>The brands you already know, plus a few to try.</p></li>
-        <li class="shelf"><h3>Wine</h3><p>Reds, whites and bubbly for a weeknight dinner or a gift.</p></li>
-        <li class="shelf"><h3>Spirits</h3><p>Whiskey, vodka, tequila, rum and more, from everyday bottles up.</p></li>
-      </ul>
-      <div class="ask">
-        <strong>Looking for a certain bottle?</strong>
-        <p>Stock changes, so call before you head over and we'll tell you if it's on the shelf.</p>
-        <div class="ctas"><a class="btn btn-red" href="tel:+17704325477">Call (770) 432-5477</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block owners" id="reviews" aria-labelledby="reviews-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="reviews-h">The couple who never forgets a face</h2>
-        <p class="lede">Neighbors keep coming back for the same reasons: a clean store, good prices and two owners who know their regulars.</p>
+        <h2 id="reviews-h">The neighbors said it first.</h2>
         <div class="score">
-          <span class="n">4.1</span>
+          <b>4.1</b>
           <span><span class="stars" aria-hidden="true">★★★★☆</span><br>26 Google reviews</span>
         </div>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Mr.+Bill%27s+Package+Store+3791+S+Cobb+Dr+SE+Smyrna+GA">Read all reviews on Google</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Mr.+Bill%27s+Package+Store+3791+S+Cobb+Dr+SE+Smyrna+GA" style="font-weight:700;display:inline-block;padding:12px 0">Read every review on Google</a>
       </div>
-      <div class="reviews">
-        <figure class="review"><blockquote><p>&ldquo;Love how neat and clean the store is and how friendly the couple is. Great prices as well. I recommend!&rdquo;</p></blockquote><figcaption>Fatima A. · Google review</figcaption></figure>
-        <figure class="review"><blockquote><p>&ldquo;&lsquo;Mr. Bill&rsquo; and his wife are very friendly and helpful. Only store that I shop at!&rdquo;</p></blockquote><figcaption>Linda M. · Google review</figcaption></figure>
-        <figure class="review"><blockquote><p>&ldquo;Great store. Super nice couple (&amp; the dog) run this store. Good selection, good prices and they take care of their customers.&rdquo;</p></blockquote><figcaption>Delmar H. · Google review</figcaption></figure>
-        <figure class="review"><blockquote><p>&ldquo;Great couple and dog, nice selection, nice prices, convenient... thumbs up!&rdquo;</p></blockquote><figcaption>Chris M. · Google review</figcaption></figure>
+      <div class="quotes">
+        <figure class="quote q1"><blockquote style="margin:0"><p>“Love how neat and clean the store is and how friendly the couple is. Great prices as well. I recommend!”</p></blockquote><figcaption>Fatima A.</figcaption></figure>
+        <figure class="quote q2"><blockquote style="margin:0"><p>“‘Mr. Bill’ and his wife are very friendly and helpful. Only store that I shop at!”</p></blockquote><figcaption>Linda M.</figcaption></figure>
+        <figure class="quote q3"><blockquote style="margin:0"><p>“Great store. Super nice couple (&amp; the dog) run this store. Good selection, good prices and they take care of their customers.”</p></blockquote><figcaption>Delmar H.</figcaption></figure>
+        <figure class="quote q4"><blockquote style="margin:0"><p>“Great couple and dog, nice selection, nice prices, convenient... thumbs up!”</p></blockquote><figcaption>Chris M.</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="block" id="visit" aria-labelledby="visit-h">
-    <div class="wrap visit">
+  <section class="tour" id="shelves" aria-label="What's on the shelves">
+    <div class="tour-pin" aria-hidden="true">
+      <div class="tour-bottle" data-bottle>
+        <img data-img="beer" alt=""><img data-img="wine" alt=""><img data-img="whiskey" alt="">
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel p-beer" data-panel><div class="wrap"><div class="panel-copy"><h3>Beer.</h3><p>Grab your usual six-pack, or ask what's new on the shelf.</p></div></div></div>
+      <div class="panel p-wine" data-panel><div class="wrap"><div class="panel-copy"><h3>Wine.</h3><p>Reds, whites and bubbly for dinner tonight or a last-minute gift.</p></div></div></div>
+      <div class="panel p-spirits" data-panel><div class="wrap"><div class="panel-copy"><h3>Spirits.</h3><p>Whiskey, vodka, tequila, rum and more. Looking for one bottle? Call before you drive over.</p><a class="btn btn-cherry" href="tel:+17704325477">Call (770) 432-5477</a></div></div></div>
+    </div>
+  </section>
+
+  <section class="block visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap grid">
       <div>
-        <div class="head">
-          <h2 id="visit-h">Come by</h2>
-        </div>
+        <h2 id="visit-h">Come say hi.</h2>
         <p class="addr">3791 S Cobb Dr SE, Suite P<br>Smyrna, GA 30080</p>
-        <div class="ctas" style="margin-top:16px">
-          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">Get directions</a>
-          <a class="btn btn-line" href="tel:+17704325477">Call (770) 432-5477</a>
+        <div class="ctas" style="margin-top:24px">
+          <a class="btn btn-cherry" href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">Get directions</a>
+          <a class="btn btn-paper" href="tel:+17704325477">Call (770) 432-5477</a>
         </div>
         <ul class="facts">
-          <li>Credit, debit and tap to pay</li>
-          <li>Wheelchair-accessible parking and entrance</li>
+          <li>Credit, debit &amp; tap to pay</li>
+          <li>Wheelchair-accessible entrance</li>
           <li>In-store shopping only</li>
         </ul>
-        <p class="id-note">Bring a valid photo ID. You must be 21 to buy alcohol.</p>
+        <p class="idcard">Bring a valid photo ID. You must be 21 to buy.</p>
       </div>
-      <table class="hours" aria-label="Store hours"><tbody data-hours></tbody></table>
+      <div class="hours-card"><table class="hours" aria-label="Store hours"><tbody data-hours></tbody></table></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong style="color:#fff">Mr. Bill's Package Store</strong> · 3791 S Cobb Dr SE, Suite P, Smyrna, GA 30080 · <a href="tel:+17704325477">(770) 432-5477</a></p>
-    <p>Please drink responsibly. Don't drink and drive.</p>
-    <p style="font-size:13px">Site preview by Auto-Mate Labs.</p>
+    <span class="mark">MR. BILL'S</span>
+    <p>Package Store · 3791 S Cobb Dr SE, Suite P, Smyrna, GA 30080 · <a href="tel:+17704325477">(770) 432-5477</a></p>
+    <p>Please drink responsibly. Never drink and drive.</p>
   </div>
 </footer>
 
 <div class="dock">
-  <a class="btn btn-red" href="tel:+17704325477">Call</a>
-  <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">Directions</a>
+  <a class="btn btn-cherry" href="tel:+17704325477">Call</a>
+  <a class="btn btn-cobalt" href="https://www.google.com/maps/dir/?api=1&amp;destination=3791+S+Cobb+Dr+SE+Ste+P+Smyrna+GA+30080">Directions</a>
 </div>
 
 <script>
 {
-  // Hours from the store's Google listing. Day 0 = Sunday. Times in 24h "HH:MM".
+  // Product art (AI-generated, unbranded). Move into /assets before launch.
+  const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/";
+  const IMG = { beer: "hf_20261128_235957_3b361578-d4c4-4bea-ad0f-8e68c7c62cf2.png", wine: "hf_20261129_000020_006bc1b2-7ae7-4547-a9a8-ef04d36a943c.png", whiskey: "hf_20261129_000022_91fbfc78-5e51-4c01-aecf-1809cf164bd2.png" };
+  document.querySelectorAll("[data-img]").forEach(i => { i.src = (window.MB_LOCAL ? "assets/" + i.dataset.img + ".png" : CDN + IMG[i.dataset.img]); i.decoding = "async"; });
+
+  // Hours from the store's Google listing. Day 0 = Sunday.
   const HOURS = [["Sunday","12:30","18:00"],["Monday","11:00","21:30"],["Tuesday","11:00","22:00"],["Wednesday","11:00","22:00"],["Thursday","11:00","22:00"],["Friday","11:00","22:00"],["Saturday","11:00","22:00"]];
-  const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return m ? `${h}:${String(m).padStart(2, "0")} ${ap}` : `${h} ${ap}`; };
+  const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return m ? `${h}:${String(m).padStart(2,"0")} ${ap}` : `${h} ${ap}`; };
   const toM = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-  function nowInStore() {
-    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
-    const get = k => (parts.find(p => p.type === k) || {}).value;
-    return { day: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday")), mins: (parseInt(get("hour"), 10) % 24) * 60 + parseInt(get("minute"), 10) };
+  function now() {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    const g = k => (p.find(x => x.type === k) || {}).value;
+    return { day: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), mins: (parseInt(g("hour"),10) % 24) * 60 + parseInt(g("minute"),10) };
   }
   function render() {
-    const { day, mins } = nowInStore();
-    const [, o, c] = HOURS[day];
-    const open = mins >= toM(o) && mins < toM(c);
-    let text;
-    if (open) text = `Open now · until ${fmt(c)}`;
-    else if (mins < toM(o)) text = `Closed now · opens today at ${fmt(o)}`;
-    else { const n = (day + 1) % 7; text = `Closed now · opens tomorrow at ${fmt(HOURS[n][1])}`; }
+    const { day, mins } = now(), [, o, c] = HOURS[day], open = mins >= toM(o) && mins < toM(c);
     const el = document.querySelector("[data-open]");
-    el.textContent = text; el.dataset.state = open ? "open" : "closed"; el.hidden = false;
-    document.querySelector("[data-today]").textContent = `${fmt(o)} – ${fmt(c)}`;
+    el.textContent = open ? `Open now · until ${fmt(c)}` : mins < toM(o) ? `Closed · opens today at ${fmt(o)}` : `Closed · opens tomorrow at ${fmt(HOURS[(day + 1) % 7][1])}`;
+    el.dataset.state = open ? "open" : "closed";
     document.querySelector("[data-hours]").innerHTML = HOURS.map(([d, a, b], i) => `<tr class="${i === day ? "today" : ""}"><td>${d}</td><td>${fmt(a)} – ${fmt(b)}</td></tr>`).join("");
   }
   render(); setInterval(render, 60000);
+
+  // Shelf tour: bottle stays in front, lifts, tilts, drops and lands as each panel arrives.
+  const bottle = document.querySelector("[data-bottle]"), frames = bottle.querySelectorAll("img"), panels = [...document.querySelectorAll("[data-panel]")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let ticking = false;
+  function tour() {
+    ticking = false;
+    const vh = innerHeight; let y = 0, rot = 0, sx = 1, sy = 1, shown = 0;
+    for (let k = 1; k < panels.length; k++) {
+      const t = clamp((vh * 0.78 - panels[k].getBoundingClientRect().top) / (vh * 0.48));
+      if (t > 0.5) shown = k;
+      if (t > 0 && t < 1 && !reduce) {
+        const L = vh * 0.12, D = vh * 0.05;
+        if (t < 0.35) { const u = t / 0.35; y = -L * Math.sin(u * Math.PI / 2); rot = (k % 2 ? -14 : 14) * u; }
+        else if (t < 0.8) { const u = (t - 0.35) / 0.45; y = -L + (L + D) * u * u; rot = (k % 2 ? -14 : 14) * (1 - u); }
+        else { const u = (t - 0.8) / 0.2; y = D * Math.cos(u * Math.PI / 2) * (1 - u); sy = 1 - 0.06 * Math.sin(u * Math.PI); sx = 1 + 0.04 * Math.sin(u * Math.PI); }
+      }
+    }
+    frames.forEach((f, i) => { f.style.opacity = i === shown ? 1 : 0; });
+    bottle.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tour); } }, { passive: true });
+  addEventListener("resize", tour); tour();
 
   // 21+ check, remembered on this device
   const gate = document.querySelector("[data-gate]");
   let ok = false; try { ok = localStorage.getItem("mrbills-21") === "yes"; } catch (e) {}
   if (!ok) {
-    gate.hidden = false; document.body.style.overflow = "hidden";
-    gate.querySelector("[data-gate-yes]").focus();
-    gate.querySelector("[data-gate-yes]").addEventListener("click", () => {
-      try { localStorage.setItem("mrbills-21", "yes"); } catch (e) {}
-      gate.hidden = true; document.body.style.overflow = "";
-    });
+    gate.hidden = false; document.documentElement.style.overflow = "hidden";
+    const yes = gate.querySelector("[data-gate-yes]"); yes.focus();
+    yes.addEventListener("click", () => { try { localStorage.setItem("mrbills-21", "yes"); } catch (e) {} gate.hidden = true; document.documentElement.style.overflow = ""; });
     gate.querySelector("[data-gate-no]").addEventListener("click", () => { gate.querySelector("[data-gate-msg]").hidden = false; });
   }
 }
