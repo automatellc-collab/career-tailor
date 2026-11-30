@@ -1434,18 +1434,3 @@ html.popup-lock { overflow: hidden; }
   .sb-copy > * { max-width: none !important; }
   .sb-copy { margin-left: max(var(--gutter), calc((100vw - 1200px) / 2)); }
 }
-
-/* ---- Build scene v3: one fixed scene behind the whole page. It builds as you scroll and shows through
-   five "windows" between sections, each carrying one build step. ---- */
-.bw-scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: var(--charcoal); display: block; }
-body > .sb-note { position: fixed; z-index: 0; right: var(--gutter); bottom: 14px; top: auto; color: #e9e4d9; background: rgba(34,34,31,.6); padding: 4px 8px; border-radius: 4px; }
-main, .site-footer { position: relative; z-index: 1; }
-:where(main > *:not(.bw)) { background-color: var(--paper); }
-.bw { min-height: 82vh; min-height: 82svh; display: flex; align-items: flex-end; padding: 40px 0 56px; background: transparent; }
-.bw .wrap { width: 100%; }
-.bw .sb-copy { margin-left: 0; margin-right: 0; }
-.bw.on-dark .sb-copy { background: var(--charcoal); color: var(--ivory); border: 1px solid rgba(255,255,255,.14); }
-.bw.on-dark .sb-copy h2 { color: var(--ivory); }
-.bw.on-dark .sb-copy p { color: #c9c4b9; }
-.bw.on-dark .label { color: var(--oxide-light); }
-@media (max-width: 899px) { body > .sb-note { bottom: auto; top: calc(var(--header-h) + 10px); } }

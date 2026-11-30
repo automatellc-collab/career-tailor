@@ -24,7 +24,7 @@
   <link rel="icon" href="assets/img/favicon-32.png?v=599f54cf" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=da0332b9">
   <link rel="preload" href="assets/fonts/archivo-var.woff2?v=0316d5d0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=9a8af89a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=11359e03">
 
   <link rel="alternate" hreflang="es" href="https://raconcreteatl.com/es/">
   <link rel="alternate" hreflang="en" href="https://raconcreteatl.com/">
@@ -134,8 +134,6 @@
     </div>
   </header>
 
-  <canvas class="bw-scene" data-scene aria-hidden="true"></canvas>
-  <span class="sb-note">Illustration of a typical patio build</span>
   <main id="main">
 
     <!-- ============================== HERO ============================== -->
@@ -206,14 +204,6 @@
           </figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="bw" aria-labelledby="sb-h0">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">08 &mdash; How a slab is built</span>
-            <h2 id="sb-h0">It starts below the surface.</h2>
-            <p>Grade and compact the soil, then set straight forms, so the slab has something solid and level to sit on.</p>
-        </div></div>
     </section>
 
     <!-- ============================ SERVICES ============================ -->
@@ -372,14 +362,6 @@
       </div>
     </section>
 
-    <section class="bw" aria-labelledby="sb-h1">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">Layer 2</span>
-            <h2 id="sb-h1">Then the base.</h2>
-            <p>A compacted gravel base drains water and supports the slab evenly from edge to edge.</p>
-        </div></div>
-    </section>
-
     <!-- ============================ ESTIMATE ============================ -->
     <section class="proof" id="reviews" aria-labelledby="proof-title">
       <div class="wrap">
@@ -524,14 +506,6 @@
         </div>
       </div>
     </section>
-    <section class="bw" aria-labelledby="sb-h2">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">Layer 3</span>
-            <h2 id="sb-h2">Steel where the job calls for it.</h2>
-            <p>When a project needs reinforcement, it goes in before the pour and sits up off the base.</p>
-        </div></div>
-    </section>
-
     <!-- ============================ WHY R&A ============================= -->
     <section class="why" id="why" aria-labelledby="why-title">
       <div class="wrap">
@@ -612,14 +586,6 @@
         </ol>
         <span class="confirm reveal">Proposed process &mdash; owner to confirm</span>
       </div>
-    </section>
-
-    <section class="bw" aria-labelledby="sb-h3">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">Layer 4</span>
-            <h2 id="sb-h3">The pour.</h2>
-            <p>Concrete is placed and leveled while it&rsquo;s still workable. Weather and timing matter as much as technique.</p>
-        </div></div>
     </section>
 
     <!-- =========================== SERVICE AREA ========================= -->
@@ -746,14 +712,51 @@
       </div>
     </section>
 
-    <section class="bw on-dark" aria-labelledby="sb-h4">
-      <div class="wrap"><div class="sb-copy">
+    <!-- How a slab is built: a pinned scene that builds itself (Architectural Assembly scrub) while the steps scroll over it -->
+    <div class="sb" id="how-its-built">
+      <div class="sb-pin" aria-hidden="true">
+        <canvas class="sb-scene" data-scene width="960" height="540"></canvas>
+        <span class="sb-note">Illustration of a typical patio build</span>
+      </div>
+      <div class="sb-secs">
+      <section class="sb-sec" data-bg="ivory" aria-labelledby="sb-h0">
+        <div class="wrap sb-copy">
+            <span class="label">08 &mdash; How a slab is built</span>
+            <h2 id="sb-h0">It starts below the surface.</h2>
+            <p>Grade and compact the soil, then set straight forms, so the slab has something solid and level to sit on.</p>
+        </div>
+      </section>
+      <section class="sb-sec" data-bg="concrete" aria-labelledby="sb-h1">
+        <div class="wrap sb-copy">
+            <span class="label">Layer 2</span>
+            <h2 id="sb-h1">Then the base.</h2>
+            <p>A compacted gravel base drains water and supports the slab evenly from edge to edge.</p>
+        </div>
+      </section>
+      <section class="sb-sec" data-bg="concrete" aria-labelledby="sb-h2">
+        <div class="wrap sb-copy">
+            <span class="label">Layer 3</span>
+            <h2 id="sb-h2">Steel where the job calls for it.</h2>
+            <p>When a project needs reinforcement, it goes in before the pour and sits up off the base.</p>
+        </div>
+      </section>
+      <section class="sb-sec" data-bg="ivory" aria-labelledby="sb-h3">
+        <div class="wrap sb-copy">
+            <span class="label">Layer 4</span>
+            <h2 id="sb-h3">The pour.</h2>
+            <p>Concrete is placed and leveled while it&rsquo;s still workable. Weather and timing matter as much as technique.</p>
+        </div>
+      </section>
+      <section class="sb-sec on-dark" data-bg="charcoal" aria-labelledby="sb-h4">
+        <div class="wrap sb-copy">
             <span class="label">Layer 5</span>
             <h2 id="sb-h4">Finished clean.</h2>
             <p>Floated and troweled to an even surface, with clean edges and control joints that decide where the concrete moves as it cures.</p>
             <p class="sb-actions"><a class="btn btn--primary" href="#estimate">Request an Estimate</a><a class="sb-phone" href="tel:+14703920670">Call (470) 392-0670</a></p>
-        </div></div>
-    </section>
+        </div>
+      </section>
+      </div>
+    </div>
 
   </main>
 
@@ -841,6 +844,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=7c971cbc" defer></script>
+  <script src="assets/js/main.js?v=39ad477c" defer></script>
 </body>
 </html>

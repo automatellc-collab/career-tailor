@@ -25,7 +25,7 @@
   <link rel="icon" href="../assets/img/favicon-32.png?v=599f54cf" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=da0332b9">
   <link rel="preload" href="../assets/fonts/archivo-var.woff2?v=0316d5d0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9a8af89a">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=11359e03">
 
   <link rel="alternate" hreflang="en" href="https://raconcreteatl.com/">
   <link rel="alternate" hreflang="es" href="https://raconcreteatl.com/es/">
@@ -129,8 +129,6 @@
     </div>
   </header>
 
-  <canvas class="bw-scene" data-scene aria-hidden="true"></canvas>
-  <span class="sb-note">Ilustración de un patio típico</span>
   <main id="main">
 
     <!-- ============================== HERO ============================== -->
@@ -201,14 +199,6 @@
           </figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="bw" aria-labelledby="sb-h0">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">08 &mdash; Cómo se construye una losa</span>
-            <h2 id="sb-h0">Todo empieza bajo la superficie.</h2>
-            <p>Se nivela y compacta el suelo y se colocan cimbras rectas, para que la losa tenga una base firme y nivelada.</p>
-        </div></div>
     </section>
 
     <!-- ============================ SERVICES ============================ -->
@@ -367,14 +357,6 @@
       </div>
     </section>
 
-    <section class="bw" aria-labelledby="sb-h1">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">Capa 2</span>
-            <h2 id="sb-h1">Después, la base.</h2>
-            <p>Una base de grava compactada drena el agua y sostiene la losa de manera pareja de orilla a orilla.</p>
-        </div></div>
-    </section>
-
     <!-- ============================ ESTIMATE ============================ -->
     <section class="proof" id="reviews" aria-labelledby="proof-title">
       <div class="wrap">
@@ -519,14 +501,6 @@
         </div>
       </div>
     </section>
-    <section class="bw" aria-labelledby="sb-h2">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">Capa 3</span>
-            <h2 id="sb-h2">Acero cuando el trabajo lo requiere.</h2>
-            <p>Cuando un proyecto necesita refuerzo, se coloca antes del colado y queda levantado sobre la base.</p>
-        </div></div>
-    </section>
-
     <!-- ============================ WHY R&A ============================= -->
     <section class="why" id="why" aria-labelledby="why-title">
       <div class="wrap">
@@ -607,14 +581,6 @@
         </ol>
         <span class="confirm reveal">Proceso propuesto &mdash; confirmar con el dueño</span>
       </div>
-    </section>
-
-    <section class="bw" aria-labelledby="sb-h3">
-      <div class="wrap"><div class="sb-copy">
-            <span class="label">Capa 4</span>
-            <h2 id="sb-h3">El colado.</h2>
-            <p>El concreto se coloca y se nivela mientras todavía es trabajable. El clima y el momento importan tanto como la técnica.</p>
-        </div></div>
     </section>
 
     <!-- =========================== SERVICE AREA ========================= -->
@@ -741,14 +707,51 @@
       </div>
     </section>
 
-    <section class="bw on-dark" aria-labelledby="sb-h4">
-      <div class="wrap"><div class="sb-copy">
+    <!-- How a slab is built: a pinned scene that builds itself (Architectural Assembly scrub) while the steps scroll over it -->
+    <div class="sb" id="how-its-built">
+      <div class="sb-pin" aria-hidden="true">
+        <canvas class="sb-scene" data-scene width="960" height="540"></canvas>
+        <span class="sb-note">Ilustración de un patio típico</span>
+      </div>
+      <div class="sb-secs">
+      <section class="sb-sec" data-bg="ivory" aria-labelledby="sb-h0">
+        <div class="wrap sb-copy">
+            <span class="label">08 &mdash; Cómo se construye una losa</span>
+            <h2 id="sb-h0">Todo empieza bajo la superficie.</h2>
+            <p>Se nivela y compacta el suelo y se colocan cimbras rectas, para que la losa tenga una base firme y nivelada.</p>
+        </div>
+      </section>
+      <section class="sb-sec" data-bg="concrete" aria-labelledby="sb-h1">
+        <div class="wrap sb-copy">
+            <span class="label">Capa 2</span>
+            <h2 id="sb-h1">Después, la base.</h2>
+            <p>Una base de grava compactada drena el agua y sostiene la losa de manera pareja de orilla a orilla.</p>
+        </div>
+      </section>
+      <section class="sb-sec" data-bg="concrete" aria-labelledby="sb-h2">
+        <div class="wrap sb-copy">
+            <span class="label">Capa 3</span>
+            <h2 id="sb-h2">Acero cuando el trabajo lo requiere.</h2>
+            <p>Cuando un proyecto necesita refuerzo, se coloca antes del colado y queda levantado sobre la base.</p>
+        </div>
+      </section>
+      <section class="sb-sec" data-bg="ivory" aria-labelledby="sb-h3">
+        <div class="wrap sb-copy">
+            <span class="label">Capa 4</span>
+            <h2 id="sb-h3">El colado.</h2>
+            <p>El concreto se coloca y se nivela mientras todavía es trabajable. El clima y el momento importan tanto como la técnica.</p>
+        </div>
+      </section>
+      <section class="sb-sec on-dark" data-bg="charcoal" aria-labelledby="sb-h4">
+        <div class="wrap sb-copy">
             <span class="label">Capa 5</span>
             <h2 id="sb-h4">Acabado limpio.</h2>
             <p>Aplanado y allanado hasta una superficie pareja, con orillas limpias y juntas de control que deciden dónde se mueve el concreto mientras cura.</p>
             <p class="sb-actions"><a class="btn btn--primary" href="#estimate">Solicite un estimado</a><a class="sb-phone" href="tel:+14703920670">Llame al (470) 392-0670</a></p>
-        </div></div>
-    </section>
+        </div>
+      </section>
+      </div>
+    </div>
 
   </main>
 
@@ -836,6 +839,6 @@
     </div>
   </div>
 
-  <script src="../assets/js/main.js?v=7c971cbc" defer></script>
+  <script src="../assets/js/main.js?v=39ad477c" defer></script>
 </body>
 </html>

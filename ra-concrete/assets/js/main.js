@@ -418,14 +418,13 @@
 var SB_FRAMES = 72;
 var SB_SHEETS_D = ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/4b7c17ba-7aa1-427c-87ae-b3d6fe284b1b.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/f2bd3986-ffe0-45f5-abe4-08adc2e814d5.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/a8cb8cdd-b664-4561-8a7e-cf21e19f2e59.webp"];
 var SB_SHEETS_M = ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/b5eb9b0d-15a6-4e4e-aa17-bce327a33259.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/1f01d20d-ab42-46f5-a07e-2a1139e23aed.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/ad047f44-d519-4df5-9388-a4997a98443f.webp"];
-/* How a slab is built: one AI-rendered build (bare clay -> forms -> base -> steel -> pour -> finished patio)
-   sits fixed behind the whole page and advances with scroll. Each step window between sections lands on its stage. */
+/* How a slab is built: an AI-rendered build (bare clay -> forms and steel -> pour -> finished patio)
+   scrubs frame by frame with scroll while the steps scroll over it. Frames are packed 6x4 per sprite sheet. */
 (function () {
-  var cv = document.querySelector("[data-scene]"), wins = [].slice.call(document.querySelectorAll(".bw"));
-  if (!cv || !wins.length) return;
+  var root = document.querySelector(".sb"), cv = root && root.querySelector("[data-scene]");
+  if (!cv) return;
   var SHEETS = window.matchMedia("(min-width: 900px)").matches ? SB_SHEETS_D : SB_SHEETS_M;
   var COLS = 6, ROWS = 4, PER = COLS * ROWS, N = SB_FRAMES;
-  var STAGE = [0.12, 0.16, 0.31, 0.56, 1]; // video time (0-1) for forms, base, steel, pour, finished
   var ctx = cv.getContext("2d"), imgs = [], fw = 0, fh = 0, cur = -1, queued = false;
   function load(i) {
     var im = new Image(); im.decoding = "async";
@@ -434,22 +433,25 @@ var SB_SHEETS_M = ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqL
   }
   load(0);
   window.addEventListener("load", function () { for (var i = 1; i < SHEETS.length; i++) load(i); });
-  function size() { var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(window.innerWidth * d); cv.height = Math.round(window.innerHeight * d); cur = -1; }
+  function size() {
+    var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cur = -1;
+  }
   function draw(f) {
     var s = Math.floor(f / PER), im = imgs[s];
     while ((!im || !im.complete || !im.naturalWidth) && s > 0) { s--; im = imgs[s]; f = s * PER + PER - 1; }
     if (!im || !im.complete || !im.naturalWidth) return;
-    var c = f % PER, k = Math.max(cv.width / fw, cv.height / fh), w = fw * k, h = fh * k;
-    ctx.drawImage(im, (c % COLS) * fw, Math.floor(c / COLS) * fh, fw, fh, (cv.width - w) / 2, (cv.height - h) * 0.7, w, h);
+    var c = f % PER, sx = (c % COLS) * fw, sy = Math.floor(c / COLS) * fh;
+    var k = Math.max(cv.width / fw, cv.height / fh), w = fw * k, h = fh * k;
+    ctx.drawImage(im, sx, sy, fw, fh, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
   }
   function update() {
     queued = false;
-    var y = window.scrollY, vh = window.innerHeight, px = 0, pt = 0, t = 1;
-    for (var i = 0; i < wins.length; i++) {
-      var r = wins[i].getBoundingClientRect(), wy = y + r.top + r.height / 2 - vh / 2;
-      if (y <= wy) { t = pt + (STAGE[i] - pt) * Math.max(0, Math.min(1, (y - px) / Math.max(1, wy - px))); break; }
-      px = wy; pt = STAGE[i];
-    }
+    var r = root.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    // The render spends more time on the pour and finish than on forms and steel, so map scroll to video time in steps
+    var K = [[0, 0], [0.25, 0.15], [0.5, 0.33], [0.75, 0.58], [1, 1]], t = 1;
+    for (var i = 1; i < K.length; i++) if (p <= K[i][0]) { t = K[i - 1][1] + (p - K[i - 1][0]) / (K[i][0] - K[i - 1][0]) * (K[i][1] - K[i - 1][1]); break; }
     var f = Math.round(t * (N - 1));
     if (f !== cur) { cur = f; draw(f); }
   }
