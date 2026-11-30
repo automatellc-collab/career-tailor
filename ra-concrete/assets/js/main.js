@@ -449,7 +449,10 @@ var SB_SHEETS_M = ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqL
     queued = false;
     var r = root.getBoundingClientRect(), vh = window.innerHeight;
     var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-    var f = Math.round(p * (N - 1));
+    // The render spends more time on the pour and finish than on forms and steel, so map scroll to video time in steps
+    var K = [[0, 0], [0.25, 0.15], [0.5, 0.33], [0.75, 0.58], [1, 1]], t = 1;
+    for (var i = 1; i < K.length; i++) if (p <= K[i][0]) { t = K[i - 1][1] + (p - K[i - 1][0]) / (K[i][0] - K[i - 1][0]) * (K[i][1] - K[i - 1][1]); break; }
+    var f = Math.round(t * (N - 1));
     if (f !== cur) { cur = f; draw(f); }
   }
   function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
