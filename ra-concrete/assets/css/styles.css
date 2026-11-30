@@ -1434,3 +1434,8 @@ html.popup-lock { overflow: hidden; }
   .sb-copy > * { max-width: none !important; }
   .sb-copy { margin-left: max(var(--gutter), calc((100vw - 1200px) / 2)); }
 }
+
+/* Recent work: the job video leads the section, above the job cards */
+.proof-video { margin: 0 0 28px; }
+.proof-video .ig-card { min-height: 420px; }
+@media (min-width: 900px) { .proof-video .ig-card { min-height: 520px; } }
