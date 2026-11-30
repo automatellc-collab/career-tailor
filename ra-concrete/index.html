@@ -24,7 +24,7 @@
   <link rel="icon" href="assets/img/favicon-32.png?v=599f54cf" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=da0332b9">
   <link rel="preload" href="assets/fonts/archivo-var.woff2?v=0316d5d0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=f9db9aed">
+  <link rel="stylesheet" href="assets/css/styles.css?v=11359e03">
 
   <link rel="alternate" hreflang="es" href="https://raconcreteatl.com/es/">
   <link rel="alternate" hreflang="en" href="https://raconcreteatl.com/">
@@ -712,17 +712,11 @@
       </div>
     </section>
 
-    <!-- How a slab is built: sections scroll up behind a pinned slab that gains a layer with each one -->
+    <!-- How a slab is built: a pinned scene that builds itself (Architectural Assembly scrub) while the steps scroll over it -->
     <div class="sb" id="how-its-built">
       <div class="sb-pin" aria-hidden="true">
-        <div class="sb-slab">
-          <img class="sb-f" data-f="0" src="assets/img/build-1-forms.jpg?v=1d265228" alt="" width="720" height="900" decoding="async">
-          <img class="sb-f" data-f="1" src="assets/img/build-2-base.jpg?v=595ab293" alt="" width="720" height="900" decoding="async" loading="lazy">
-          <img class="sb-f" data-f="2" src="assets/img/build-3-steel.jpg?v=790094fa" alt="" width="720" height="900" decoding="async" loading="lazy">
-          <img class="sb-f" data-f="3" src="assets/img/build-4-pour.jpg?v=95f3b9e2" alt="" width="720" height="900" decoding="async" loading="lazy">
-          <img class="sb-f" data-f="4" src="assets/img/build-5-finish.jpg?v=f2b94c2d" alt="" width="720" height="900" decoding="async" loading="lazy">
-        </div>
-        <span class="sb-note">Photos: an R&amp;A slab in Rome, GA</span>
+        <canvas class="sb-scene" data-scene width="960" height="540"></canvas>
+        <span class="sb-note">Illustration of a typical patio build</span>
       </div>
       <div class="sb-secs">
       <section class="sb-sec" data-bg="ivory" aria-labelledby="sb-h0">
@@ -850,6 +844,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=de6992c8" defer></script>
+  <script src="assets/js/main.js?v=231685ac" defer></script>
 </body>
 </html>

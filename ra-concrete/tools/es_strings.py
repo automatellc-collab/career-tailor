@@ -380,8 +380,8 @@ PAIRS = [
     ('<p class="why-ask">Ask us how each one applies to your project: <a',
      '<p class="why-ask">Pregúntenos cómo aplica cada uno a su proyecto: <a'),
     # How a slab is built (scroll section)
-    ('<span class="sb-note">Photos: an R&amp;A slab in Rome, GA</span>',
-     '<span class="sb-note">Fotos: una losa de R&amp;A en Rome, GA</span>'),
+    ('<span class="sb-note">Illustration of a typical patio build</span>',
+     '<span class="sb-note">Ilustración de un patio típico</span>'),
     ('<span class="label">08 &mdash; How a slab is built</span>',
      '<span class="label">08 &mdash; Cómo se construye una losa</span>'),
     ('>It starts below the surface.</h2>',
