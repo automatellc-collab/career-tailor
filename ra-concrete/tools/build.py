@@ -6,6 +6,8 @@
    content hash (styles.css?v=1a2b3c4d), so browsers fetch a changed file
    immediately instead of reusing an old cached copy.
 2. Regenerates es/index.html from index.html (tools/build_es.py).
+3. Regenerates the service-area and service pages, English and Spanish,
+   and sitemap.xml (tools/build_local.py).
 """
 import hashlib
 import re
@@ -42,5 +44,7 @@ if __name__ == "__main__":
         stamp(page)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_es  # noqa: E402
+    import build_local  # noqa: E402
 
     build_es.main()
+    build_local.main()
