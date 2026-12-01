@@ -422,43 +422,51 @@
   if (year) year.textContent = new Date().getFullYear();
 })();
 
-/* How a slab is built: each section that scrolls up under the pinned slab adds the next layer.
-   Between layers the slab lifts, tips back, drops and lands with a small bounce. */
+/* Build-scene sprite sheets (72 frames, 6x4 per sheet). AI illustration; copy into assets/ before launch. */
+var SB_FRAMES = 72;
+var SB_SHEETS_D = ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/4b7c17ba-7aa1-427c-87ae-b3d6fe284b1b.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/f2bd3986-ffe0-45f5-abe4-08adc2e814d5.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/a8cb8cdd-b664-4561-8a7e-cf21e19f2e59.webp"];
+var SB_SHEETS_M = ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/b5eb9b0d-15a6-4e4e-aa17-bce327a33259.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/1f01d20d-ab42-46f5-a07e-2a1139e23aed.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/ad047f44-d519-4df5-9388-a4997a98443f.webp"];
+/* How a slab is built: an AI-rendered build (bare clay -> forms and steel -> pour -> finished patio)
+   scrubs frame by frame with scroll while the steps scroll over it. Frames are packed 6x4 per sprite sheet. */
 (function () {
-  var root = document.querySelector(".sb");
-  if (!root) return;
-  var slab = root.querySelector(".sb-slab");
-  var frames = [].slice.call(root.querySelectorAll(".sb-f"));
-  var secs = [].slice.call(root.querySelectorAll(".sb-sec"));
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var queued = false;
-  function clamp(v) { return Math.min(1, Math.max(0, v)); }
+  var root = document.querySelector(".sb"), cv = root && root.querySelector("[data-scene]");
+  if (!cv) return;
+  var SHEETS = window.matchMedia("(min-width: 900px)").matches ? SB_SHEETS_D : SB_SHEETS_M;
+  var COLS = 6, ROWS = 4, PER = COLS * ROWS, N = SB_FRAMES;
+  var ctx = cv.getContext("2d"), imgs = [], fw = 0, fh = 0, cur = -1, queued = false;
+  function load(i) {
+    var im = new Image(); im.decoding = "async";
+    im.onload = function () { if (!fw) { fw = im.naturalWidth / COLS; fh = im.naturalHeight / ROWS; } cur = -1; queue(); };
+    im.src = SHEETS[i]; imgs[i] = im;
+  }
+  load(0);
+  window.addEventListener("load", function () { for (var i = 1; i < SHEETS.length; i++) load(i); });
+  function size() {
+    var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cur = -1;
+  }
+  function draw(f) {
+    var s = Math.floor(f / PER), im = imgs[s];
+    while ((!im || !im.complete || !im.naturalWidth) && s > 0) { s--; im = imgs[s]; f = s * PER + PER - 1; }
+    if (!im || !im.complete || !im.naturalWidth) return;
+    var c = f % PER, sx = (c % COLS) * fw, sy = Math.floor(c / COLS) * fh;
+    var k = Math.max(cv.width / fw, cv.height / fh), w = fw * k, h = fh * k;
+    ctx.drawImage(im, sx, sy, fw, fh, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+  }
   function update() {
     queued = false;
-    var vh = window.innerHeight;
-    var fade = secs.map(function (s, k) { return k === 0 ? 1 : clamp((vh * 0.78 - s.getBoundingClientRect().top) / (vh * 0.48)); });
-    if (still.matches) fade = fade.map(function (f) { return f >= 0.5 ? 1 : 0; });
-    var top = 0, moving = -1;
-    fade.forEach(function (f, k) { if (f >= 1) top = k; if (k > 0 && f > 0 && f < 1 && moving < 0) moving = k; });
-    frames.forEach(function (im, k) { im.style.opacity = k < top ? 0 : k === top ? 1 : clamp((fade[k] - 0.45) / 0.2); });
-    var dy = 0, tilt = 0, ps = 1;
-    if (moving > 0 && !still.matches) {
-      var u = fade[moving], small = window.innerWidth < 900;
-      var L = vh * (small ? 0.04 : 0.07), D = vh * (small ? 0.02 : 0.035), T = small ? 24 : 36, v;
-      if (u < 0.3) { v = u / 0.3; dy = -L * (1 - (1 - v) * (1 - v)); }
-      else if (u < 0.75) { v = (u - 0.3) / 0.45; dy = -L + (L + D) * v * v; }
-      else { v = (u - 0.75) / 0.25; dy = D * Math.cos(Math.PI * v * 1.5) * (1 - v); }
-      tilt = Math.sin(Math.PI * Math.min(1, u / 0.8)) * T;
-      ps = 1 - 0.05 * Math.sin(Math.PI * u);
-    }
-    slab.style.setProperty("--dy", dy.toFixed(1) + "px");
-    slab.style.setProperty("--tilt", tilt.toFixed(1) + "deg");
-    slab.style.setProperty("--ps", ps.toFixed(3));
+    var r = root.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    // The render spends more time on the pour and finish than on forms and steel, so map scroll to video time in steps
+    var K = [[0, 0], [0.25, 0.15], [0.5, 0.33], [0.75, 0.58], [1, 1]], t = 1;
+    for (var i = 1; i < K.length; i++) if (p <= K[i][0]) { t = K[i - 1][1] + (p - K[i - 1][0]) / (K[i][0] - K[i - 1][0]) * (K[i][1] - K[i - 1][1]); break; }
+    var f = Math.round(t * (N - 1));
+    if (f !== cur) { cur = f; draw(f); }
   }
   function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
   window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", queue);
-  update();
+  window.addEventListener("resize", function () { size(); queue(); });
+  size(); update();
 })();
 
 /* Job video behind the Instagram card: plays muted while on screen, never with reduced motion, and can be paused. */
