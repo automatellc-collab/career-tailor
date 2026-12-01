@@ -50,6 +50,9 @@ PATHS = [
     ('src="assets/', 'src="../assets/'),
     ('href="assets/', 'href="../assets/'),
     ('content="assets/', 'content="../assets/'),
+    # Generated local pages live under /es/ with Spanish folder names.
+    ('href="service-areas/', 'href="areas-de-servicio/'),
+    ('href="services/', 'href="servicios/'),
 ]
 
 

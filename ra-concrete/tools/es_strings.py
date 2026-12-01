@@ -474,4 +474,14 @@ PAIRS = [
      '<figcaption>Rosa Maria S. &middot; reseña en Google (en inglés)</figcaption>'),
     ('<label>Leave this field empty <input type="text" name="_gotcha"',
      '<label>Deje este campo vacío <input type="text" name="_gotcha"'),
+
+    # Links to the generated local pages (tools/build_local.py)
+    ('<a class="text-link" href="services/">How we do each service, step by step</a>',
+     '<a class="text-link" href="services/">Cómo hacemos cada servicio, paso a paso</a>'),
+    ('<a class="text-link" href="service-areas/">What building with concrete is like in each town</a>',
+     '<a class="text-link" href="service-areas/">Cómo es trabajar con concreto en cada ciudad</a>'),
+    ('<li><a href="services/">All services</a></li>',
+     '<li><a href="services/">Todos los servicios</a></li>'),
+    ('<li><a href="service-areas/">Service areas</a></li>',
+     '<li><a href="service-areas/">Áreas de servicio</a></li>'),
 ]

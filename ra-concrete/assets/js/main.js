@@ -151,14 +151,22 @@
     var update = function () {
       sticky.classList.toggle("is-visible", !heroVisible && !estimateVisible);
     };
-    new IntersectionObserver(function (e) {
-      heroVisible = e[0].isIntersecting;
+    // Local pages have neither a hero nor the estimate form: show the bar from the start.
+    if (hero) {
+      new IntersectionObserver(function (e) {
+        heroVisible = e[0].isIntersecting;
+        update();
+      }).observe(hero);
+    } else {
+      heroVisible = false;
       update();
-    }).observe(hero);
-    new IntersectionObserver(function (e) {
-      estimateVisible = e[0].isIntersecting;
-      update();
-    }).observe(estimate);
+    }
+    if (estimate) {
+      new IntersectionObserver(function (e) {
+        estimateVisible = e[0].isIntersecting;
+        update();
+      }).observe(estimate);
+    }
   }
 
   /* ---- Estimate form ------------------------------------------------- */
