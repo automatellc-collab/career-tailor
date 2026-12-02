@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deluxe Creative Homes · Cleaning &amp; Home Renovations</title>
+<meta name="description" content="Residential and commercial cleaning plus tile installation, bathroom renovations, hardwood flooring and painting. Call or text TaTa at (732) 939-4338.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+Built from Figma "Deluxe Creative Homes — website" (Hero / Desktop 1440, Hero / Mobile 390).
+COLOUR onyx #0e0d0b · onyx-2 #1a1815 · gold #c9a24b (from the logo) · gold-lt #e6cf8f · porcelain #f4f3f0 · ivory text #f7f3ea
+TYPE   Marcellus (display, echoes the flared serif in their logo) + Manrope (body)
+IDEA   two doors: the same team for the weekly clean and the renovation. One gold-on-black brand, porcelain light sections like the tile they lay.
+*/
+:root{
+  --onyx:#0e0d0b; --onyx-2:#1a1815; --line:#3a342a; --gold:#c9a24b; --gold-lt:#e6cf8f; --gold-dk:#a8832f;
+  --porcelain:#f4f3f0; --ivory:#f7f3ea; --muted:#cfc8ba; --ink:#16140f; --stone:#5f594f;
+  --display:"Marcellus",Georgia,serif; --body:"Manrope",system-ui,sans-serif;
+  --max:1312px; --pad:20px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--onyx);color:var(--ivory);font:400 17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;line-height:1.06;letter-spacing:-.005em}
+p{margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:2px;font:700 16px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.btn-gold{background:var(--gold);color:var(--onyx)}
+.btn-gold:hover{background:var(--gold-lt)}
+.btn-line{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn-line:hover{background:rgba(201,162,75,.12)}
+.btn-ink{background:var(--onyx);color:var(--ivory)}
+.btn-ink:hover{background:#2a2620}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(14,13,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid #24211c}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.mark svg{flex:none}
+.mark b{display:block;font:400 22px/1 var(--display);color:var(--gold);letter-spacing:.04em}
+.mark small{display:block;font:700 9px/1.3 var(--body);letter-spacing:.28em;color:var(--gold-lt)}
+.top nav{display:none;gap:32px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ivory);padding:12px 0}
+.top nav a:hover{color:var(--gold-lt)}
+.top .btn{min-height:44px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero .wrap{padding-top:32px;padding-bottom:40px;display:grid;gap:24px}
+.hero-head{display:grid;gap:16px;align-items:end}
+.hero h1{font-size:clamp(42px,6.4vw,88px);color:var(--ivory)}
+.hero .lede{color:var(--muted);max-width:44ch}
+.doors{display:grid;gap:12px}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:300px;padding:22px;border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none;isolation:isolate}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,13,11,.05) 20%,rgba(14,13,11,.88) 78%)}
+.door:hover img{transform:scale(1.03)}
+.door h2{font-size:clamp(32px,3.4vw,46px)}
+.door p{color:var(--muted);max-width:40ch}
+.door .btn{align-self:flex-start;margin-top:6px}
+
+/* light sections */
+.light{background:var(--porcelain);color:var(--ink)}
+section.block{padding:84px 0}
+.head{display:grid;gap:12px;margin-bottom:36px;max-width:760px}
+.head h2{font-size:clamp(36px,4.6vw,60px)}
+.head p{color:var(--stone);font-size:18px}
+.dark .head p{color:var(--muted)}
+.kicker{font:700 12px/1 var(--body);letter-spacing:.22em;color:var(--gold-dk)}
+.dark .kicker{color:var(--gold)}
+
+.cards{display:grid;gap:18px;list-style:none;margin:0;padding:0}
+.card{background:#fff;border:1px solid #e4e1da;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.card .in{padding:20px 22px 24px;display:grid;gap:10px}
+.card h3{font-size:28px}
+.card p{color:var(--stone)}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--stone)}
+.card li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;transform:rotate(45deg) translateY(-2px);border:1px solid var(--gold-dk)}
+.dark .card{background:var(--onyx-2);border-color:var(--line)}
+.dark .card p,.dark .card ul{color:var(--muted)}
+.note{margin-top:18px;font-size:13px;color:var(--stone)}
+.dark .note{color:#8f887b}
+
+/* about */
+.about .wrap{display:grid;gap:32px;align-items:center}
+.portrait{width:min(300px,70%);aspect-ratio:240/335;border-radius:200px 200px 4px 4px;overflow:hidden;border:1px solid var(--gold)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(36px,4.6vw,60px)}
+.about p{color:var(--muted);max-width:56ch}
+.about .copy{display:grid;gap:16px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:s}
+.steps li{counter-increment:s;padding:22px;border-top:1px solid #d9d5cc;display:grid;gap:8px}
+.steps li::before{content:counter(s);font:400 40px/1 var(--display);color:var(--gold-dk)}
+.steps h3{font-size:24px}
+.steps p{color:var(--stone)}
+
+/* transformation (pinned scrub near the end) */
+.tf{position:relative;height:400vh;height:400svh;background:var(--onyx)}
+.tf-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tf-pin canvas{position:absolute;left:0;top:0;width:100%;height:60%}
+.tf-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,13,11,0) 42%,rgba(14,13,11,.9) 60%,var(--onyx) 70%)}
+.tf-copy{position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:1}
+.tf-copy .wrap{display:grid;gap:10px}
+.tf-stage{font:700 12px/1 var(--body);letter-spacing:.22em;color:var(--gold)}
+.tf h2{font-size:clamp(34px,4.6vw,64px);max-width:16ch}
+.tf p{color:var(--muted);max-width:44ch;min-height:3.2em}
+.tf-bar{height:2px;background:#2b2721;max-width:320px;margin-top:8px}
+.tf-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.tf-tag{position:absolute;right:var(--pad);top:calc(60% - 30px);z-index:1;font-size:12px;color:#d8d1c3;background:rgba(14,13,11,.55);padding:4px 8px;border-radius:2px}
+
+/* quote */
+.quote .wrap{display:grid;gap:36px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{font:400 16px var(--body);color:var(--ink);background:#fff;border:1px solid #cfcac0;border-radius:2px;padding:13px 14px;min-height:50px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.form-note{font-size:14px;color:var(--stone)}
+.contact-lines{display:grid;gap:14px;font-size:18px}
+.contact-lines a{display:inline-block;padding:6px 0;font:400 clamp(30px,3.6vw,44px)/1.1 var(--display);color:var(--ink);text-decoration:none}
+
+footer{background:var(--onyx);color:var(--muted);padding:40px 0 112px;font-size:15px;border-top:1px solid #24211c}
+footer .wrap{display:grid;gap:14px}
+footer a{color:var(--gold-lt)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(14,13,11,.96);border-top:1px solid #24211c}
+.dock .btn{min-height:48px}
+
+@media (min-width:760px){
+  :root{--pad:40px}
+  .doors{grid-template-columns:1fr 1fr;gap:20px}
+  .door{min-height:440px;padding:28px}
+  .cards.two{grid-template-columns:1fr 1fr}
+  .cards.four{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1080px){
+  :root{--pad:64px}
+  .top nav{display:flex}
+  .hero .wrap{padding-top:64px;padding-bottom:80px;gap:40px}
+  .hero-head{grid-template-columns:1.5fr 1fr;gap:64px}
+  .cards.four{grid-template-columns:repeat(4,1fr)}
+  .about .wrap{grid-template-columns:.8fr 1.2fr;gap:64px}
+  .portrait{width:100%;max-width:380px;justify-self:center}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .tf-pin canvas{height:100%}
+  .tf-pin::after{background:linear-gradient(90deg,rgba(14,13,11,.88) 0%,rgba(14,13,11,.55) 32%,rgba(14,13,11,0) 58%)}
+  .tf-copy{bottom:auto;top:50%;transform:translateY(-50%)}
+  .tf-tag{top:auto;bottom:16px}
+  .quote .wrap{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+  .dock{display:none}
+  footer{padding-bottom:40px}
+}
+@media (max-width:519px){.top .num{display:none}.mark b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Deluxe Creative Homes, home">
+      <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1 25 15 13 29 1 15Z" fill="none" stroke="#c9a24b" stroke-width="1.5"/><path d="M7 15.5 13 10l6 5.5M9 14v5h8v-5" fill="none" stroke="#c9a24b" stroke-width="1.2"/></svg>
+      <span><b>DELUXE</b><small>CREATIVE HOMES</small></span>
+    </a>
+    <nav aria-label="Main"><a href="#cleaning">Cleaning</a><a href="#renovations">Renovations</a><a href="#about">About</a><a href="#quote">Get a quote</a></nav>
+    <a class="btn btn-line" href="tel:+17329394338">Call<span class="num">&nbsp;(732) 939-4338</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-head">
+        <h1 id="hero-h">Spotless homes. Beautiful renovations.</h1>
+        <p class="lede">One team for the weekly clean and the bathroom you've been meaning to redo. Residential and commercial cleaning, tile, hardwood floors, painting and full bathroom renovations.</p>
+      </div>
+      <div class="doors">
+        <a class="door" href="#cleaning">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/53c6e8f5-3265-4849-96e9-d51cb9fd023e.webp" alt="" width="1200" height="900" fetchpriority="high">
+          <h2>Cleaning</h2>
+          <p>Homes and businesses, cleaned top to bottom on a schedule that suits you.</p>
+          <span class="btn btn-gold">See cleaning services</span>
+        </a>
+        <a class="door" href="#renovations">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/7b1395d6-cf54-455a-b220-3f75613936ee.webp" alt="" width="1200" height="900">
+          <h2>Renovations</h2>
+          <p>Tile, bathrooms, hardwood floors and painting, finished and cleaned before we leave.</p>
+          <span class="btn btn-gold">See renovation services</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block light" id="cleaning" aria-labelledby="clean-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">CLEANING</span>
+        <h2 id="clean-h">A clean you notice the moment you walk in.</h2>
+        <p>Regular visits or a one-time deep clean, for homes and for workplaces.</p>
+      </div>
+      <ul class="cards two">
+        <li class="card">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/53c6e8f5-3265-4849-96e9-d51cb9fd023e.webp" alt="Gloved hand polishing a white marble kitchen counter" loading="lazy" width="1200" height="900">
+          <div class="in">
+            <h3>Residential cleaning</h3>
+            <p>Weekly, every other week, monthly or one time.</p>
+            <ul><li>Kitchens and bathrooms</li><li>Dusting, floors and baseboards</li><li>Deep cleans and move-in or move-out cleans</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/f97fc130-9ffc-4f80-9b28-3e236bfeb8df.webp" alt="Clean office lobby with a freshly mopped glossy floor" loading="lazy" width="1200" height="900">
+          <div class="in">
+            <h3>Commercial cleaning</h3>
+            <p>Offices and workspaces, scheduled around your hours.</p>
+            <ul><li>Offices, lobbies and common areas</li><li>Restrooms and break rooms</li><li>After-hours visits on request</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block dark" id="renovations" aria-labelledby="reno-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">RENOVATIONS &amp; HOME IMPROVEMENT</span>
+        <h2 id="reno-h">The upgrades, done by the team that cleans up after.</h2>
+        <p>Every project ends with a full clean, so the room is ready to use the day we finish.</p>
+      </div>
+      <ul class="cards four">
+        <li class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/6616a8e7-d94e-4671-a41e-fe63b38775ce.webp" alt="Marble-look porcelain tiles being set on a floor" loading="lazy" width="1200" height="900"><div class="in"><h3>Tile installation</h3><p>Floors, walls, showers and backsplashes, laid level with clean grout lines.</p></div></li>
+        <li class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/7b1395d6-cf54-455a-b220-3f75613936ee.webp" alt="Renovated bathroom with glass shower and gold fixtures" loading="lazy" width="1200" height="900"><div class="in"><h3>Bathroom renovations</h3><p>From a new vanity to a full tear-out with a walk-in shower.</p></div></li>
+        <li class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/24f44a5c-ed71-4334-87c2-7b0a3a3d3113.webp" alt="Newly installed wide-plank oak floor in a sunlit room" loading="lazy" width="1200" height="900"><div class="in"><h3>Hardwood flooring</h3><p>New hardwood installed room by room or across the whole floor.</p></div></li>
+        <li class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/0cde462e-5780-43d2-a163-363988ce8e24.webp" alt="Freshly painted dark accent wall with a crisp edge" loading="lazy" width="1200" height="900"><div class="in"><h3>Painting</h3><p>Interior walls, ceilings, trim and accent walls with crisp edges.</p></div></li>
+      </ul>
+      <p class="note">Photos on this page are illustrations.</p>
+    </div>
+  </section>
+
+  <section class="block dark about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="portrait"><img src="img/tata.jpg" alt="TaTa Alves in a black and gold uniform" width="240" height="335" loading="lazy"></div>
+      <div class="copy">
+        <span class="kicker">MEET TATA</span>
+        <h2 id="about-h">You call TaTa. TaTa shows up.</h2>
+        <p>Deluxe Creative Homes is run by TaTa Alves. The person who answers your call is the person who walks your home, gives you the quote and checks the work at the end.</p>
+        <p>Cleaning and renovation under one roof means one number to call, one schedule to manage, and no mess left behind when the project is done.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+          <a class="btn btn-gold" href="tel:+17329394338">Call (732) 939-4338</a>
+          <a class="btn btn-line" href="sms:+17329394338">Send a text</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block light" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">HOW IT WORKS</span>
+        <h2 id="how-h">From first text to a finished room.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Tell us what you need</h3><p>Call or text a few photos of the space and what you'd like done.</p></li>
+        <li><h3>Walkthrough and quote</h3><p>We look at the space in person and give you a clear written quote.</p></li>
+        <li><h3>The work</h3><p>We show up on the day we agreed and keep you posted as we go.</p></li>
+        <li><h3>Final clean and walkthrough</h3><p>We clean up, walk the finished space with you and fix anything you flag.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tf" aria-labelledby="tf-h" data-tf>
+    <div class="tf-pin">
+      <canvas data-tf-canvas width="960" height="540" aria-hidden="true"></canvas>
+      <span class="tf-tag">Illustration</span>
+      <div class="tf-copy">
+        <div class="wrap">
+          <span class="tf-stage" data-tf-stage>BEFORE</span>
+          <h2 id="tf-h" data-tf-title>The bathroom you've been putting off.</h2>
+          <p data-tf-text>Keep scrolling to watch it come together.</p>
+          <div class="tf-bar" aria-hidden="true"><i data-tf-bar></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block light quote" id="quote" aria-labelledby="quote-h">
+    <div class="wrap">
+      <div class="head" style="margin:0">
+        <span class="kicker">GET A QUOTE</span>
+        <h2 id="quote-h">Tell us about your space.</h2>
+        <p>Fill this in and it opens a text to TaTa with your details, ready to send. Add photos in the text if you have them.</p>
+        <div class="contact-lines" style="margin-top:18px">
+          <a href="tel:+17329394338">(732) 939-4338</a>
+          <span>Call or text</span>
+        </div>
+      </div>
+      <form data-quote novalidate>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>What do you need?
+          <select name="service" required>
+            <option value="">Choose one</option>
+            <option>Residential cleaning</option>
+            <option>Commercial cleaning</option>
+            <option>Tile installation</option>
+            <option>Bathroom renovation</option>
+            <option>Hardwood flooring</option>
+            <option>Painting</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Town or zip code<input name="where" autocomplete="postal-code"></label>
+        <label>Details<textarea name="details" placeholder="Rooms, size, timing, anything we should know"></textarea></label>
+        <button class="btn btn-ink" type="submit">Text my request to TaTa</button>
+        <p class="form-note" data-form-msg role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark" style="pointer-events:none"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1 25 15 13 29 1 15Z" fill="none" stroke="#c9a24b" stroke-width="1.5"/><path d="M7 15.5 13 10l6 5.5M9 14v5h8v-5" fill="none" stroke="#c9a24b" stroke-width="1.2"/></svg><span><b>DELUXE</b><small>CREATIVE HOMES</small></span></span>
+    <p>Residential &amp; commercial cleaning · Tile · Bathroom renovations · Hardwood flooring · Painting</p>
+    <p>Call or text <a href="tel:+17329394338">(732) 939-4338</a></p>
+    <p style="font-size:13px">Site preview by Auto-Mate Labs.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-line" href="tel:+17329394338">Call</a>
+  <a class="btn btn-gold" href="#quote">Get a quote</a>
+</div>
+
+<script>
+{
+  // Bathroom transformation: 72 frames packed 6x4 per sprite sheet, scrubbed by scroll.
+  const SHEETS = matchMedia("(min-width: 1080px)").matches ? ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/e4034711-5009-475e-9878-4aa2e8229505.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/57df6a43-12f2-4225-ab50-06caf3d4b16d.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/1354f1e5-519e-49bc-a817-431d8b3493c6.webp"] : ["https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/976b8ac8-e22a-4862-bace-1bbf995cdd02.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/f83403b8-d857-4a8f-9bbb-e2fed18ac8fc.webp", "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/d7bdf896-58f4-40c7-a5b0-9d0ac99857d6.webp"];
+  const N = 72, COLS = 6, ROWS = 4, PER = 24;
+  const STAGES = [
+    [0,    "BEFORE",          "The bathroom you've been putting off.", "Keep scrolling to watch it come together."],
+    [0.25, "TEAR-OUT & PREP", "Down to the studs.",                     "Old tile and tub out, walls prepped and level."],
+    [0.5,  "TILE & SHOWER",   "Tile, laid straight.",                   "Large-format tile and a walk-in glass shower."],
+    [0.8,  "FINISHED",        "Renovated. And cleaned.",                "We leave it spotless, ready to use tonight."]
+  ];
+  const sec = document.querySelector("[data-tf]"), cv = sec.querySelector("[data-tf-canvas]"), ctx = cv.getContext("2d");
+  const $s = sec.querySelector("[data-tf-stage]"), $t = sec.querySelector("[data-tf-title]"), $p = sec.querySelector("[data-tf-text]"), $b = sec.querySelector("[data-tf-bar]");
+  const imgs = []; let fw = 0, fh = 0, cur = -1, stage = -1, queued = false;
+  const load = k => { const im = new Image(); im.decoding = "async"; im.onload = () => { if (!fw) { fw = im.naturalWidth / COLS; fh = im.naturalHeight / ROWS; } cur = -1; queue(); }; im.src = SHEETS[k]; imgs[k] = im; };
+  load(0); addEventListener("load", () => SHEETS.forEach((_, k) => k && load(k)));
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cur = -1; };
+  const draw = f => {
+    let s = Math.floor(f / PER), im = imgs[s];
+    while ((!im || !im.complete || !im.naturalWidth) && s > 0) { s--; im = imgs[s]; f = s * PER + PER - 1; }
+    if (!im || !im.complete || !im.naturalWidth) return;
+    const c = f % PER, k = Math.max(cv.width / fw, cv.height / fh), w = fw * k, h = fh * k;
+    ctx.drawImage(im, (c % COLS) * fw, Math.floor(c / COLS) * fh, fw, fh, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+  };
+  const update = () => {
+    queued = false;
+    const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    const f = Math.round(p * (N - 1)); if (f !== cur) { cur = f; draw(f); }
+    let i = 0; STAGES.forEach((s, k) => { if (p >= s[0]) i = k; });
+    if (i !== stage) { stage = i; $s.textContent = STAGES[i][1]; $t.textContent = STAGES[i][2]; $p.textContent = STAGES[i][3]; }
+    $b.style.width = (p * 100).toFixed(1) + "%";
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true }); addEventListener("resize", () => { size(); queue(); });
+  size(); update();
+
+  // Quote form: opens a text message to TaTa with the details filled in.
+  const form = document.querySelector("[data-quote]"), msg = document.querySelector("[data-form-msg]");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (!d.name || !d.phone || !d.service) { msg.textContent = "Please add your name, phone and what you need."; return; }
+    const body = `Hi TaTa, I'd like a quote.\nName: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}` + (d.where ? `\nArea: ${d.where}` : "") + (d.details ? `\nDetails: ${d.details}` : "");
+    msg.textContent = "Opening your messages app…";
+    location.href = "sms:+17329394338?&body=" + encodeURIComponent(body);
+  });
+}
+</script>
+</body>
+</html>
