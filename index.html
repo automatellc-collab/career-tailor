@@ -162,6 +162,33 @@ footer a{color:var(--gold-lt)}
   .dock{display:none}
   footer{padding-bottom:40px}
 }
+.btn-wa{background:#1f8f4e;color:#fff;gap:6px}
+.btn-wa:hover{background:#25a35a}
+.top-ctas{display:flex;gap:8px}
+.wa-link{color:var(--ink);font-weight:700}
+/* RingCatch demo (preview only) */
+.rc{background:var(--onyx-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rc .wrap{display:grid;gap:32px}
+.rc-flag{display:inline-block;padding:6px 10px;border:1px dashed var(--gold);color:var(--gold-lt);font-size:13px;border-radius:2px}
+.rc h2{font-size:clamp(34px,4.4vw,56px)}
+.rc .copy{display:grid;gap:14px;align-content:start}
+.rc .copy p{color:var(--muted);max-width:50ch}
+.call{background:var(--onyx);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:16px}
+.call-top{display:flex;align-items:center;gap:14px}
+.call-play{width:56px;height:56px;border-radius:50%;border:0;background:var(--gold);color:var(--onyx);display:grid;place-items:center;cursor:pointer;flex:none}
+.call-play:hover{background:var(--gold-lt)}
+.call-who b{display:block;font:400 20px/1.2 var(--display)}
+.call-who span{font-size:14px;color:var(--muted)}
+.call-bar{height:3px;background:#2b2721}
+.call-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:300px;overflow:auto}
+.lines li{padding:10px 12px;border-radius:4px;font-size:15px;color:#8f887b;transition:color .2s ease,background-color .2s ease}
+.lines li b{display:block;font-size:11px;letter-spacing:.18em;margin-bottom:2px}
+.lines li.ai b{color:var(--gold)}
+.lines li.on{background:#24211c;color:var(--ivory)}
+.sms{background:#f4f3f0;color:var(--ink);border-radius:14px;padding:14px 16px;font-size:14px;max-width:340px}
+.sms small{display:block;color:var(--stone);margin-bottom:6px}
+@media (min-width:1080px){.rc .wrap{grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}}
 @media (max-width:519px){.top .num{display:none}.mark b{font-size:19px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door img{transition:none}}
 </style>
@@ -175,7 +202,7 @@ footer a{color:var(--gold-lt)}
       <span><b>DELUXE</b><small>CREATIVE HOMES</small></span>
     </a>
     <nav aria-label="Main"><a href="#cleaning">Cleaning</a><a href="#renovations">Renovations</a><a href="#about">About</a><a href="#quote">Get a quote</a></nav>
-    <a class="btn btn-line" href="tel:+17329394338">Call<span class="num">&nbsp;(732) 939-4338</span></a>
+    <div class="top-ctas"><a class="btn btn-line" href="tel:+17329394338">Call<span class="num">&nbsp;(732) 939-4338</span></a><a class="btn btn-wa" href="https://wa.me/17329394338" rel="noopener" aria-label="Message on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span class="num">&nbsp;WhatsApp</span></a></div>
   </div>
 </header>
 
@@ -258,7 +285,7 @@ footer a{color:var(--gold-lt)}
         <p>Cleaning and renovation under one roof means one number to call, one schedule to manage, and no mess left behind when the project is done.</p>
         <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
           <a class="btn btn-gold" href="tel:+17329394338">Call (732) 939-4338</a>
-          <a class="btn btn-line" href="sms:+17329394338">Send a text</a>
+          <a class="btn btn-wa" href="https://wa.me/17329394338" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>&nbsp;WhatsApp Tayna</a>
         </div>
       </div>
     </div>
@@ -294,15 +321,35 @@ footer a{color:var(--gold-lt)}
     </div>
   </section>
 
+  <section class="block rc" id="ringcatch" aria-labelledby="rc-h">
+    <div class="wrap">
+      <div class="copy">
+        <span class="rc-flag">Preview for Tayna · not shown on the live site</span>
+        <h2 id="rc-h">Never miss a booking while you're on a job.</h2>
+        <p>RingCatch answers calls to Deluxe Creative Homes when you can't, takes the caller's details, and texts them straight to you. Press play to hear a sample call with your business name.</p>
+        <div class="sms" aria-label="Example of the text Tayna receives"><small>Text to Tayna, right after the call</small><b>New lead: Marcus</b><br>Bathroom renovation (new tile, walk-in shower)<br>555-0188 · prefers weekday evenings</div>
+      </div>
+      <div class="call">
+        <div class="call-top">
+          <button class="call-play" type="button" data-rc-play aria-label="Play sample call"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-rc-icon><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="call-who"><b>Incoming call · Deluxe Creative Homes</b><span>Answered by RingCatch · sample, 53 seconds</span></div>
+        </div>
+        <div class="call-bar" aria-hidden="true"><i data-rc-bar></i></div>
+        <ol class="lines" data-rc-lines><li class="ai" data-t="0"><b>RINGCATCH</b>Thank you for calling Deluxe Creative Homes! This is the virtual assistant. Tayna is on a job right now, but I can help. Are you calling about cleaning, or a renovation?</li><li class="c" data-t="10.0"><b>CALLER</b>Hi, yeah. I'm thinking about redoing my master bathroom. New tile, and maybe a walk-in shower.</li><li class="ai" data-t="16.8"><b>RINGCATCH</b>Great, bathroom renovations are something Deluxe Creative Homes does. Can I get your name and the best number to reach you?</li><li class="c" data-t="23.9"><b>CALLER</b>Sure, it's Marcus. 555-0188.</li><li class="ai" data-t="28.5"><b>RINGCATCH</b>Thanks, Marcus. When would be a good time for Tayna to come take a look?</li><li class="c" data-t="32.6"><b>CALLER</b>Weekday evenings work best for me.</li><li class="ai" data-t="34.9"><b>RINGCATCH</b>Perfect. I'm sending your request to Tayna right now, and she'll reach out to confirm a walkthrough. You'll also get a text with a summary, so you can reply with a few photos of the bathroom. Anything else I can help with?</li><li class="c" data-t="46.8"><b>CALLER</b>Nope, that's great. Thanks!</li><li class="ai" data-t="49.1"><b>RINGCATCH</b>Thanks for calling Deluxe Creative Homes, Marcus. Have a great evening!</li></ol>
+        <audio data-rc-audio preload="none" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/9e84163c-961e-4dfb-acc1-a68fe0f1a088.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
   <section class="block light quote" id="quote" aria-labelledby="quote-h">
     <div class="wrap">
       <div class="head" style="margin:0">
         <span class="kicker">GET A QUOTE</span>
         <h2 id="quote-h">Tell us about your space.</h2>
-        <p>Fill this in and it opens a text to Tayna with your details, ready to send. Add photos in the text if you have them.</p>
+        <p>Fill this in and it opens WhatsApp (or a text) to Tayna with your details, ready to send. Add photos in the chat if you have them.</p>
         <div class="contact-lines" style="margin-top:18px">
           <a href="tel:+17329394338">(732) 939-4338</a>
-          <span>Call or text</span>
+          <span>Call, text or <a class="wa-link" href="https://wa.me/17329394338" rel="noopener">WhatsApp</a></span>
         </div>
       </div>
       <form data-quote novalidate>
@@ -322,7 +369,7 @@ footer a{color:var(--gold-lt)}
         </label>
         <label>Town or zip code<input name="where" autocomplete="postal-code"></label>
         <label>Details<textarea name="details" placeholder="Rooms, size, timing, anything we should know"></textarea></label>
-        <button class="btn btn-ink" type="submit">Text my request to Tayna</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn btn-wa" type="submit" value="wa"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>&nbsp;Send on WhatsApp</button><button class="btn btn-ink" type="submit" value="sms">Send by text</button></div>
         <p class="form-note" data-form-msg role="status"></p>
       </form>
     </div>
@@ -333,14 +380,14 @@ footer a{color:var(--gold-lt)}
   <div class="wrap">
     <span class="mark" style="pointer-events:none"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1 25 15 13 29 1 15Z" fill="none" stroke="#c9a24b" stroke-width="1.5"/><path d="M7 15.5 13 10l6 5.5M9 14v5h8v-5" fill="none" stroke="#c9a24b" stroke-width="1.2"/></svg><span><b>DELUXE</b><small>CREATIVE HOMES</small></span></span>
     <p>Residential &amp; commercial cleaning · Tile · Bathroom renovations · Hardwood flooring · Painting</p>
-    <p>Call or text <a href="tel:+17329394338">(732) 939-4338</a></p>
+    <p>Call, text or WhatsApp <a href="tel:+17329394338">(732) 939-4338</a> · <a href="https://wa.me/17329394338" rel="noopener">Open WhatsApp</a></p>
     <p style="font-size:13px">Site preview by Auto-Mate Labs.</p>
   </div>
 </footer>
 
 <div class="dock">
   <a class="btn btn-line" href="tel:+17329394338">Call</a>
-  <a class="btn btn-gold" href="#quote">Get a quote</a>
+  <a class="btn btn-wa" href="https://wa.me/17329394338" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>&nbsp;WhatsApp</a>
 </div>
 
 <script>
@@ -379,15 +426,31 @@ footer a{color:var(--gold-lt)}
   addEventListener("scroll", queue, { passive: true }); addEventListener("resize", () => { size(); queue(); });
   size(); update();
 
-  // Quote form: opens a text message to Tayna with the details filled in.
+
+  // RingCatch sample call: play/pause and highlight the line being spoken.
+  const au = document.querySelector("[data-rc-audio]"), playBtn = document.querySelector("[data-rc-play]"), icon = document.querySelector("[data-rc-icon]"), bar = document.querySelector("[data-rc-bar]");
+  const rows = [...document.querySelectorAll("[data-rc-lines] li")], box = document.querySelector("[data-rc-lines]");
+  const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+  playBtn.addEventListener("click", () => { au.paused ? au.play() : au.pause(); });
+  au.addEventListener("play", () => { icon.innerHTML = PAUSE; playBtn.setAttribute("aria-label", "Pause sample call"); });
+  au.addEventListener("pause", () => { icon.innerHTML = PLAY; playBtn.setAttribute("aria-label", "Play sample call"); });
+  au.addEventListener("timeupdate", () => {
+    const t = au.currentTime; bar.style.width = (au.duration ? t / au.duration * 100 : 0).toFixed(1) + "%";
+    let on = -1; rows.forEach((r, i) => { if (t >= +r.dataset.t) on = i; });
+    rows.forEach((r, i) => r.classList.toggle("on", i === on));
+    if (on >= 0) { const r = rows[on]; box.scrollTo({ top: r.offsetTop - box.offsetTop - 8, behavior: "smooth" }); }
+  });
+  au.addEventListener("ended", () => { rows.forEach(r => r.classList.remove("on")); bar.style.width = "0"; });
+  // Quote form: opens WhatsApp (default) or a text to Tayna with the details filled in.
   const form = document.querySelector("[data-quote]"), msg = document.querySelector("[data-form-msg]");
   form.addEventListener("submit", e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     if (!d.name || !d.phone || !d.service) { msg.textContent = "Please add your name, phone and what you need."; return; }
     const body = `Hi Tayna, I'd like a quote.\nName: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}` + (d.where ? `\nArea: ${d.where}` : "") + (d.details ? `\nDetails: ${d.details}` : "");
-    msg.textContent = "Opening your messages app…";
-    location.href = "sms:+17329394338?&body=" + encodeURIComponent(body);
+    const viaWa = !e.submitter || e.submitter.value !== "sms";
+    msg.textContent = viaWa ? "Opening WhatsApp…" : "Opening your messages app…";
+    location.href = viaWa ? "https://wa.me/17329394338?text=" + encodeURIComponent(body) : "sms:+17329394338?&body=" + encodeURIComponent(body);
   });
 }
 </script>
