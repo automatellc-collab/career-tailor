@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deluxe Creative Homes · Cleaning &amp; Home Renovations</title>
-<meta name="description" content="Residential and commercial cleaning plus tile installation, bathroom renovations, hardwood flooring and painting. Call or text TaTa at (732) 939-4338.">
+<meta name="description" content="Residential and commercial cleaning plus tile installation, bathroom renovations, hardwood flooring and painting. Call or text Tayna at (732) 939-4338.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0e0d0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,11 +250,11 @@ footer a{color:var(--gold-lt)}
 
   <section class="block dark about" id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <div class="portrait"><img src="img/tata.jpg" alt="TaTa Alves in a black and gold uniform" width="240" height="335" loading="lazy"></div>
+      <div class="portrait"><img src="img/tata.jpg" alt="Tayna Alves in a black and gold uniform" width="240" height="335" loading="lazy"></div>
       <div class="copy">
-        <span class="kicker">MEET TATA</span>
-        <h2 id="about-h">You call TaTa. TaTa shows up.</h2>
-        <p>Deluxe Creative Homes is run by TaTa Alves. The person who answers your call is the person who walks your home, gives you the quote and checks the work at the end.</p>
+        <span class="kicker">MEET TAYNA</span>
+        <h2 id="about-h">You call Tayna. Tayna shows up.</h2>
+        <p>Deluxe Creative Homes is run by Tayna “TaTa” Alves. The person who answers your call is the person who walks your home, gives you the quote and checks the work at the end.</p>
         <p>Cleaning and renovation under one roof means one number to call, one schedule to manage, and no mess left behind when the project is done.</p>
         <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
           <a class="btn btn-gold" href="tel:+17329394338">Call (732) 939-4338</a>
@@ -299,7 +299,7 @@ footer a{color:var(--gold-lt)}
       <div class="head" style="margin:0">
         <span class="kicker">GET A QUOTE</span>
         <h2 id="quote-h">Tell us about your space.</h2>
-        <p>Fill this in and it opens a text to TaTa with your details, ready to send. Add photos in the text if you have them.</p>
+        <p>Fill this in and it opens a text to Tayna with your details, ready to send. Add photos in the text if you have them.</p>
         <div class="contact-lines" style="margin-top:18px">
           <a href="tel:+17329394338">(732) 939-4338</a>
           <span>Call or text</span>
@@ -322,7 +322,7 @@ footer a{color:var(--gold-lt)}
         </label>
         <label>Town or zip code<input name="where" autocomplete="postal-code"></label>
         <label>Details<textarea name="details" placeholder="Rooms, size, timing, anything we should know"></textarea></label>
-        <button class="btn btn-ink" type="submit">Text my request to TaTa</button>
+        <button class="btn btn-ink" type="submit">Text my request to Tayna</button>
         <p class="form-note" data-form-msg role="status"></p>
       </form>
     </div>
@@ -379,13 +379,13 @@ footer a{color:var(--gold-lt)}
   addEventListener("scroll", queue, { passive: true }); addEventListener("resize", () => { size(); queue(); });
   size(); update();
 
-  // Quote form: opens a text message to TaTa with the details filled in.
+  // Quote form: opens a text message to Tayna with the details filled in.
   const form = document.querySelector("[data-quote]"), msg = document.querySelector("[data-form-msg]");
   form.addEventListener("submit", e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     if (!d.name || !d.phone || !d.service) { msg.textContent = "Please add your name, phone and what you need."; return; }
-    const body = `Hi TaTa, I'd like a quote.\nName: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}` + (d.where ? `\nArea: ${d.where}` : "") + (d.details ? `\nDetails: ${d.details}` : "");
+    const body = `Hi Tayna, I'd like a quote.\nName: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}` + (d.where ? `\nArea: ${d.where}` : "") + (d.details ? `\nDetails: ${d.details}` : "");
     msg.textContent = "Opening your messages app…";
     location.href = "sms:+17329394338?&body=" + encodeURIComponent(body);
   });
