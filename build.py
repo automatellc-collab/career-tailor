@@ -147,8 +147,8 @@ reviews = "".join(f"""
 
 hours = "".join(f'<div{" class=closed" if h == "Closed" else ""}><dt>{d}</dt><dd>{h}</dd></div>' for d, h in HOURS)
 
-DRIPS = [(4, 22, 70), (11, 14, 40), (19, 26, 110), (27, 12, 30), (34, 18, 85), (46, 30, 150), (55, 14, 55),
-         (63, 22, 95), (71, 12, 35), (79, 26, 125), (88, 16, 60), (95, 20, 80)]  # (left %, width px, max length px)
+DRIPS = [(4, 22, 70), (11, 14, 40), (19, 26, 90), (27, 12, 30), (34, 18, 85), (46, 30, 110), (55, 14, 55),
+         (63, 22, 95), (71, 12, 35), (79, 26, 95), (88, 16, 60), (95, 20, 80)]  # (left %, width px, max length px)
 drips = "".join(f'<span class="drip" style="left:{l}%;--w:{w}px;--len:{ln}px"></span>' for l, w, ln in DRIPS)
 
 page = f"""<!DOCTYPE html>
@@ -227,17 +227,17 @@ h2 {{ font: 300 clamp(2.1rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: 
 .drip::before {{ content: ""; position: absolute; left: 22%; top: 4px; width: 22%; height: 60%; border-radius: 999px; background: rgba(255,255,255,.45); }}
 
 section {{ position: relative; }}
-.sec {{ padding: 56px 0; }}
+.sec {{ padding: 40px 0; }}
 .sec-head {{ display: grid; gap: 10px; margin-bottom: 26px; }}
 
 /* why */
-.why {{ padding-top: 112px; }}
+.why {{ padding-top: 96px; }}
 .why-in {{ display: grid; gap: 28px; }}
 .points {{ display: grid; gap: 16px; }}
 .points li {{ padding-top: 14px; border-top: 1px solid var(--line); }}
 .points h3 {{ font: 400 1.35rem/1.25 var(--display); }}
 .points p {{ margin-top: 6px; color: var(--berry-2); }}
-.why-photo {{ border-radius: 999px 999px 20px 20px; overflow: hidden; aspect-ratio: 3/4; max-width: 420px; }}
+.why-photo {{ border-radius: 999px 999px 20px 20px; overflow: hidden; aspect-ratio: 4/5; width: min(100%, 340px); justify-self: center; }}
 .why-photo img {{ width: 100%; height: 100%; object-fit: cover; }}
 
 /* services menu */
@@ -279,9 +279,10 @@ section {{ position: relative; }}
 .reviews .btn-line:hover {{ background: rgba(255,255,255,.1); }}
 
 /* team */
-.people {{ display: grid; gap: 12px; }}
-.person {{ padding: 20px; border-radius: 24px; background: #fff; }}
-.mono {{ display: grid; place-items: center; width: 54px; height: 66px; border-radius: 999px 999px 10px 10px; background: var(--blush-2); font: 400 28px var(--display); margin-bottom: 14px; }}
+.people {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
+.person {{ padding: 16px; border-radius: 22px; background: #fff; }}
+.person h3 {{ font-size: 1.2rem !important; }}
+.mono {{ display: grid; place-items: center; width: 44px; height: 54px; border-radius: 999px 999px 10px 10px; background: var(--blush-2); font: 400 28px var(--display); margin-bottom: 10px; }}
 .person h3 {{ font: 400 1.4rem/1.2 var(--display); }}
 .role {{ color: var(--gold); font: 500 14px var(--body); margin: 2px 0 8px; }}
 .person p {{ color: var(--berry-2); font-size: 15.5px; }}
@@ -333,8 +334,8 @@ section {{ position: relative; }}
   .nav {{ display: flex; }}
   .logo {{ width: 150px; }}
   .hero {{ padding: 28px 0 120px; }}
-  .sec {{ padding: 80px 0; }}
-  .why {{ padding-top: 140px; }}
+  .sec {{ padding: 60px 0; }}
+  .why {{ padding-top: 118px; }}
   .sec-head {{ margin-bottom: 34px; }}
   .menu {{ padding: 56px 0 60px; }}
   .reviews {{ margin: 0 20px; }}
