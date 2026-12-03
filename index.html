@@ -141,7 +141,7 @@ section { position: relative; }
 .layer { position: absolute; inset: 0; display: grid; place-items: center; }
 .layer .win { width: min(78vw, 440px); aspect-ratio: 440 / 560; border-radius: 999px 999px 0 0; overflow: hidden; transform: scale(var(--s, 1)); will-change: transform; box-shadow: 0 0 0 12px var(--paper), 0 0 0 13px var(--gold); }
 .layer img { width: 100%; height: 100%; object-fit: cover; }
-.walk-copy { position: absolute; left: 0; right: 0; bottom: max(9vh, 116px); height: 0; text-align: center; pointer-events: none; }
+.walk-copy { position: absolute; z-index: 5; left: 0; right: 0; bottom: max(9vh, 116px); height: 0; text-align: center; pointer-events: none; }
 .walk-copy p { position: absolute; left: 50%; bottom: 0; width: max-content; padding: 10px 28px 14px; border-radius: 999px; background: rgba(255,247,249,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 14px 30px -18px rgba(74,24,48,.5);
   font: 300 clamp(2rem, 6.4vw, 3.8rem)/1.05 var(--display); color: var(--berry); opacity: 0; transition: opacity .5s, transform .5s var(--ease); transform: translate(-50%, 12px); }
 .walk-copy p.on { opacity: 1; transform: translate(-50%, 0); }
