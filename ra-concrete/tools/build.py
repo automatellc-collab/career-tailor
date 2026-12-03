@@ -8,6 +8,7 @@
 2. Regenerates es/index.html from index.html (tools/build_es.py).
 3. Regenerates the service-area and service pages, English and Spanish,
    and sitemap.xml (tools/build_local.py).
+4. Writes llms.txt and the IndexNow key file (tools/ai_search.py).
 """
 import hashlib
 import re
@@ -46,5 +47,8 @@ if __name__ == "__main__":
     import build_es  # noqa: E402
     import build_local  # noqa: E402
 
+    import ai_search  # noqa: E402
+
     build_es.main()
     build_local.main()
+    ai_search.main()
