@@ -289,11 +289,12 @@ section {{ position: relative; }}
 .team-note {{ margin-top: 20px; color: var(--berry-2); font-size: 15px; }}
 
 /* Arch walk: step through the salon's arches as you scroll (near the end, so it never blocks the menu) */
-.walk {{ height: 320vh; }}
+.walk {{ height: 220vh; }}
 .walk-stage {{ position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: var(--paper); }}
-.layer {{ position: absolute; inset: 0; display: grid; place-items: center; }}
-.layer .win {{ width: min(78vw, 440px); aspect-ratio: 440 / 560; border-radius: 999px 999px 0 0; overflow: hidden; transform: scale(var(--s, 1)); will-change: transform; box-shadow: 0 0 0 12px var(--paper), 0 0 0 13px var(--gold); }}
-.layer img {{ width: 100%; height: 100%; object-fit: cover; }}
+.walk-arch {{ position: relative; width: min(78vw, 440px); max-height: 68svh; aspect-ratio: 440 / 560; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--blush-2); }}
+.walk-arch::after {{ content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(176,138,79,.5); pointer-events: none; }}
+.walk-stage::before {{ content: ""; position: absolute; width: calc(min(78vw, 440px) + 26px); max-height: calc(68svh + 13px); aspect-ratio: 466 / 573; border: 1px solid var(--gold); border-bottom: 0; border-radius: 999px 999px 0 0; transform: translateY(-6px); }}
+.room {{ position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; transform: translateY(var(--y, 0)); clip-path: inset(var(--c, 0) 0 0 0); will-change: transform, clip-path; }}
 .walk-copy {{ position: absolute; z-index: 5; left: 0; right: 0; bottom: max(9vh, 116px); height: 0; text-align: center; pointer-events: none; }}
 .walk-copy p {{ position: absolute; left: 50%; bottom: 0; width: max-content; padding: 10px 28px 14px; border-radius: 999px; background: rgba(255,247,249,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 14px 30px -18px rgba(74,24,48,.5);
   font: 300 clamp(2rem, 6.4vw, 3.8rem)/1.05 var(--display); color: var(--berry); opacity: 0; transition: opacity .5s, transform .5s var(--ease); transform: translate(-50%, 12px); }}
@@ -350,7 +351,7 @@ section {{ position: relative; }}
   html {{ scroll-behavior: auto; }}
   .js .reveal {{ opacity: 1; transform: none; transition: none; }}
   .walk {{ height: auto; }} .walk-stage {{ position: relative; height: auto; padding: 60px 0; }}
-  .layer {{ position: relative; }} .layer + .layer, .walk-copy {{ display: none; }}
+  .room + .room, .walk-copy {{ display: none; }} .walk-stage::before {{ display: none; }}
 }}
 </style>
 </head>
@@ -440,9 +441,11 @@ section {{ position: relative; }}
 
   <section class="walk" aria-label="A walk through the salon">
     <div class="walk-stage">
-      <div class="layer" style="z-index:1"><div class="win"><img src="{A['lounge']}" width="750" height="1000" alt="The lounge under the pink arches" loading="lazy"></div></div>
-      <div class="layer" style="z-index:2"><div class="win"><img src="{A['pedi']}" width="750" height="1000" alt="A row of white pedicure chairs" loading="lazy"></div></div>
-      <div class="layer" style="z-index:3"><div class="win"><img src="{A['desk']}" width="750" height="1000" alt="The front desk with the Pink Me Up sign" loading="lazy"></div></div>
+      <div class="walk-arch">
+        <img class="room" src="{A['desk']}" width="750" height="1000" alt="The front desk with the Pink Me Up sign" loading="lazy">
+        <img class="room" src="{A['pedi']}" width="750" height="1000" alt="A row of white pedicure chairs" loading="lazy">
+        <img class="room" src="{A['lounge']}" width="750" height="1000" alt="The lounge under the pink arches" loading="lazy">
+      </div>
       <div class="walk-copy" aria-hidden="true"><p data-step="0">Come in.</p><p data-step="1">Sit back.</p><p data-step="2">Leave polished.</p></div>
     </div>
   </section>
@@ -497,7 +500,7 @@ section {{ position: relative; }}
   document.querySelectorAll(".reveal").forEach(el => reduce ? el.classList.add("in") : io.observe(el));
 
   const hero = document.querySelector(".hero"), pour = document.querySelector(".pour");
-  const walk = document.querySelector(".walk"), wins = [...document.querySelectorAll(".layer .win")], lines = [...document.querySelectorAll(".walk-copy p")];
+  const walk = document.querySelector(".walk"), rooms = [...document.querySelectorAll(".room")], lines = [...document.querySelectorAll(".walk-copy p")];
   const clamp = v => Math.max(0, Math.min(1, v));
   let queued = false;
   const frame = () => {{
@@ -505,19 +508,17 @@ section {{ position: relative; }}
     // Pour Scroll: drips lengthen as the hero scrolls away
     const hb = hero.getBoundingClientRect();
     pour.style.setProperty("--p", clamp(1 - (hb.bottom - innerHeight * 0.35) / (innerHeight * 0.9)).toFixed(3));
-    // Arch walk: each arch grows past the viewer to reveal the next room
+    // Arch walk: each next room slides up inside the same arch like a curtain; photos never scale, so they stay sharp
     if (!reduce) {{
       const wb = walk.getBoundingClientRect(), p = clamp(-wb.top / (wb.height - innerHeight));
       const seg = 1 / 3;
-      // top layer is the last in the list
-      for (let k = 0; k < 3; k++) {{
-        const idx = 2 - k; // k=0 -> desk (top), k=1 -> pedi, k=2 -> lounge
-        const local = clamp((p - k * seg) / seg);
-        const s = k === 2 ? 1 + local * 0.08 : 1 + Math.pow(local, 2.2) * 7;
-        wins[idx].style.setProperty("--s", s.toFixed(3));
-        wins[idx].parentElement.style.opacity = k === 2 ? 1 : (local > .82 ? (1 - (local - .82) / .18).toFixed(3) : 1);
-      }}
-      const step = Math.min(2, Math.floor(p / seg));
+      rooms.forEach((img, k) => {{
+        const enter = k === 0 ? 1 : clamp((p - (k - 0.5) * seg) / (seg * 0.8));
+        const e = 1 - Math.pow(1 - enter, 3);
+        img.style.setProperty("--c", ((1 - e) * 100).toFixed(2) + "%");
+        img.style.setProperty("--y", ((1 - e) * 6 - p * 4).toFixed(2) + "%");
+      }});
+      const step = p < seg * 0.85 ? 0 : p < seg * 1.85 ? 1 : 2;
       lines.forEach((l, i) => l.classList.toggle("on", wb.top < innerHeight * .2 && wb.bottom > innerHeight * .8 && i === step));
     }}
   }};
