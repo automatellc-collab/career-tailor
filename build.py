@@ -20,11 +20,9 @@ GALLERY = [  # (id, alt)
     ("6407f76e-feb3-4591-b751-d8e0e2976687", "Long coffin nails with a nude-to-glitter fade and bright orange French tips"),
     ("4c7eafbd-ff89-4c62-8dd9-0c88d76315a3", "Short square nails in a clean milky white"),
     ("d15a28ad-4f22-4436-b2fb-d7b422d179c2", "Long square nails in a glossy rosy nude with gold rings"),
-    ("cd4126bc-aa1b-4fc7-8224-faa028cad7c3", "Natural nails in soft pink resting on a floral dress"),
     ("2e10c973-855a-424b-94f9-2717bb7d3cef", "Short nails in pale pink with a delicate white French"),
     ("f8480703-4412-4151-84e5-9071ad7466c3", "Medium almond nails in a classic white French on a denim dress"),
     ("ee70933d-70f3-45e5-a6c2-bbe0861f7efc", "Hands with short nails in a bright coral orange"),
-    ("d125e0e5-ea2b-4595-b832-db0ea3f67f67", "Pink ombré nails next to a reed diffuser at the front desk"),
     ("46a0f60a-4995-4ecb-8167-f355871ee52b", "Matching mani and pedi in soft pink with white sandals"),
 ]
 
@@ -210,6 +208,7 @@ h2 {{ font: 300 clamp(2.1rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: 
 .hero {{ position: relative; padding: 24px 0 120px; }}
 .hero-in {{ display: grid; gap: 30px; }}
 .arch {{ position: relative; justify-self: center; width: min(100%, 520px); aspect-ratio: 520 / 600; }}
+@media (max-width: 999px) {{ .arch {{ aspect-ratio: auto; height: min(46vh, 400px); height: min(46svh, 400px); width: min(100% - 24px, 440px); }} }}
 .arch-win {{ position: absolute; inset: 0; overflow: hidden; border-radius: 999px 999px 18px 18px; background: var(--blush-2); }}
 .arch-win video, .arch-win img {{ width: 100%; height: 100%; object-fit: cover; }}
 .arch::before {{ content: ""; position: absolute; inset: -12px -12px 8px; border: 1px solid var(--gold); border-bottom: 0; border-radius: 999px 999px 0 0; }}
@@ -295,9 +294,11 @@ section {{ position: relative; }}
 .layer {{ position: absolute; inset: 0; display: grid; place-items: center; }}
 .layer .win {{ width: min(78vw, 440px); aspect-ratio: 440 / 560; border-radius: 999px 999px 0 0; overflow: hidden; transform: scale(var(--s, 1)); will-change: transform; box-shadow: 0 0 0 12px var(--paper), 0 0 0 13px var(--gold); }}
 .layer img {{ width: 100%; height: 100%; object-fit: cover; }}
-.walk-copy {{ position: absolute; left: 0; right: 0; bottom: max(8vh, 70px); text-align: center; pointer-events: none; }}
-.walk-copy p {{ position: absolute; left: 0; right: 0; bottom: 0; font: 300 clamp(2.2rem, 7vw, 4.4rem)/1 var(--display); color: #fff; text-shadow: 0 2px 30px rgba(74,24,48,.55); opacity: 0; transition: opacity .5s, transform .5s var(--ease); transform: translateY(12px); }}
-.walk-copy p.on {{ opacity: 1; transform: none; }}
+.walk-copy {{ position: absolute; left: 0; right: 0; bottom: max(9vh, 116px); height: 0; text-align: center; pointer-events: none; }}
+.walk-copy p {{ position: absolute; left: 50%; bottom: 0; width: max-content; padding: 10px 28px 14px; border-radius: 999px; background: rgba(255,247,249,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 14px 30px -18px rgba(74,24,48,.5);
+  font: 300 clamp(2rem, 6.4vw, 3.8rem)/1.05 var(--display); color: var(--berry); opacity: 0; transition: opacity .5s, transform .5s var(--ease); transform: translate(-50%, 12px); }}
+.walk-copy p.on {{ opacity: 1; transform: translate(-50%, 0); }}
+@media (min-width: 1000px) {{ .walk-copy {{ bottom: 9vh; }} }}
 
 /* visit */
 .visit-in {{ display: grid; gap: 40px; }}
