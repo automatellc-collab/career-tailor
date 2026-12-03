@@ -52,8 +52,8 @@ h2 { font: 300 clamp(2.1rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: -
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .top, .dock { background: rgba(255,247,249,.97); } }
 
 /* hero: the salon's own arches frame its video */
-.hero { position: relative; padding: 24px 0 120px; }
-.hero-in { display: grid; gap: 30px; }
+.hero { position: relative; padding: 18px 0 92px; }
+.hero-in { display: grid; gap: 22px; }
 .arch { position: relative; justify-self: center; width: min(100%, 520px); aspect-ratio: 520 / 600; }
 @media (max-width: 999px) { .arch { aspect-ratio: auto; height: min(46vh, 400px); height: min(46svh, 400px); width: min(100% - 24px, 440px); } }
 .arch-win { position: absolute; inset: 0; overflow: hidden; border-radius: 999px 999px 18px 18px; background: var(--blush-2); }
@@ -62,9 +62,9 @@ h2 { font: 300 clamp(2.1rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: -
 .badge { position: absolute; left: -6px; bottom: 26px; padding: 12px 16px; border-radius: 18px; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 16px 30px -18px rgba(74,24,48,.5); font: 500 14px/1.35 var(--body); }
 .badge b { display: block; font: 400 24px/1 var(--display); color: var(--berry); }
 .hero h1 { margin-top: 12px; font: 300 clamp(2.6rem, 7.6vw, 5.1rem)/1.02 var(--display); letter-spacing: -.02em; text-wrap: balance; }
-.hero .lead { margin-top: 18px; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; font: 500 14px var(--body); color: var(--berry-2); }
+.hero .lead { margin-top: 14px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font: 500 14px var(--body); color: var(--berry-2); }
 .facts span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 0; border-radius: 50%; background: var(--blush); }
 
 /* Pour Scroll: pink polish drips from the hero's edge as you scroll */
@@ -74,22 +74,22 @@ h2 { font: 300 clamp(2.1rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: -
 .drip::before { content: ""; position: absolute; left: 22%; top: 4px; width: 22%; height: 60%; border-radius: 999px; background: rgba(255,255,255,.45); }
 
 section { position: relative; }
-.sec { padding: 96px 0; }
-.sec-head { display: grid; gap: 14px; margin-bottom: 40px; }
+.sec { padding: 56px 0; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 26px; }
 
 /* why */
-.why { padding-top: 150px; }
-.why-in { display: grid; gap: 36px; }
-.points { display: grid; gap: 22px; counter-reset: p; }
-.points li { padding-top: 18px; border-top: 1px solid var(--line); }
+.why { padding-top: 112px; }
+.why-in { display: grid; gap: 28px; }
+.points { display: grid; gap: 16px; }
+.points li { padding-top: 14px; border-top: 1px solid var(--line); }
 .points h3 { font: 400 1.35rem/1.25 var(--display); }
 .points p { margin-top: 6px; color: var(--berry-2); }
 .why-photo { border-radius: 999px 999px 20px 20px; overflow: hidden; aspect-ratio: 3/4; max-width: 420px; }
 .why-photo img { width: 100%; height: 100%; object-fit: cover; }
 
 /* services menu */
-.menu { background: #fff; border-radius: 40px; padding: 70px 0 80px; }
-.season { display: grid; gap: 4px; margin-bottom: 30px; padding: 18px 22px; border-radius: 20px; background: var(--blush-2); }
+.menu { background: #fff; border-radius: 32px; padding: 40px 0 44px; }
+.season { display: grid; gap: 4px; margin-bottom: 20px; padding: 18px 22px; border-radius: 20px; background: var(--blush-2); }
 .season b { font: 400 1.25rem/1.3 var(--display); }
 .season span { color: var(--berry-2); font-size: 15px; }
 .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--g) * -1) 8px; padding: 2px var(--g) 12px; scroll-snap-type: x proximity; }
@@ -100,7 +100,7 @@ section { position: relative; }
 .panel-h { font: 400 1.6rem/1.2 var(--display); margin-top: 18px; }
 .js .panel-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .panel-note { margin: 10px 0 8px; color: var(--berry-2); font-size: 15px; }
-.svc { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.svc { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .svc-top { display: flex; align-items: baseline; gap: 10px; }
 .svc h3 { font: 500 17px/1.35 var(--body); }
 .dots { flex: 1; min-width: 14px; border-bottom: 1.5px dotted #e2b8ca; transform: translateY(-4px); }
@@ -108,7 +108,7 @@ section { position: relative; }
 .svc-d { margin-top: 4px; max-width: 46rem; color: var(--berry-2); font-size: 15px; }
 .svc-t { margin-top: 2px; color: var(--gold); font: 500 13px var(--body); }
 .tag { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: var(--blush-2); color: var(--berry); font: 600 11.5px/1.6 var(--body); vertical-align: 2px; white-space: nowrap; }
-.menu-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; color: var(--berry-2); font-size: 15px; }
+.menu-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; color: var(--berry-2); font-size: 15px; }
 
 /* gallery */
 .gallery { columns: 2; column-gap: 12px; }
@@ -117,26 +117,26 @@ section { position: relative; }
 .g0, .g5 { border-radius: 999px 999px 18px 18px; }
 
 /* reviews */
-.reviews { background: var(--berry); color: #fff; border-radius: 40px; }
+.reviews { background: var(--berry); color: #fff; border-radius: 32px; margin: 0 10px; }
 .reviews .kicker { color: var(--blush); }
-.revs { display: grid; gap: 30px; margin-top: 40px; }
+.revs { display: grid; gap: 22px; margin-top: 26px; }
 .rev blockquote { font: 300 1.45rem/1.35 var(--display); }
 .rev figcaption { margin-top: 12px; color: var(--blush); font: 500 14px var(--body); }
-.reviews .btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); margin-top: 40px; }
+.reviews .btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); margin-top: 28px; }
 .reviews .btn-line:hover { background: rgba(255,255,255,.1); }
 
 /* team */
-.people { display: grid; gap: 16px; }
-.person { padding: 24px; border-radius: 26px; background: #fff; }
+.people { display: grid; gap: 12px; }
+.person { padding: 20px; border-radius: 24px; background: #fff; }
 .mono { display: grid; place-items: center; width: 54px; height: 66px; border-radius: 999px 999px 10px 10px; background: var(--blush-2); font: 400 28px var(--display); margin-bottom: 14px; }
 .person h3 { font: 400 1.4rem/1.2 var(--display); }
 .role { color: var(--gold); font: 500 14px var(--body); margin: 2px 0 8px; }
 .person p { color: var(--berry-2); font-size: 15.5px; }
 .person .langs { margin-top: 10px; color: var(--berry); font-size: 14px; }
-.team-note { margin-top: 20px; color: var(--berry-2); font-size: 15px; }
+.team-note { margin-top: 14px; color: var(--berry-2); font-size: 15px; }
 
 /* Arch walk: step through the salon's arches as you scroll (near the end, so it never blocks the menu) */
-.walk { height: 220vh; }
+.walk { height: 190vh; }
 .walk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: var(--paper); }
 .walk-arch { position: relative; width: min(78vw, 440px); max-height: 68svh; aspect-ratio: 440 / 560; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--blush-2); }
 .walk-arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(176,138,79,.5); pointer-events: none; }
@@ -149,16 +149,16 @@ section { position: relative; }
 @media (min-width: 1000px) { .walk-copy { bottom: 9vh; } }
 
 /* visit */
-.visit-in { display: grid; gap: 40px; }
+.visit-in { display: grid; gap: 26px; }
 .hours { display: grid; gap: 0; max-width: 420px; }
 .hours div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .hours dt { font-weight: 500; } .hours .closed dd { color: var(--berry-2); }
-.info { display: grid; gap: 16px; }
+.info { display: grid; gap: 10px; align-content: start; }
 .info h3 { font: 400 1.3rem var(--display); }
 .info p { color: var(--berry-2); }
 .info a { color: var(--berry); text-underline-offset: 4px; }
 .policy { font-size: 14px; color: var(--berry-2); max-width: 36rem; }
-.foot { padding: 40px 0 120px; text-align: center; color: var(--berry-2); font-size: 14px; }
+.foot { padding: 28px 0 100px; text-align: center; color: var(--berry-2); font-size: 14px; }
 .foot .logo { margin: 0 auto 14px; width: 150px; height: 40px; background-position: center; }
 
 /* phone dock (glass) */
@@ -179,7 +179,12 @@ section { position: relative; }
   :root { --g: 40px; }
   .nav { display: flex; }
   .logo { width: 150px; }
-  .hero { padding: 40px 0 150px; }
+  .hero { padding: 28px 0 120px; }
+  .sec { padding: 80px 0; }
+  .why { padding-top: 140px; }
+  .sec-head { margin-bottom: 34px; }
+  .menu { padding: 56px 0 60px; }
+  .reviews { margin: 0 20px; }
   .hero-in { grid-template-columns: 1.05fr .95fr; align-items: center; gap: 70px; }
   .hero-copy { order: -1; }
   .why-in { grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: center; }
@@ -232,8 +237,8 @@ section { position: relative; }
     <div class="wrap why-in">
       <div>
         <p class="kicker">What makes it Brazilian</p>
-        <h2 id="why-h" style="margin-top:12px">The detail is in the cuticle.</h2>
-        <ul class="points" style="margin-top:34px">
+        <h2 id="why-h" style="margin-top:8px">The detail is in the cuticle.</h2>
+        <ul class="points" style="margin-top:22px">
           <li class="reveal"><h3>Cuticle work done by hand, thoroughly</h3><p>Every signature service starts with careful cuticle cleaning, so polish sits right up to the edge with nothing to lift.</p></li>
           <li class="reveal"><h3>Gentle on your natural nails</h3><p>Dual form and builder gel add strength and length with no plastic tips, and gel comes off with careful prep instead of heavy filing.</p></li>
           <li class="reveal"><h3>A calm, beautiful room</h3><p>Arches, soft pink walls, and a coffee bar with hot chocolate, cappuccino and cold drinks while you sit.</p></li>
