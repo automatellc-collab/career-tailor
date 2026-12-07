@@ -67,6 +67,10 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
 .hero h1 span { display: block; }
 .hero .lead { margin-top: 16px; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.chips li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font: 600 14.5px/1.2 var(--body); }
+.chips svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1000px) { .chips { grid-template-columns: repeat(4, auto); justify-content: start; } }
 .num { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; font: 400 clamp(1.8rem, 6vw, 2.4rem)/1 var(--display); letter-spacing: .03em; color: var(--yellow); text-decoration: none; }
 
 .sec { padding: 48px 0; }
@@ -74,8 +78,9 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
 
 /* what we fix */
 .fixes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.fx { padding: 18px 16px 20px; border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-.fx svg { width: 100%; height: 54px; display: block; margin-bottom: 12px; }
+.fx { overflow: hidden; padding: 0 0 18px; border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.fx img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 14px; }
+.fx h3, .fx p { padding: 0 16px; }
 .fx h3 { font: 400 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .fx p { margin-top: 6px; color: var(--steel); font-size: 15px; }
 
@@ -88,6 +93,9 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
 
 /* why paintless */
 .why { display: grid; gap: 22px; }
+.tools { position: relative; margin-top: 22px; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; }
+.tools img { width: 100%; height: 100%; object-fit: cover; }
+.tools figcaption { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 99px; background: rgba(12,12,13,.7); color: var(--steel); font: 500 12px var(--body); }
 .why ul { display: grid; gap: 14px; }
 .why li { padding-left: 26px; position: relative; color: var(--steel); }
 .why li b { color: var(--white); font-weight: 600; }
@@ -96,7 +104,8 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
 /* scroll board near the end */
 .pull { height: 210vh; }
 .pull-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; gap: 18px; overflow: hidden; }
-.pull .board { width: min(100% - 2 * var(--g), 760px); margin: 0 auto; aspect-ratio: 16 / 10; max-height: 56svh; }
+.pull .board { width: min(100% - 2 * var(--g), 900px); margin: 0 auto; aspect-ratio: 16 / 9; max-height: 58svh; }
+.pull .board canvas { display: block; width: 100%; height: 100%; }
 .pull-copy { position: relative; height: 4.4em; text-align: center; padding: 0 var(--g); }
 .pull-copy p { position: absolute; left: 0; right: 0; font: 400 clamp(1.7rem, 5.6vw, 2.8rem)/1 var(--display); text-transform: uppercase; opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .45s var(--ease); }
 .pull-copy p small { display: block; margin-top: 8px; font: 500 16px/1.4 var(--body); text-transform: none; color: var(--steel); }
@@ -177,11 +186,12 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
         <label class="fix"><span>Dent</span><input type="range" min="0" max="100" value="0" aria-label="Drag to fix the dent"><span>Fixed</span></label>
       </div>
       <div class="hero-copy">
-        <p class="kicker">Dent repair</p>
+        <p class="kicker">Got a dent? Dent repair, quoted by text.</p>
         <h1 id="h1"><span>Dents gone.</span><span>Like it never</span><span>happened.</span></h1>
         <p class="lead">Door dings, parking-lot dents, creases and hail damage. Text a photo of the dent and get a quote back, no trip to a body shop to find out what it costs.</p>
-        <div class="ctas"><a class="btn btn-y js-sms" href="sms:+14046300320">Text a photo</a><a class="btn btn-o" href="tel:+14046300320">Call now</a></div>
+        <div class="ctas"><a class="btn btn-y js-sms" href="sms:+14046300320">Get a free quote</a><a class="btn btn-o" href="tel:+14046300320">Call now</a></div>
         <a class="num" href="tel:+14046300320">404-630-0320</a>
+        <ul class="chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h4M17 12h4"/></svg>Door dings</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c4-1 6-5 9-5s5 4 9 5"/></svg>Creases</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="11" cy="15" r="2"/><circle cx="18" cy="16" r="2"/></svg>Hail damage</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>Free quote by text</li></ul>
       </div>
     </div>
   </section>
@@ -190,10 +200,10 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
     <div class="wrap">
       <div class="sec-head"><div><p class="kicker">What we fix</p><h2 id="fix-h" style="margin-top:8px">If it's dented, send it.</h2></div><p class="lead">Not sure it can be fixed? Text a photo. You'll get a straight answer either way.</p></div>
       <ul class="fixes">
-        <li class="fx"><svg viewBox="0 0 200 54" data-glyph="ding" aria-hidden="true"></svg><h3>Door dings</h3><p>Small dents from car doors and carts.</p></li>
-        <li class="fx"><svg viewBox="0 0 200 54" data-glyph="crease" aria-hidden="true"></svg><h3>Creases</h3><p>Long dents along a panel or body line.</p></li>
-        <li class="fx"><svg viewBox="0 0 200 54" data-glyph="hail" aria-hidden="true"></svg><h3>Hail damage</h3><p>Lots of small dents across roof, hood and trunk.</p></li>
-        <li class="fx"><svg viewBox="0 0 200 54" data-glyph="lot" aria-hidden="true"></svg><h3>Parking-lot dents</h3><p>The mystery dent you came back to.</p></li>
+        <li class="fx"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/feabb589-e747-4ff9-b96d-c8154a24f020.webp" width="800" height="603" alt="A small door ding on a silver car door" loading="lazy"><h3>Door dings</h3><p>Small dents from car doors and carts.</p></li>
+        <li class="fx"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/78d92572-e81e-471a-8228-14a2f1dc5d98.webp" width="800" height="603" alt="A long crease dent along a blue car door" loading="lazy"><h3>Creases</h3><p>Long dents along a panel or body line.</p></li>
+        <li class="fx"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/3d7b11f9-fb46-4575-8002-6807e7260cdb.webp" width="800" height="603" alt="A white car hood covered in small hail dents" loading="lazy"><h3>Hail damage</h3><p>Lots of small dents across roof, hood and trunk.</p></li>
+        <li class="fx"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/d609b59a-2716-41d9-8f9d-5e97879822d7.webp" width="800" height="603" alt="A round dent in the rear quarter panel of a red car" loading="lazy"><h3>Parking-lot dents</h3><p>The mystery dent you came back to.</p></li>
       </ul>
     </div>
   </section>
@@ -211,7 +221,7 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
 
   <section class="sec" aria-labelledby="why-h">
     <div class="wrap why">
-      <div><p class="kicker">Why skip the body shop</p><h2 id="why-h" style="margin-top:8px">Keep your factory paint.</h2></div>
+      <div><p class="kicker">Why skip the body shop</p><h2 id="why-h" style="margin-top:8px">Keep your factory paint.</h2><figure class="tools"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/ac0cea17-febc-4266-b8c3-4849035e232e.webp" width="800" height="1000" alt="Dent repair rods, glue tabs and a tap-down hammer under a striped light board" loading="lazy"><figcaption>Illustration</figcaption></figure></div>
       <ul>
         <li><b>No filler, no repaint, no color match.</b> When the paint isn't cracked, most dents can be worked back out from behind the panel.</li>
         <li><b>Usually faster.</b> Dings are often done in a visit instead of days at a shop.</li>
@@ -223,7 +233,7 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
 
   <section class="pull" aria-label="Watch a dent come out">
     <div class="pull-stage">
-      <div class="board" data-board="pull" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"></svg><span class="cap">Scroll to work it out</span></div>
+      <div class="board" data-board="pull" aria-hidden="true" style="background:#000 url(https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/34b8964e-a6cd-447c-8a40-91ebca88e144.webp) center/cover"><canvas></canvas><span class="cap">Scroll to work it out</span><span class="cap" style="left:auto;right:16px;top:auto;bottom:14px">Illustration</span></div>
       <div class="pull-bar" aria-hidden="true"><i></i></div>
       <div class="pull-copy" aria-hidden="true">
         <p data-step="0">Read the dent<small>Reflected lines bend wherever the metal does.</small></p>
@@ -310,32 +320,39 @@ h2 { font: 400 clamp(2.4rem, 7vw, 4.4rem)/.95 var(--display); text-transform: up
   const fromRange = () => { const v = range.value / 100; range.style.setProperty("--v", range.value + "%"); heroSet(1 - smooth(v)); };
   range.addEventListener("input", fromRange); fromRange();
 
-  // Small glyphs on the service cards
-  const glyphs = { ding: { cx: .5, cy: .5, size: .5, d: .9 }, crease: { cx: .5, cy: .55, size: .55, d: .7 }, hail: null, lot: { cx: .3, cy: .5, size: .6, d: 1 } };
-  document.querySelectorAll("[data-glyph]").forEach(svg => {
-    const k = svg.dataset.glyph, o = glyphs[k];
-    if (o) makeBoard(svg, 200, 54, { stripes: 7, cx: o.cx, cy: o.cy, size: o.size, d: o.d })(o.d);
-    else { // hail: several small dents
-      const set = makeBoard(svg, 200, 54, { stripes: 7, cx: .25, cy: .5, size: .35 }); set(.8);
-      [[.55, .4], [.82, .6]].forEach(([x, y]) => { const c = document.createElementNS(NS, "ellipse"); c.setAttribute("cx", 200 * x); c.setAttribute("cy", 54 * y); c.setAttribute("rx", 12); c.setAttribute("ry", 9); c.setAttribute("fill", "#000"); c.setAttribute("opacity", ".35"); svg.appendChild(c); });
-    }
-  });
-
-  // Near the end: scroll works the dent out
-  const pull = document.querySelector(".pull"), pullSet = makeBoard(document.querySelector('[data-board="pull"] svg'), 800, 500, { stripes: 18, cx: .5, cy: .5, size: .19 });
+  // Near the end: scroll scrubs through a dent-coming-out video (frames packed into sprite sheets)
+  const CF = "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/";
+  const N = 60, COLS = 6, ROWS = 4, PER = COLS * ROWS;
+  const SHEETS = matchMedia("(min-width: 700px)").matches
+    ? { w: 960, h: 540, ids: ["17e2d9e1-282a-48e4-8e6c-4a2132651bda", "be3e6b11-e42f-4ee5-8c2b-8db49da39702", "93b03e79-b1b3-4da9-9621-3fcdab740cee"] }
+    : { w: 640, h: 360, ids: ["d3aff9ef-5266-41da-835d-fec8ba772780", "fae80177-d67a-4228-a7de-9e38c2023064", "0986f0b1-c5bc-48a7-aa43-a1cf6f64d8bb"] };
+  const pull = document.querySelector(".pull"), canvas = pull.querySelector("canvas"), ctx = canvas.getContext("2d");
+  const imgs = SHEETS.ids.map(id => { const im = new Image(); im.decoding = "async"; im.src = CF + id + ".webp"; im.onload = () => draw(last, true); return im; });
+  let last = -1;
+  const draw = (f, force) => {
+    if (f === last && !force) return;
+    const im = imgs[Math.floor(f / PER)]; if (!im || !im.complete || !im.naturalWidth) return;
+    last = f;
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(r.width * dpr)) { canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); }
+    const k = f % PER, sx = (k % COLS) * SHEETS.w, sy = Math.floor(k / COLS) * SHEETS.h;
+    const s = Math.max(canvas.width / SHEETS.w, canvas.height / SHEETS.h), dw = SHEETS.w * s, dh = SHEETS.h * s;
+    ctx.drawImage(im, sx, sy, SHEETS.w, SHEETS.h, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+  };
   const bar = document.querySelector(".pull-bar"), lines = [...document.querySelectorAll(".pull-copy p")];
   const clamp = v => Math.max(0, Math.min(1, v));
   let q = false;
   const frame = () => {
     q = false;
-    if (reduce) { pullSet(0); lines.forEach((l, i) => l.classList.toggle("on", i === 2)); return; }
+    if (reduce) { draw(N - 1); lines.forEach((l, i) => l.classList.toggle("on", i === 2)); return; }
     const b = pull.getBoundingClientRect(), p = clamp(-b.top / (b.height - innerHeight));
-    pullSet(1 - smooth(clamp((p - .12) / .7)));
+    draw(Math.round(clamp((p - .1) / .75) * (N - 1)));
     bar.style.setProperty("--p", p.toFixed(3));
     const step = p < .3 ? 0 : p < .75 ? 1 : 2;
     lines.forEach((l, i) => l.classList.toggle("on", i === step));
   };
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener("resize", () => draw(Math.max(last, 0), true));
   frame();
 
   // Quote form opens a prefilled text
