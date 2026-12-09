@@ -91,7 +91,7 @@ schema = {
 }
 
 if ADDRESS:
-    maps = "https://maps.google.com/?q=" + html.escape(("My Best Friend's Vet " + ADDRESS[0] + " " + ADDRESS[1]).replace(" ", "+"))
+    maps = "https://maps.google.com/?q=" + html.escape((ADDRESS[0] + " " + ADDRESS[1]).replace(" ", "+"))
     WHERE_SHORT = f"{ADDRESS[0]}, {ADDRESS[1]}"
     WHERE_BLOCK = f'<p class="addr"><b>{html.escape(ADDRESS[0])}</b><br>{html.escape(ADDRESS[1])}</p><p><a class="btn btn--ghost" href="{maps}" rel="noopener">Get directions</a></p>'
 else:
