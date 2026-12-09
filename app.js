@@ -44,7 +44,7 @@
       return `Pet ${i + 1}: ${f("name")} (${f("kind")}${f("about") ? ", " + f("about") : ""})\n  Reason: ${f("why")}`;
     });
     const body = [
-      `Name: ${v("name")}`, `Phone: ${v("phone")}`, v("email") && `Email: ${v("email")}`, `Address: ${v("address")}`,
+      `Name: ${v("name")}`, `Phone: ${v("phone")}`, v("email") && `Email: ${v("email")}`,
       `New client: ${form.newclient.checked ? "Yes" : "No"}`, "", ...petLines, "",
       v("when") && `Best times: ${v("when")}`, v("notes") && `Notes: ${v("notes")}`,
     ].filter((x) => x !== false && x !== "").join("\n").replace(/\n{3,}/g, "\n\n");
