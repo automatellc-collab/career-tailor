@@ -129,7 +129,7 @@ h1 { font-size: clamp(3rem, 12vw, 6rem); }
 
 /* gallery strip */
 .friends { padding: 24px 0 64px; }
-.strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gut) 14px; scroll-padding: 0 var(--gut); -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; --edge: max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))); padding: 4px var(--edge) 14px; scroll-padding: 0 var(--edge); -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .strip li { flex: 0 0 62vw; max-width: 300px; scroll-snap-align: start; }
 .strip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; }
 

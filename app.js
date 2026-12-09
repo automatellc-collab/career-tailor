@@ -59,8 +59,12 @@
 
   /* ---------- dock: hide while typing in the form (keyboard up) ---------- */
   const dock = $(".dock");
-  form.addEventListener("focusin", () => dock.classList.add("is-hidden"));
-  form.addEventListener("focusout", () => setTimeout(() => { if (!form.contains(document.activeElement)) dock.classList.remove("is-hidden"); }, 50));
+  let typing = false, heroOn = true;
+  const paintDock = () => dock.classList.toggle("is-hidden", typing || heroOn);
+  // The hero already has Call and Book buttons, so the dock waits until you scroll past them.
+  new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; paintDock(); }, { threshold: 0 }).observe($(".ctas"));
+  form.addEventListener("focusin", () => { typing = true; paintDock(); });
+  form.addEventListener("focusout", () => setTimeout(() => { typing = form.contains(document.activeElement); paintDock(); }, 50));
 
   /* ---------- the route: draws as you scroll, the car drives toward your door ---------- */
   const route = $("[data-route]");
