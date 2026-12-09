@@ -116,6 +116,10 @@ h1 { font-size: clamp(3rem, 12vw, 6rem); }
 .hours table { width: 100%; border-collapse: collapse; }
 .hours th, .hours td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
 .hours td { text-align: right; }
+.visit-side { display: grid; gap: 16px; }
+.bldg { margin: 0; }
+.bldg img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 50px -30px rgba(20, 30, 90, 0.45); }
+.bldg figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
 .map { margin: 0; }
 .map svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 28px; box-shadow: 0 24px 50px -30px rgba(20, 30, 90, 0.45); }
 .map-road { font: 700 15px var(--body); fill: #5b67a8; }

@@ -9,7 +9,9 @@ Static site for Dr. Bailey C. Wood's mobile practice. `python3 build.py` turns `
 - Remove `noindex` from `template.html` when this replaces the live site.
 
 ## Confirm with Dr. Wood
-- **Clinic address and hours** (Dec 2026: the practice is moving to a brick-and-mortar clinic). Fill `ADDRESS` and `HOURS` at the top of `build.py` and rebuild; until then the page says to call for the address.
+- **Address** is set to 3140 Johnson Ferry Rd, Suite 100 (the former Kent Vet Clinic building, from the user's photo). Confirm the suite and how the practice wants it written.
+- **The building photo** is the real photo with the Kent signs swapped for My Best Friend's Vet by AI; the caption says the signs are shown as they'll look once installed. Replace it with a real photo once the signs are up.
+- **Clinic hours** (Dec 2026: the practice is moving to a brick-and-mortar clinic). Fill `ADDRESS` and `HOURS` at the top of `build.py` and rebuild; until then the page says to call for the address.
 - A photo of the new building (with the My Best Friend's Vet sign) for the Visit section.
 - Whether limited house calls continue, and whether the $150 house-call fee still applies to them.
 - Does the clinic change what's offered (hospitalization, aftercare)? The site still says those aren't offered.

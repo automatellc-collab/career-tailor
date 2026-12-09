@@ -31,7 +31,7 @@ def img(k, cls="", sizes="", loading="lazy", extra=""):
     return f'<img{c} src="{CDN}{i}.webp" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="{loading}" decoding="async"{s}{extra}>'
 
 # Clinic details: fill these in when confirmed and rebuild. Left as None, the page shows "call for the address".
-ADDRESS = None        # e.g. ("1234 Sandy Plains Rd, Suite 100", "Marietta, GA 30066")
+ADDRESS = ("3140 Johnson Ferry Rd, Suite 100", "Marietta, GA 30062")  # the former Kent Vet Clinic building; confirm with Dr. Wood
 HOURS = None          # e.g. [("Mon–Fri", "8 AM – 5 PM"), ("Sat", "By appointment"), ("Sun", "Closed")]
 
 PHONE, TEL, EMAIL = "(404) 561-8360", "+14045618360", "office@mybestfriendsvet.com"
@@ -103,7 +103,7 @@ else:
     HOURS_BLOCK = '<div class="hours"><p class="hours-h">Hours</p><p>Call <a href="tel:{{TEL}}">{{PHONE}}</a> for this week\'s hours and the next open appointment.</p></div>'
 
 page = open("template.html").read()
-page = page.replace("{{WHERE_BLOCK}}", WHERE_BLOCK).replace("{{WHERE_SHORT}}", WHERE_SHORT).replace("{{HOURS_BLOCK}}", HOURS_BLOCK)
+page = page.replace("{{BLDG}}", CDN + "3eb6754f-f23e-4468-ba17-c101692983b7.webp").replace("{{WHERE_BLOCK}}", WHERE_BLOCK).replace("{{WHERE_SHORT}}", WHERE_SHORT).replace("{{HOURS_BLOCK}}", HOURS_BLOCK)
 out = (page
     .replace("{{SERVICES}}", "\n".join(svc(s) for s in SERVICES))
     .replace("{{FAQ}}", "\n".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in FAQ))

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script type="application/ld+json">{{SCHEMA}}</script>
 </head>
 <body>
@@ -90,7 +90,10 @@
           {{WHERE_BLOCK}}
           <p class="mobile-note"><b>Still need a house call?</b> We have very limited mobile visits for pets who can't travel. <a href="tel:{{TEL}}">Call us</a> to ask.</p>
         </div>
-        {{HOURS_BLOCK}}
+        <div class="visit-side">
+          <figure class="bldg"><img src="{{BLDG}}" alt="The My Best Friend's Vet clinic building on Johnson Ferry Road, with a columned entrance and evergreen trees" width="1168" height="880" loading="lazy" decoding="async"><figcaption>Our new home on Johnson Ferry Road. Signs shown as they'll look once installed.</figcaption></figure>
+          {{HOURS_BLOCK}}
+        </div>
       </div>
     </section>
 
