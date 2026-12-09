@@ -9,8 +9,10 @@ Static site for Dr. Bailey C. Wood's mobile practice. `python3 build.py` turns `
 - Remove `noindex` from `template.html` when this replaces the live site.
 
 ## Confirm with Dr. Wood
-- The van: the old home page says "Elinor (our mobile van) is under construction" and that most visits happen at the practice's location, while the Appointments page says "We come to you" within 5 miles of Sandy Plains & Shallowford. This site follows the Appointments page (house calls). Which is true today?
-- Office hours (none are listed anywhere).
+- **Clinic address and hours** (Dec 2026: the practice is moving to a brick-and-mortar clinic). Fill `ADDRESS` and `HOURS` at the top of `build.py` and rebuild; until then the page says to call for the address.
+- A photo of the new building (with the My Best Friend's Vet sign) for the Visit section.
+- Whether limited house calls continue, and whether the $150 house-call fee still applies to them.
+- Does the clinic change what's offered (hospitalization, aftercare)? The site still says those aren't offered.
 - Bret's bio: the old About page doesn't label which bio is his. We used the Air Force / kennel tech since 2010 / nurse and practice manager bio. Also whether Thea and Russell should be listed.
 - The $150 fee wording ("covers the house call and the first pet's consultation").
 - Emergency hospitals (VEG Marietta, BluePearl Sandy Springs, UrgentVet East Cobb) are still her picks.

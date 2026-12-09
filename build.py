@@ -30,6 +30,10 @@ def img(k, cls="", sizes="", loading="lazy", extra=""):
     s = f' sizes="{sizes}"' if sizes else ""
     return f'<img{c} src="{CDN}{i}.webp" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="{loading}" decoding="async"{s}{extra}>'
 
+# Clinic details: fill these in when confirmed and rebuild. Left as None, the page shows "call for the address".
+ADDRESS = None        # e.g. ("1234 Sandy Plains Rd, Suite 100", "Marietta, GA 30066")
+HOURS = None          # e.g. [("Mon–Fri", "8 AM – 5 PM"), ("Sat", "By appointment"), ("Sun", "Closed")]
+
 PHONE, TEL, EMAIL = "(404) 561-8360", "+14045618360", "office@mybestfriendsvet.com"
 SITE = "https://www.mybestfriendsvet.com"
 STORE = "https://mybestfriendsvet.securevetsource.com/index.pml"
@@ -39,20 +43,20 @@ SMS = "sms:+14045618360?&body=" + "Hi%20Dr.%20Wood%2C%20I%27d%20like%20to%20set%
 SERVICES = [
     ("wellness", "Wellness visits", "Exams, vaccines and yearly testing, planned around how your pet actually lives.",
      ["Heartworm, intestinal parasite and bloodwork screening", "Dogs: rabies, distemper/parvo, Bordetella, influenza, leptospirosis, Lyme", "Cats: rabies, FVRCP, feline leukemia", "Heartworm, flea and tick prevention"]),
-    ("sick", "Sick visits", "Diagnostics and treatment for most illnesses, at home, without a stressful car ride.",
+    ("sick", "Sick visits", "Diagnostics and treatment for most illnesses, with a doctor who already knows your pet's history.",
      ["Exams, lab work and medications", "Skin, ear, stomach and urinary problems", "Ongoing care for chronic conditions", "Referral to a specialist only when it's truly needed"]),
     ("surgery", "Surgery", "Done by Dr. Wood herself.",
      ["Spays and neuters", "Pyometra", "Bladder stone removal", "Foreign body and mass removal"]),
     ("dental", "Dental care", "A full oral health workup, not just a polish.",
      ["Exam and dental X-rays", "Scaling and polishing", "Treatment of problems found"]),
-    ("eol", "End of life", "Gentle, unhurried care at home, where your friend is most comfortable.",
-     ["Quality-of-life conversations", "Hospice and comfort care", "Peaceful at-home euthanasia"]),
+    ("eol", "End of life", "Gentle, unhurried care and honest guidance when it's time to say goodbye.",
+     ["Quality-of-life conversations", "Hospice and comfort care", "Peaceful euthanasia"]),
 ]
 
 FAQ = [
     ("Which pets do you see?", "Dogs and cats."),
-    ("What does a house call cost?", "A $150 fee is charged when your appointment is scheduled. It covers the house call and the first pet's consultation. Vaccines, tests, medications and treatment are priced separately, and we'll go over them with you."),
-    ("Where do you go?", "Homes within about 5 miles of Sandy Plains Road and Shallowford Road in East Cobb. Not sure if you're inside the area? Text us your address."),
+    ("Are you still a mobile vet?", "We now see most patients at our clinic in East Cobb. We still have very limited house calls for pets who can't travel. Call us to ask."),
+    ("I'm a new client. What do I need?", "Just the request form on this page, with a line about each pet. If you have records from a previous vet, bring them or have them sent to us."),
     ("Can you keep my pet overnight?", "No. We can't offer hospitalization, long-term aftercare or orthopedic surgery. If your pet needs those, we'll point you to the right hospital."),
     ("How do I refill my pet's medication?", "Through our online pharmacy, which ships Dr. Wood's recommendations and your pet's chronic medications to your door."),
     ("What if it's an emergency?", "Go to an emergency hospital right away. The three we trust are listed on this page. Call us on the way and we'll help you decide."),
@@ -80,14 +84,26 @@ schema = {
     "@context": "https://schema.org", "@type": "VeterinaryCare", "name": "My Best Friend's Vet",
     "url": SITE, "telephone": "+1-404-561-8360", "email": EMAIL,
     "image": CDN + P["dr-wood-boston"][0] + ".webp",
-    "description": "Full-service mobile veterinarian for dogs and cats in East Cobb, GA. House calls, wellness, sick visits, surgery, dental and end-of-life care with Dr. Bailey C. Wood, DVM.",
-    "areaServed": {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 34.0285, "longitude": -84.4515}, "geoRadius": "8047"},
-    "address": {"@type": "PostalAddress", "addressLocality": "Marietta", "addressRegion": "GA", "addressCountry": "US"},
+    "description": "Full-service veterinary clinic for dogs and cats in East Cobb, GA. Wellness, sick visits, surgery, dental and end-of-life care with Dr. Bailey C. Wood, DVM.",
+    "address": {"@type": "PostalAddress", **({"streetAddress": ADDRESS[0]} if ADDRESS else {}), "addressLocality": "Marietta", "addressRegion": "GA", "addressCountry": "US"},
     "employee": {"@type": "Person", "name": "Dr. Bailey C. Wood", "jobTitle": "Veterinarian, DVM"},
     "sameAs": [IG],
 }
 
+if ADDRESS:
+    maps = "https://maps.google.com/?q=" + html.escape(("My Best Friend's Vet " + ADDRESS[0] + " " + ADDRESS[1]).replace(" ", "+"))
+    WHERE_SHORT = f"{ADDRESS[0]}, {ADDRESS[1]}"
+    WHERE_BLOCK = f'<p class="addr"><b>{html.escape(ADDRESS[0])}</b><br>{html.escape(ADDRESS[1])}</p><p><a class="btn btn--ghost" href="{maps}" rel="noopener">Get directions</a></p>'
+else:
+    WHERE_SHORT = "Now seeing patients at our East Cobb clinic"
+    WHERE_BLOCK = '<p>We now see patients at our clinic in East Cobb, Marietta. Call <a href="tel:{{TEL}}">{{PHONE}}</a> or <a href="{{SMS}}">text us</a> for the address and directions.</p>'
+if HOURS:
+    HOURS_BLOCK = '<div class="hours"><p class="hours-h">Hours</p><table><tbody>' + "".join(f"<tr><th scope=\"row\">{html.escape(d)}</th><td>{html.escape(h)}</td></tr>" for d, h in HOURS) + "</tbody></table></div>"
+else:
+    HOURS_BLOCK = '<div class="hours"><p class="hours-h">Hours</p><p>Call <a href="tel:{{TEL}}">{{PHONE}}</a> for this week\'s hours and the next open appointment.</p></div>'
+
 page = open("template.html").read()
+page = page.replace("{{WHERE_BLOCK}}", WHERE_BLOCK).replace("{{WHERE_SHORT}}", WHERE_SHORT).replace("{{HOURS_BLOCK}}", HOURS_BLOCK)
 out = (page
     .replace("{{SERVICES}}", "\n".join(svc(s) for s in SERVICES))
     .replace("{{FAQ}}", "\n".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in FAQ))

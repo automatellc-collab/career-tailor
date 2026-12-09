@@ -106,6 +106,16 @@ h1 { font-size: clamp(3rem, 12vw, 6rem); }
 .area-in { display: grid; gap: 28px; align-items: center; }
 .area-copy p:not(.kicker) { margin-top: 14px; color: var(--ink-2); max-width: 34em; }
 .area-copy a { color: var(--blue); font-weight: 800; }
+.mobile-note { margin-top: 22px !important; padding: 16px 18px; border-radius: 16px; background: #fff; }
+.mobile-note b { color: var(--ink); }
+.addr { font-size: 1.15rem; color: var(--ink) !important; }
+.hours { padding: 26px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -30px rgba(20, 30, 90, 0.45); }
+.hours-h { font: 800 1.4rem var(--display); color: var(--blue); margin-bottom: 10px; }
+.hours p:not(.hours-h) { color: var(--ink-2); }
+.hours a { color: var(--blue); font-weight: 800; }
+.hours table { width: 100%; border-collapse: collapse; }
+.hours th, .hours td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.hours td { text-align: right; }
 .map { margin: 0; }
 .map svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 28px; box-shadow: 0 24px 50px -30px rgba(20, 30, 90, 0.45); }
 .map-road { font: 700 15px var(--body); fill: #5b67a8; }
