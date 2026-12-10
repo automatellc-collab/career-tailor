@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VeterinaryCare", "name": "My Best Friend's Vet", "url": "https://www.mybestfriendsvet.com", "telephone": "+1-404-561-8360", "email": "office@mybestfriendsvet.com", "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/15c36a97-6a74-457a-9936-74c47143afbd.webp", "description": "Full-service veterinary clinic for dogs and cats in East Cobb, GA. Wellness, sick visits, surgery, dental and end-of-life care with Dr. Bailey C. Wood, DVM.", "address": {"@type": "PostalAddress", "streetAddress": "3140 Johnson Ferry Rd, Suite 100", "addressLocality": "Marietta", "addressRegion": "GA", "addressCountry": "US"}, "employee": {"@type": "Person", "name": "Dr. Bailey C. Wood", "jobTitle": "Veterinarian, DVM"}, "sameAs": ["https://www.instagram.com/mybestfriendsvet/"]}</script>
 </head>
 <body>
@@ -195,6 +195,40 @@
       </div>
     </section>
 
+    <!-- AI RECEPTIONIST SAMPLE (preview for Dr. Wood; remove before launch unless she buys it) -->
+    <section class="rc" id="receptionist" aria-labelledby="rc-title">
+      <div class="wrap rc-in">
+        <div class="rc-copy">
+          <p class="rc-flag">Preview for Dr. Wood · not shown on the live site</p>
+          <h2 id="rc-title">Never miss a new client while you're with a patient.</h2>
+          <p>An AI receptionist answers when the front desk can't, takes the owner's and pet's details, and texts them straight to you. It never gives medical advice. Press play to hear a sample call.</p>
+          <div class="sms" aria-label="Example of the text Dr. Wood's team receives">
+            <small>Text to the clinic, right after the call</small>
+            <b>New client: Jessica</b><br>Puppy Biscuit, first shots<br>555-0142 · prefers mornings
+          </div>
+        </div>
+        <div class="call">
+          <div class="call-top">
+            <button class="call-play" type="button" data-rc-play aria-label="Play sample call"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-rc-icon><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="call-who"><b>Incoming call · My Best Friend's Vet</b><span>Answered by the AI receptionist · sample, 58 seconds</span></div>
+          </div>
+          <div class="call-bar" aria-hidden="true"><i data-rc-bar></i></div>
+          <ol class="lines" data-rc-lines>
+            <li class="ai" data-t="0"><b>Receptionist</b>Thank you for calling My Best Friend's Vet! This is the virtual assistant. Dr. Wood is with a patient right now, but I can help. Are you a current client, or is this your first visit?</li>
+            <li class="c" data-t="11.4"><b>Caller</b>Hi! It's our first time. We just adopted a puppy, and he needs his shots.</li>
+            <li class="ai" data-t="16.1"><b>Receptionist</b>Congratulations on the new puppy! We'd love to meet him. Can I get your name, your puppy's name, and the best number to reach you?</li>
+            <li class="c" data-t="24.0"><b>Caller</b>Sure. I'm Jessica, he's Biscuit, and my number is 555-0142.</li>
+            <li class="ai" data-t="29.9"><b>Receptionist</b>Thanks, Jessica. Do mornings or afternoons work better for Biscuit's first visit?</li>
+            <li class="c" data-t="35.0"><b>Caller</b>Mornings, if possible.</li>
+            <li class="ai" data-t="36.8"><b>Receptionist</b>Perfect. I'm sending your request to the team right now, and they'll call you to confirm a time. You'll also get a text with our address on Johnson Ferry Road, and a reminder to bring Biscuit's records from the shelter. Anything else I can help with?</li>
+            <li class="c" data-t="51.8"><b>Caller</b>Nope, that's it. Thank you!</li>
+            <li class="ai" data-t="53.7"><b>Receptionist</b>Thanks for calling My Best Friend's Vet, Jessica. We can't wait to meet Biscuit!</li>
+          </ol>
+          <audio data-rc-audio preload="none" src="assets/sample-call.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
     <!-- BOOK -->
     <section class="book" id="book" aria-labelledby="book-title">
       <div class="wrap book-in">
@@ -298,6 +332,6 @@
     </div>
   </template>
 
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

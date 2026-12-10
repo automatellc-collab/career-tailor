@@ -66,6 +66,27 @@
   form.addEventListener("focusin", () => { typing = true; paintDock(); });
   form.addEventListener("focusout", () => setTimeout(() => { typing = form.contains(document.activeElement); paintDock(); }, 50));
 
+  /* ---------- AI receptionist sample: play/pause, highlight the line being spoken ---------- */
+  const au = $("[data-rc-audio]");
+  if (au) {
+    const play = $("[data-rc-play]"), icon = $("[data-rc-icon]"), bar = $("[data-rc-bar]"), box = $("[data-rc-lines]");
+    const rows = [...box.querySelectorAll("li")];
+    const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+    play.addEventListener("click", () => { au.paused ? au.play() : au.pause(); });
+    au.addEventListener("play", () => { icon.innerHTML = PAUSE; play.setAttribute("aria-label", "Pause sample call"); });
+    au.addEventListener("pause", () => { icon.innerHTML = PLAY; play.setAttribute("aria-label", "Play sample call"); });
+    let last = -1;
+    au.addEventListener("timeupdate", () => {
+      const t = au.currentTime;
+      bar.style.width = (au.duration ? (t / au.duration) * 100 : 0).toFixed(1) + "%";
+      let on = -1; rows.forEach((r, i) => { if (t >= +r.dataset.t) on = i; });
+      if (on === last) return;
+      last = on; rows.forEach((r, i) => r.classList.toggle("on", i === on));
+      if (on >= 0) box.scrollTo({ top: rows[on].offsetTop - box.offsetTop - 8, behavior: MOTION ? "smooth" : "auto" });
+    });
+    au.addEventListener("ended", () => { rows.forEach((r) => r.classList.remove("on")); bar.style.width = "0"; last = -1; });
+  }
+
   /* ---------- the route: draws as you scroll, the car drives toward your door ---------- */
   const route = $("[data-route]");
   const path = $("[data-route-path]"), car = $("[data-route-car]"), body = $(".route-body", route), line = $(".route-line", route);
