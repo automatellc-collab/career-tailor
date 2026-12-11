@@ -128,7 +128,7 @@ output { color: var(--berry); }
 .marie p { margin-top: 14px; max-width: 34em; color: #5a3a35; }
 .marie .btn { margin-top: 22px; }
 .portrait { position: relative; max-width: 380px; }
-.portrait img, .mono { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px 28px 28px; box-shadow: 0 20px 44px rgba(143,34,68,.22); }
+.portrait img, .mono { width: 100%; aspect-ratio: 3 / 4; object-position: 62% 30%; object-fit: cover; border-radius: 200px 200px 28px 28px; box-shadow: 0 20px 44px rgba(143,34,68,.22); }
 .mono { display: grid; place-items: center; background: var(--blush); font: 400 8rem/1 var(--display); color: var(--berry); }
 .portrait figcaption { margin-top: 12px; font-weight: 700; font-size: 15px; }
 
