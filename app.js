@@ -9,7 +9,7 @@
   const CAKES = [
     { id: "dinosaur", name: "Dino volcano", f: "kids", img: "57896f93-3e6f-47a9-b374-382dbab7146a", c: "#cfe6d4", alt: "Two-tier mint dinosaur cake with a chocolate volcano topper" },
     { id: "unicorn", name: "Unicorn dream", f: "kids", img: "ede7c0e1-e1ab-4ef7-94b3-94e9e941393a", c: "#fbe2ea", alt: "White unicorn cake with a gold horn and pastel buttercream flower mane" },
-    { id: "space", name: "Rocket to the stars", f: "kids", img: "286f0d77-775e-4ba7-91ee-b26229144c96", c: "#2c3a6b", alt: "Navy galaxy cake with a rocket, planets and white stars" },
+    { id: "space", name: "Rocket to the stars", f: "kids", img: "286f0d77-775e-4ba7-91ee-b26229144c96", c: "#6f84c4", alt: "Navy galaxy cake with a rocket, planets and white stars" },
     { id: "rainbow", name: "Rainbow drip", f: "kids", img: "33b2f957-c43a-488a-a8bf-8462b3e0e6bd", c: "#fff1c9", alt: "Funfetti cake with a rainbow drip, sprinkles and swirl lollipops" },
     { id: "mermaid", name: "Under the sea", f: "kids", img: "bda26aec-28a9-486d-9aae-e7393dcc7969", c: "#8fd3d0", alt: "Ombre teal mermaid cake with a shimmering tail and white chocolate shells" },
     { id: "safari", name: "Jungle safari", f: "kids", img: "751e840c-446e-4910-8dd3-23bf2daf6012", c: "#cde3c2", alt: "Sage green safari cake with a lion, giraffe and elephant peeking over the top" },
