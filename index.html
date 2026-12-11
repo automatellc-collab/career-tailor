@@ -7,7 +7,7 @@
 <meta name="description" content="Custom themed cakes for kids' birthdays, baby showers, weddings and every party in between. Tell Marie your theme and date and get a design and quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,8 +18,9 @@
       <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#B8325A"/><path d="M10 27h20v3H10zM12 20h16v7H12zM14.5 14h11v6h-11z" fill="#FFF4F1"/><path d="M12 20c2 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0" fill="none" stroke="#F6C9D0" stroke-width="1.6"/><circle cx="20" cy="10" r="2.2" fill="#FBE7A1"/></svg>
       <span>Cakes by Marie</span>
     </a>
-    <div class="links"><a href="#themes">Themes</a><a href="#plan">Plan a cake</a><a href="#how">How it works</a><a href="#marie">Meet Marie</a></div>
-    <a class="btn btn--go btn--sm" href="#plan">Order</a>
+    <div class="links"><a data-i18n="nav1" href="#themes">Themes</a><a data-i18n="nav2" href="#plan">Plan a cake</a><a data-i18n="nav3" href="#how">How it works</a><a data-i18n="nav4" href="#marie">Meet Marie</a></div>
+    <button class="lang" type="button" data-lang aria-label="Ver en español">ES</button>
+    <a class="btn btn--go btn--sm" href="#plan" data-i18n="order">Order</a>
   </nav>
 </header>
 
@@ -28,10 +29,10 @@
   <section class="hero" id="top" aria-labelledby="hero-t">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="pill">Custom cakes for kids' parties and every celebration</p>
-        <h1 id="hero-t">The cake they'll talk about after the party.</h1>
-        <p class="lede">Dinosaurs, unicorns, rockets, mermaids, or your own idea. Tell Marie the theme and the date, and she'll design a cake that matches the party and tastes even better than it looks.</p>
-        <div class="ctas"><a class="btn btn--go" href="#plan">Plan your cake</a><a class="btn btn--line" href="#themes">Browse themes</a></div>
+        <p class="pill" data-i18n="pill">Custom cakes for kids' parties and every celebration</p>
+        <h1 id="hero-t" data-i18n="h1">The cake they'll talk about after the party.</h1>
+        <p class="lede" data-i18n="lede">Dinosaurs, unicorns, rockets, mermaids, or your own idea. Tell Marie the theme and the date, and she'll design a cake that matches the party and tastes even better than it looks.</p>
+        <div class="ctas"><a class="btn btn--go" href="#plan" data-i18n="cta1">Plan your cake</a><a class="btn btn--line" href="#themes" data-i18n="cta2">Browse themes</a></div>
       </div>
       <figure class="hero-pic">
         <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/35ed5d97-f5f3-46a1-aed0-640bb4535d35.webp" alt="A pastel party dessert table with a two-tier pink and white cake, cupcakes and cookies" width="1200" height="675" fetchpriority="high">
@@ -45,17 +46,17 @@
   <section class="themes" id="themes" aria-labelledby="themes-t">
     <div class="wrap">
       <header class="head">
-        <h2 id="themes-t">Pick a theme, or bring your own.</h2>
-        <p>These are the themes parents ask for most. Every cake is made to order, so colors, names, ages and toppers change to fit your party.</p>
+        <h2 id="themes-t" data-i18n="themesH">Pick a theme, or bring your own.</h2>
+        <p data-i18n="themesP">These are the themes parents ask for most. Every cake is made to order, so colors, names, ages and toppers change to fit your party.</p>
       </header>
       <div class="chips" role="tablist" aria-label="Filter cakes by occasion" data-chips>
-        <button role="tab" aria-selected="true" data-f="all">All</button>
-        <button role="tab" aria-selected="false" data-f="kids">Kids' birthdays</button>
-        <button role="tab" aria-selected="false" data-f="shower">Baby showers</button>
-        <button role="tab" aria-selected="false" data-f="grown">Grown-up events</button>
+        <button role="tab" aria-selected="true" data-f="all" data-i18n="fAll">All</button>
+        <button role="tab" aria-selected="false" data-f="kids" data-i18n="fKids">Kids' birthdays</button>
+        <button role="tab" aria-selected="false" data-f="shower" data-i18n="fShower">Baby showers</button>
+        <button role="tab" aria-selected="false" data-f="grown" data-i18n="fGrown">Grown-up events</button>
       </div>
       <ul class="grid" data-grid></ul>
-      <p class="note">Sample designs shown while Marie's own portfolio is being photographed.</p>
+      <p class="note" data-i18n="sampleNote">Sample designs shown while Marie's own portfolio is being photographed.</p>
     </div>
   </section>
 
@@ -63,41 +64,41 @@
   <section class="plan" id="plan" aria-labelledby="plan-t">
     <div class="wrap plan-in">
       <div class="plan-copy">
-        <h2 id="plan-t">Plan your cake in a minute.</h2>
-        <p>Choose the basics and Marie gets a clear request she can quote. Not sure about something? Leave it, and she'll help you decide.</p>
+        <h2 id="plan-t" data-i18n="planH">Plan your cake in a minute.</h2>
+        <p data-i18n="planP">Choose the basics and Marie gets a clear request she can quote. Not sure about something? Leave it, and she'll help you decide.</p>
         <div class="preview" aria-live="polite">
           <div class="cake" data-cake aria-hidden="true"><i class="t3"></i><i class="t2"></i><i class="t1"></i><b class="plate"></b></div>
           <p class="size" data-size>About 20 servings · 2 tiers</p>
         </div>
       </div>
       <form class="card" data-form novalidate>
-        <fieldset><legend>Occasion</legend>
+        <fieldset><legend data-i18n="lOcc">Occasion</legend>
           <div class="seg" data-occ></div>
         </fieldset>
-        <label>Theme
+        <label><span data-i18n="lTheme">Theme</span>
           <select name="theme" data-theme-select></select>
         </label>
-        <label>Guests to serve <output data-guests-out>20</output>
+        <label><span data-i18n="lGuests">Guests to serve</span> <output data-guests-out>20</output>
           <input type="range" name="guests" min="8" max="120" step="2" value="20" data-guests>
         </label>
-        <fieldset><legend>Flavor</legend>
+        <fieldset><legend data-i18n="lFlav">Flavor</legend>
           <div class="seg" data-flav></div>
         </fieldset>
         <div class="two">
-          <label>Party date<input type="date" name="date" required></label>
-          <label>Name and age on the cake<input name="writing" placeholder="Happy 5th, Leo!"></label>
+          <label><span data-i18n="lDate">Party date</span><input type="date" name="date" required></label>
+          <label><span data-i18n="lWrite">Name and age on the cake</span><input name="writing" placeholder="Happy 5th, Leo!" data-i18n-ph="phWrite"></label>
         </div>
         <div class="two">
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label><span data-i18n="lName">Your name</span><input name="name" autocomplete="name" required></label>
+          <label><span data-i18n="lPhone">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
         </div>
-        <label>Anything else<textarea name="notes" rows="3" placeholder="Colors, allergies, a photo you love, pickup or delivery"></textarea></label>
-        <button class="btn btn--go btn--block" type="submit">Send my cake request</button>
+        <label><span data-i18n="lNotes">Anything else</span><textarea name="notes" rows="3" placeholder="Colors, allergies, a photo you love, pickup or delivery" data-i18n-ph="phNotes"></textarea></label>
+        <button class="btn btn--go btn--block" type="submit" data-i18n="send">Send my cake request</button>
         <p class="msg" data-msg role="status"></p>
         <div class="summary" data-summary hidden>
-          <p><b>Your request is ready.</b> Marie's number will be added when the site goes live. For now, copy it:</p>
+          <p data-i18n="ready"><b>Your request is ready.</b> Marie's number will be added when the site goes live. For now, copy it:</p>
           <pre data-summary-text></pre>
-          <button class="btn btn--line btn--sm" type="button" data-copy>Copy request</button>
+          <button class="btn btn--line btn--sm" type="button" data-copy data-i18n="copy">Copy request</button>
         </div>
       </form>
     </div>
@@ -106,16 +107,16 @@
   <!-- HOW -->
   <section class="how" id="how" aria-labelledby="how-t">
     <div class="wrap">
-      <header class="head"><h2 id="how-t">From idea to candles.</h2></header>
+      <header class="head"><h2 id="how-t" data-i18n="howH">From idea to candles.</h2></header>
       <ol class="steps">
-        <li><span>1</span><h3>Tell Marie your party</h3><p>Theme, date, how many guests and any photos you love. The planner above sends all of it at once.</p></li>
-        <li><span>2</span><h3>Get your design and quote</h3><p>Marie confirms the details, suggests sizes and flavors, and sends a price before anything is baked.</p></li>
-        <li><span>3</span><h3>Pick it up, ready to wow</h3><p>Your cake is made fresh for your date and boxed to travel safely to the party.</p></li>
+        <li><span>1</span><h3 data-i18n="s1h">Tell Marie your party</h3><p data-i18n="s1p">Theme, date, how many guests and any photos you love. The planner above sends all of it at once.</p></li>
+        <li><span>2</span><h3 data-i18n="s2h">Get your design and quote</h3><p data-i18n="s2p">Marie confirms the details, suggests sizes and flavors, and sends a price before anything is baked.</p></li>
+        <li><span>3</span><h3 data-i18n="s3h">Pick it up, ready to wow</h3><p data-i18n="s3p">Your cake is made fresh for your date and boxed to travel safely to the party.</p></li>
       </ol>
       <div class="flavors">
-        <h3>Flavors</h3>
-        <ul><li>Vanilla bean</li><li>Chocolate fudge</li><li>Red velvet</li><li>Funfetti</li><li>Strawberry</li><li>Dulce de leche</li><li>Lemon</li><li>Cookies and cream</li></ul>
-        <p class="note">Sample flavor list for the demo; Marie will confirm her menu.</p>
+        <h3 data-i18n="flavH">Flavors</h3>
+        <ul data-flavlist><li>Vanilla bean</li><li>Chocolate fudge</li><li>Red velvet</li><li>Funfetti</li><li>Strawberry</li><li>Dulce de leche</li><li>Lemon</li><li>Cookies and cream</li></ul>
+        <p class="note" data-i18n="flavNote">Sample flavor list for the demo; Marie will confirm her menu.</p>
       </div>
     </div>
   </section>
@@ -125,13 +126,13 @@
     <div class="wrap marie-in">
       <figure class="portrait" data-portrait>
         <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/83450f19-b9a2-4d90-a510-12b60c5c55ec.webp" alt="Marie smiling behind a pink and white buttercream cake in a bright bakery" width="960" height="1283" loading="lazy">
-        <figcaption>Marie, baker and cake designer</figcaption>
+        <figcaption data-i18n="cap">Marie, baker and cake designer</figcaption>
       </figure>
       <div>
-        <h2 id="marie-t">Hi, I'm Marie.</h2>
-        <p>I make cakes for the moments families remember: a first birthday, a dinosaur-obsessed five-year-old, a baby on the way. Every cake starts with your story, and I design it around the party you're planning, down to the colors on the invitations.</p>
-        <p>Message me with your idea, even if it's just a picture and a date. We'll figure out the rest together.</p>
-        <a class="btn btn--go" href="#plan">Start your cake</a>
+        <h2 id="marie-t" data-i18n="marieH">Hi, I'm Marie.</h2>
+        <p data-i18n="m1">I make cakes for the moments families remember: a first birthday, a dinosaur-obsessed five-year-old, a baby on the way. Every cake starts with your story, and I design it around the party you're planning, down to the colors on the invitations.</p>
+        <p data-i18n="m2">Message me with your idea, even if it's just a picture and a date. We'll figure out the rest together.</p>
+        <a class="btn btn--go" href="#plan" data-i18n="start">Start your cake</a>
       </div>
     </div>
   </section>
@@ -140,9 +141,9 @@
   <section class="pour" aria-labelledby="pour-t" data-pour>
     <svg class="drip" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path data-drip d=""/></svg>
     <div class="wrap pour-in">
-      <h2 id="pour-t">Popular party weekends fill up fast.</h2>
-      <p>Send your date now and hold your spot.</p>
-      <a class="btn btn--cream" href="#plan">Plan your cake</a>
+      <h2 id="pour-t" data-i18n="pourH">Popular party weekends fill up fast.</h2>
+      <p data-i18n="pourP">Send your date now and hold your spot.</p>
+      <a class="btn btn--cream" href="#plan" data-i18n="cta1">Plan your cake</a>
     </div>
   </section>
 </main>
@@ -150,11 +151,11 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p class="brand-f">Cakes by Marie</p>
-    <p>Custom cakes for birthdays, showers, weddings and celebrations. Made to order.</p>
-    <p class="note">Demo website prepared by Auto-Mate Labs. Cake photos are sample designs; Marie's portrait was edited with AI from her own photo.</p>
+    <p data-i18n="footP">Custom cakes for birthdays, showers, weddings and celebrations. Made to order.</p>
+    <p class="note" data-i18n="footNote">Demo website prepared by Auto-Mate Labs. Cake photos are sample designs; Marie's portrait was edited with AI from her own photo.</p>
   </div>
 </footer>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

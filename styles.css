@@ -164,3 +164,5 @@ output { color: var(--berry); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+.lang { flex: none; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: rgba(255,255,255,.7); color: var(--berry-dk); font: 800 14px/1 var(--body); cursor: pointer; }
+.lang:hover { background: var(--blush); }
