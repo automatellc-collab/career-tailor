@@ -51,6 +51,7 @@ h3 { font: 700 1.1rem/1.3 var(--body); }
 .nav-l a, .nav-r > a:not(.pill-btn) { display: none; }
 .logo { display: grid; justify-items: center; font: 400 2rem/0.9 var(--display); letter-spacing: .04em; }
 .logo small { font: 700 9px/1.4 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--esp-2); }
+.bar .logo { font-size: 2.3rem; }
 .pill-btn { padding: 10px 16px; background: var(--esp); color: #fff; border-radius: 999px; font-size: 14px !important; white-space: nowrap; }
 
 /* Hero */
@@ -98,7 +99,8 @@ h3 { font: 700 1.1rem/1.3 var(--body); }
     color-mix(in srgb, var(--clay-dk) calc(100% - var(--p) * 100%), #0f0a17) 100%); }
 @supports not (background: color-mix(in srgb, red, blue)) { .sunset { background: linear-gradient(180deg, #e28a55, var(--clay-dk)); } }
 .sun { position: absolute; left: 50%; width: 260px; height: 260px; margin-left: -130px; border-radius: 50%; background: radial-gradient(circle, #ffe2a8, #f6a65c 60%, rgba(246,166,92,0) 72%);
-  top: calc(30px + var(--p) * 260px); opacity: calc(1 - var(--p) * .6); }
+  top: calc(20px + var(--p) * 140px); opacity: calc(.9 - var(--p) * .6); }
+@media (max-width: 719px) { .sun { width: 180px; height: 180px; margin-left: -90px; } }
 .list-in { position: relative; display: grid; gap: 12px; justify-items: center; text-align: center; }
 .list-in p { max-width: 32em; }
 .form { width: 100%; max-width: 620px; display: grid; gap: 14px; margin-top: 14px; text-align: left; }
