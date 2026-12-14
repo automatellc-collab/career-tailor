@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vabayane · Brazilian bikinis</title>
+<meta name="description" content="Handmade Brazilian bikinis cut for the perfect tan line. Shop light colors, dark colors and prints from Vabayane.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="announce">First drop coming soon. <a href="#list">Join the list</a> for early access.</p>
+
+<header class="top">
+  <nav class="bar" aria-label="Main">
+    <div class="nav-l"><a href="#shop">Shop</a><a href="#cats">Colors</a></div>
+    <a class="logo" href="#top" aria-label="Vabayane home">vabayane<small>Brazilian bikinis</small></a>
+    <div class="nav-r"><a href="#fit">The fit</a><a class="pill-btn" href="#list">Join the list</a></div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-t">
+    <img class="hero-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/a473b4bc-a85e-44bc-87d9-5a23befe11eb.webp" alt="A terracotta string bikini on golden beach sand at sunset, next to sunglasses and a straw hat" width="1100" height="619" fetchpriority="high">
+    <div class="hero-copy">
+      <h1 id="hero-t">The bikini made for the perfect tan line</h1>
+      <p>Handmade in Brazil. No padding, adjustable ties, and a cut that leaves the cleanest marquinha on the beach.</p>
+      <div class="ctas"><a class="btn btn--light" href="#shop">Shop the first drop</a><a class="btn btn--ghost" href="#list">Get early access</a></div>
+    </div>
+  </section>
+
+  <section class="cats" id="cats" aria-label="Shop by color">
+    <a class="cat" href="#shop" data-go="light"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/707ec3c7-9657-4da6-8c7a-3313aa8798e7.webp" alt="" loading="lazy" width="1100" height="1375"><span>Light colors</span></a>
+    <a class="cat" href="#shop" data-go="dark"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/57989a8f-7597-4f9d-8fc3-dfe509dbae07.webp" alt="" loading="lazy" width="1100" height="1375"><span>Dark colors</span></a>
+    <a class="cat" href="#shop" data-go="print"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GWGoVq9cQ93A6ZqLG4JkrqcG1f/515c7850-2c73-4617-8094-83f3e789b56c.webp" alt="" loading="lazy" width="1100" height="1375"><span>Prints</span></a>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-t">
+    <div class="wrap">
+      <header class="head"><h2 id="shop-t">The first drop</h2><p>Seven sets from our Brazilian atelier. Tap a set to reserve your size before it sells out.</p></header>
+      <div class="filters" role="tablist" aria-label="Filter sets" data-filters>
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="light">Light colors</button>
+        <button role="tab" aria-selected="false" data-f="dark">Dark colors</button>
+        <button role="tab" aria-selected="false" data-f="print">Prints</button>
+      </div>
+      <ul class="grid" data-grid></ul>
+      <p class="note">Sample product images for this preview. Final photos and prices are added at launch.</p>
+    </div>
+  </section>
+
+  <section class="fit" id="fit" aria-labelledby="fit-t">
+    <div class="wrap fit-in">
+      <h2 id="fit-t">Why the Brazilian cut</h2>
+      <ul class="points">
+        <li><h3>Handmade in Brazil</h3><p>Every set is sewn by hand in Brazil, where the string bikini was perfected.</p></li>
+        <li><h3>No padding</h3><p>Unlined triangle tops, so nothing bunches and your tan lines stay crisp.</p></li>
+        <li><h3>Adjustable ties</h3><p>Slide the triangles and tie the sides to fit you, not a size chart.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sunset Scroll: the background moves from sand to sunset to night as you reach the end -->
+  <section class="sunset" id="list" aria-labelledby="list-t" data-sunset>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap list-in">
+      <h2 id="list-t">Be first when the drop goes live</h2>
+      <p>Pick your set and size. We'll message you the moment it's ready to order.</p>
+      <form class="form" data-form novalidate>
+        <div class="row">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row">
+          <label>Set<select name="set" data-set></select></label>
+          <label>Size<select name="size"><option>Small</option><option>Medium</option><option>Large</option><option>Not sure yet</option></select></label>
+        </div>
+        <button class="btn btn--light" type="submit">Join the list</button>
+        <p class="msg" data-msg role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="logo logo--f">vabayane</p>
+    <p>Handmade Brazilian bikinis. Designed for sun, sand and the perfect tan line.</p>
+    <p class="note">Demo website by Auto-Mate Labs. Product images are samples; sets are made by our partner atelier in Brazil and carry their label.</p>
+  </div>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
