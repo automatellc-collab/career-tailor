@@ -7,18 +7,18 @@
 
   // Set names follow the atelier's own names so orders match their labels.
   const SETS = [
-    { id: "azulejo", name: "Azulejo Português", note: "Blue and white tile print", f: "print", img: "515c7850-2c73-4617-8094-83f3e789b56c", tag: "New" },
-    { id: "nathy", name: "Nathy Pink", note: "Hot pink", f: "light", img: "526343c7-48b8-4552-a0cf-a3df24405db5" },
-    { id: "vermelho", name: "Vermelho", note: "Red", f: "dark", img: "0aa6ca4a-7738-4136-8316-14788eb56aa7" },
-    { id: "frozen", name: "Frozen", note: "Icy blue", f: "light", img: "707ec3c7-9657-4da6-8c7a-3313aa8798e7" },
-    { id: "cris", name: "Cris Preto", note: "Black", f: "dark", img: "57989a8f-7597-4f9d-8fc3-dfe509dbae07" },
-    { id: "amarelo", name: "Amarelo Claro", note: "Butter yellow", f: "light", img: "0f5b3902-278f-44b5-b660-703f8d98e3c7" },
-    { id: "onca", name: "Onça com Preto", note: "Leopard with black trim", f: "print", img: "a2e5b6f5-1014-457f-b015-e7cf04b6b0c8" },
+    { id: "azulejo", name: "Azulejo Português", note: "Blue and white tile print", f: "print", img: "1bfea57c-8c6f-4ce3-83d9-29cf53f06f03", tag: "New" },
+    { id: "nathy", name: "Nathy Pink", note: "Hot pink", f: "light", img: "b3dbddf1-de9c-4d53-90c3-f0308b776bd0" },
+    { id: "vermelho", name: "Vermelho", note: "Red", f: "dark", img: "cc4fce79-2469-4239-b741-4ec32bf4699e" },
+    { id: "frozen", name: "Frozen", note: "Icy blue", f: "light", img: "587183f0-f815-4ae5-9a04-d824b0200a1f" },
+    { id: "cris", name: "Cris Preto", note: "Black", f: "dark", img: "58bcd5fc-8b03-4201-ac37-0cd4a5e0c873" },
+    { id: "amarelo", name: "Amarelo Claro", note: "Butter yellow", f: "light", img: "c367b195-8d34-4ccd-93ee-22387ecdaca9" },
+    { id: "onca", name: "Onça com Preto", note: "Leopard with black trim", f: "print", img: "cfc47b8f-e6dd-4297-b3f3-50418bf45658" },
   ];
 
   const grid = $("[data-grid]");
   grid.innerHTML = SETS.map((s) => `<li class="card" data-f="${s.f}">
-    <img src="${CDN + s.img}.webp" alt="${s.name} string bikini set, ${s.note.toLowerCase()}" width="1100" height="1375" loading="lazy">
+    <img src="${CDN + s.img}.webp" alt="Model wearing the ${s.name} bikini set, ${s.note.toLowerCase()}" width="1024" height="1024" loading="lazy">
     <div class="t"><div>${s.tag ? `<span class="tag">${s.tag}</span><br>` : ""}<h3>${s.name}</h3><p class="sub">${s.note} · triangle set, no padding</p></div>
     <button type="button" data-reserve="${s.id}" aria-label="Reserve ${s.name}">Reserve</button></div></li>`).join("");
 
