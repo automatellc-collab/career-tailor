@@ -38,7 +38,8 @@ h3 { font: 800 1.1rem/1.3 var(--body); }
 .btn--pink:hover { background: #ec4f9b; }
 .btn--line { border-color: var(--teal); color: var(--teal); background: var(--white); }
 .btn--line:hover { background: var(--aqua); }
-.btn--sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.btn--sm { min-height: 44px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 400px) { .logo img { width: 124px; } }
 
 /* Liquid Glass header */
 .top { position: sticky; top: 0; z-index: 30; }
