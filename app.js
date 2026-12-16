@@ -9,6 +9,21 @@
   const DOGS = ["12c/064/6-320x320", "0e1/098/7-320x320", "0e6/304/8-320x320", "0b8/307/9-320x320", "10f/4f2/10-320x320", "0bc/6c6/11-320x320", "103/f36/12-320x320", "0e8/f32/13", "0eb/177/14-320x320", "10e/cbd/15-320x320", "11f/f5c/16-320x320", "121/1bf/17-320x320", "14c/4df/18-320x320", "08b/546/19-320x320"];
   $("[data-dogs]").innerHTML = DOGS.map((d) => `<li><img src="${G + d}.png" alt="A freshly groomed client dog" width="320" height="320" loading="lazy"></li>`).join("");
 
+  /* hero living photo: load only when motion is welcome and data isn't being saved; pause off-screen */
+  const HERO_CLIP = "assets/van-hero.mp4";
+  const vid = $("[data-hero-video]");
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (vid && MOTION && !saveData) {
+    // Fade in only once frames are actually moving; if autoplay is refused (hidden tab, Low Power Mode) the still photo simply stays.
+    vid.addEventListener("playing", () => vid.classList.add("is-on"), { once: true });
+    vid.addEventListener("error", () => vid.remove(), { once: true });
+    vid.src = HERO_CLIP;
+    let inView = false;
+    const tryPlay = () => { if (inView && !document.hidden) vid.play().catch(() => {}); };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView ? tryPlay() : vid.pause(); }).observe(vid);
+    document.addEventListener("visibilitychange", tryPlay);
+  }
+
   /* sample call */
   const au = $("[data-audio]");
   if (au) {

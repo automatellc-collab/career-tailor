@@ -7,7 +7,7 @@
 <meta name="description" content="Family-owned mobile dog grooming that comes to your door in Brookhaven, Buckhead, Dunwoody, Sandy Springs, Smyrna and Vinings. Serving North Atlanta since 2010.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,11 @@
         <div class="ctas"><a class="btn btn--pink" href="#book">Request a groom</a><a class="btn btn--line" href="tel:+16789720034">Call 678-972-0034</a></div>
         <ul class="areas" aria-label="Areas we serve"><li>Brookhaven</li><li>Buckhead</li><li>Dunwoody</li><li>North Atlanta</li><li>Sandy Springs</li><li>Smyrna</li><li>Vinings</li></ul>
       </div>
-      <figure class="crop hero-pic"><img src="https://0201.nccdn.net/1_2/000/000/092/2bc/banner2.jpg" alt="The Waggin' Wagon grooming van, white with pink lettering" width="1980" height="1200" fetchpriority="high"></figure>
+      <!-- Living photo: their real van photo, gently animated (Sogni LTX-2.5 i2v). The still is the poster and the reduced-motion fallback. -->
+      <figure class="hero-pic hero-live">
+        <img src="assets/van-hero.jpg" alt="The Waggin' Wagon grooming van, white with pink lettering" width="1280" height="640" fetchpriority="high">
+        <video data-hero-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1280" height="640"></video>
+      </figure>
     </div>
   </section>
 
@@ -160,6 +164,6 @@
     <p class="note">Redesign preview by Auto-Mate Labs, using the Waggin' Wagon's own photos, reviews and service list.</p>
   </div>
 </footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -66,6 +66,11 @@ h3 { font: 800 1.1rem/1.3 var(--body); }
 .areas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .areas li { padding: 4px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .hero-pic { box-shadow: 0 22px 46px rgba(34,48,58,.18); transform: rotate(1.2deg); }
+/* Living photo: the still sits underneath; the clip fades in over it once it can play */
+.hero-live { position: relative; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 26px; background: var(--aqua); }
+.hero-live img, .hero-live video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-live video { opacity: 0; transition: opacity .8s ease; }
+.hero-live video.is-on { opacity: 1; }
 
 .services { padding: 64px 0; }
 .svc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
