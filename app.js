@@ -74,11 +74,12 @@
     if (off) L.push(`${lang === "en" ? "Closest office" : "Oficina"}: ${off}`);
     return L.join("\n");
   }
-  function renderPreview() { preview.textContent = message(); }
+  const waBtn = $("[data-wa]");
+  function renderPreview() { const m = message(); preview.textContent = m; waBtn.href = `https://wa.me/${WA}?text=${encodeURIComponent(m)}`; }
   form.addEventListener("input", (e) => { if (e.target.name === "svc") { renderDetail(); dInput.value = ""; } if (e.target.name === "zip") e.target.value = e.target.value.replace(/\D/g, ""); renderPreview(); });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(message())}`, "_blank", "noopener");
+    waBtn.click();
   });
   // service cards preselect the builder
   $$("[data-pick]").forEach((b) => b.addEventListener("click", () => {
