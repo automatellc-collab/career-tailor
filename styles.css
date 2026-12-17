@@ -162,7 +162,7 @@ h2 { font-size: clamp(30px, 4vw, 44px); }
 .close-in { display: grid; justify-items: center; gap: 16px; }
 .close-in > p { color: var(--ink-2); font-size: 19px; }
 .alt { font-weight: 700; }
-.alt a { color: var(--navy); }
+.alt a { color: var(--navy); white-space: nowrap; }
 .road { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #2c3a4c; }
 .lane { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: repeating-linear-gradient(90deg, #f7c948 0 34px, transparent 34px 64px); }
 .car { position: absolute; bottom: 30px; left: 0; width: 120px; transform: translateX(calc(var(--p) * (100vw + 140px) - 130px)); will-change: transform; }
