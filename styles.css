@@ -4,7 +4,7 @@
   --sky: #eaf3fc; --sky-2: #dbe9f7; --ink: #13243a; --ink-2: #4a5d74; --line: #d6e2ef;
   --wa: #14864a; --wa-dk: #0e6a39; --white: #fff;
   --disp: "Archivo", "Arial Narrow", sans-serif;
-  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --body: "Albert Sans", system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -19,12 +19,13 @@ button, input, select { font: inherit; color: inherit; }
 .skip:focus { left: 8px; }
 
 h1, h2 { font-family: var(--disp); font-stretch: 112%; font-weight: 800; line-height: 1.04; letter-spacing: -.015em; color: var(--navy-dk); }
-h1 { font-size: clamp(40px, 6.4vw, 72px); font-stretch: 125%; }
+h1 { font-size: clamp(38px, 5.6vw, 64px); font-stretch: 125%; }
 h2 { font-size: clamp(30px, 4vw, 44px); }
 .sub { margin-top: 10px; color: var(--ink-2); max-width: 36em; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 14px; border: 2px solid transparent; font-weight: 700; font-size: 18px; text-decoration: none; cursor: pointer; transition: transform .15s, background-color .15s; }
+.btn svg { flex: none; }
 .btn:active { transform: translateY(1px); }
 .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 3px 0 var(--wa-dk); }
 .btn-wa:hover { background: var(--wa-dk); }
