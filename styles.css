@@ -40,6 +40,8 @@ h2 { font-size: clamp(34px, 4.4vw, 52px); }
 .nav a { text-decoration: none; color: var(--silver); }
 .nav a:hover { color: #fff; }
 .top .btn { margin-left: auto; }
+.top .long { display: none; }
+.brand small { display: none; }
 
 /* hero */
 .hero { background: var(--navy); color: #fff; padding: 40px 0 64px; overflow: hidden; }
@@ -48,14 +50,14 @@ h2 { font-size: clamp(34px, 4.4vw, 52px); }
 .hero h1 { color: #fff; font-size: clamp(46px, 7vw, 84px); margin-top: 12px; }
 .lead { margin-top: 18px; color: var(--silver); font-size: 19px; max-width: 32em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-art { position: relative; padding-bottom: 150px; }
+.hero-art { position: relative; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; }
 .pair figure { position: relative; }
 .pair img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; }
 .pair figure:first-child img { filter: saturate(.7) brightness(.92); }
 .pair figcaption { position: absolute; left: 8px; top: 8px; padding: 3px 10px; border-radius: 4px; background: rgba(11,21,48,.8); font-weight: 700; font-size: 14px; }
 .pair figure:last-child figcaption { background: var(--y); color: var(--navy-3); }
-.punch { position: absolute; right: 0; bottom: 0; width: min(310px, 86%); padding: 18px 18px 16px; border-radius: 10px; background: var(--white); color: var(--ink); box-shadow: 0 24px 50px rgba(5,10,25,.4); }
+.punch { position: relative; margin: -70px 0 0 auto; width: min(330px, 92%); padding: 18px 18px 16px; border-radius: 10px; background: var(--white); color: var(--ink); box-shadow: 0 24px 50px rgba(5,10,25,.4); }
 .punch-h { font: 800 22px var(--disp); color: var(--navy); margin-bottom: 8px; }
 .punch li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.35; }
 .punch li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 4px; border: 2px solid var(--steel); transition: background-color .25s, border-color .25s; }
@@ -170,6 +172,7 @@ input[type=range] { width: 100%; accent-color: var(--navy); min-height: 44px; }
 .fab.hide { opacity: 0; transform: scale(.8); pointer-events: none; }
 
 @media (min-width: 640px) {
+  .top .long { display: inline; } .top .short { display: none; } .brand small { display: block; }
   .row2 { grid-template-columns: 1fr 1fr; }
   .tiles { grid-template-columns: repeat(4, 1fr); }
 }
