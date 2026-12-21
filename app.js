@@ -41,7 +41,7 @@
       if (!n) return;
       const p = i.hourly ? i.price() * n : i.price(n);
       sum += p;
-      const label = i.hourly ? (n > 1 ? `${i.t} × ${n} visits` : i.t) : `${i.t} × ${n}${i.unit === "hr" ? " hr" : ""}`;
+      const label = i.hourly ? i.t : `${i.t} × ${n}${i.unit === "hr" ? " hr" : ""}`;
       rows.push(`<li><span>${esc(label)}</span><span>${money(p)}</span></li>`);
       lines.push(`- ${label}`);
     });
@@ -54,7 +54,8 @@
     const b = e.target.closest("[data-d]");
     if (!b) return;
     const id = b.closest("[data-id]").dataset.id;
-    qty[id] = Math.max(0, Math.min(9, qty[id] + +b.dataset.d));
+    const max = ITEMS.find((x) => x.id === id).hourly ? 1 : 9;
+    qty[id] = Math.max(0, Math.min(max, qty[id] + +b.dataset.d));
     render();
   });
   $("[data-season]").addEventListener("click", () => {
