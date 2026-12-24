@@ -1,62 +1,88 @@
-// Certified Tree Service: tree check builds a text, growth rings on scroll, floating call button.
+// Certified Tree Service v2: tap-the-tree check, height rail that counts down as you descend, call button.
 {
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => [...document.querySelectorAll(s)];
-  const MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PHONE = "+17065231706";
-  const RISKY = ["cracks or splits in the trunk", "near power lines", "leaning more than before", "storm damage", "dead or hanging limbs"];
+  const ZONES = {
+    wires: { t: "branches near power lines", risky: true },
+    crown: { t: "browning or thin at the top", risky: false },
+    dead: { t: "a dead or hanging limb", risky: true },
+    roof: { t: "a limb over the house", risky: false },
+    trunk: { t: "cracks or a split in the trunk", risky: true },
+    base: { t: "mushrooms or rot at the base", risky: false },
+    lean: { t: "it's leaning more than it used to", risky: true }
+  };
+  const picked = new Set();
 
-  /* ---------- tree check ---------- */
-  const form = $("[data-form]"), preview = $("[data-preview]"), sms = $("[data-sms]"), flag = $("[data-flag]");
+  /* ---------- tap the tree ---------- */
+  const tree = $("[data-tree]"), list = $("[data-picked]"), form = $("[data-form]");
+  const preview = $("[data-preview]"), sms = $("[data-sms]"), flag = $("[data-flag]");
   const join = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : a[0];
-  function message() {
-    const need = form.querySelector('input[name="need"]:checked').value;
-    const signs = $$("[data-signs] input:checked").map((i) => i.value);
-    const name = $("#c-name").value.trim(), where = $("#c-where").value.trim();
-    const count = $("#c-count").value, height = $("#c-height").value;
-    const L = [`Hi Jay${name ? `, this is ${name}` : ""}. I'd like a free estimate for ${need.toLowerCase()}.`];
-    L.push(`Trees: ${count}${height ? `, ${height.toLowerCase()}` : ""}`);
-    if (signs.length) L.push(`What I'm seeing: ${join(signs)}.`);
-    if (where) L.push(`Location: ${where}`);
-    return { text: L.join("\n"), risky: signs.some((s) => RISKY.includes(s)) };
+  function toggle(g) {
+    const z = g.dataset.z;
+    picked.has(z) ? picked.delete(z) : picked.add(z);
+    g.setAttribute("aria-pressed", picked.has(z));
+    render();
   }
+  $$(".z", tree).forEach((g) => {
+    g.addEventListener("click", () => toggle(g));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(g); } });
+  });
   function render() {
-    const m = message();
-    preview.textContent = m.text;
-    flag.hidden = !m.risky;
-    sms.href = `sms:${PHONE}?&body=${encodeURIComponent(m.text)}`;
+    const items = [...picked].map((z) => ZONES[z].t);
+    list.innerHTML = items.length ? items.map((t) => `<li>${t[0].toUpperCase() + t.slice(1)}</li>`).join("") : '<li class="none">Nothing tapped yet</li>';
+    const need = form.querySelector('input[name="need"]:checked').value;
+    const name = $("#c-name").value.trim(), where = $("#c-where").value.trim();
+    const L = [`Hi Jay${name ? `, this is ${name}` : ""}. I'd like a free estimate for ${need.toLowerCase()}.`];
+    if (items.length) L.push(`What I'm seeing: ${join(items)}.`);
+    if (where) L.push(`Location: ${where}`);
+    const text = L.join("\n");
+    preview.textContent = text;
+    sms.href = `sms:${PHONE}?&body=${encodeURIComponent(text)}`;
+    flag.hidden = ![...picked].some((z) => ZONES[z].risky);
   }
   form.addEventListener("input", render);
   form.addEventListener("change", render);
   form.addEventListener("submit", (e) => e.preventDefault());
+
+  /* copy fallback for computers that can't open a text app */
+  const cp = $("[data-copy]");
+  cp.addEventListener("click", async () => {
+    const old = cp.dataset.label || (cp.dataset.label = cp.textContent);
+    try { await navigator.clipboard.writeText(preview.textContent); cp.textContent = `Copied. Paste it into a text to ${cp.dataset.num}`; }
+    catch { cp.textContent = `Couldn't copy. Text ${cp.dataset.num} instead`; }
+    setTimeout(() => (cp.textContent = old), 3500);
+  });
   render();
 
-  /* ---------- closing: 25 growth rings draw in as you scroll ---------- */
-  const sec = $("[data-rings]"), svg = $("[data-ring-svg]"), years = $("[data-years]");
-  const N = 25;
-  svg.innerHTML = Array.from({ length: N }, (_, i) => `<circle cx="${((i % 4) - 1.5) * 0.5}" cy="${((i % 3) - 1) * 0.4}" r="${(5 + i * 3.8 + (i % 3) * 0.5).toFixed(1)}"/>`).join("");
-  const circles = $$("circle", svg);
-  circles.forEach((c, i) => { if (i % 5 === 4) c.classList.add("late"); });
-  let tick = false, lastShown = -1;
-  const upd = () => {
+  /* ---------- height rail: 80 ft at the crown, 0 at the stump ---------- */
+  const climb = $("[data-climb]"), rail = $("[data-rail]"), ftEl = $("[data-ft]");
+  const marks = $$("[data-ft-at]", climb);
+  let tick = false;
+  function upd() {
     tick = false;
-    const r = sec.getBoundingClientRect();
-    const p = MOTION ? Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height * 0.8 + innerHeight * 0.3))) : 1;
-    const shown = Math.round(p * N);
-    if (shown === lastShown) return;
-    lastShown = shown;
-    circles.forEach((c, i) => (c.style.opacity = i < shown ? 1 : 0));
-    years.textContent = shown;
-  };
+    const r = climb.getBoundingClientRect(), vh = innerHeight, mid = vh * 0.5;
+    rail.classList.toggle("on", r.top < mid && r.bottom > mid);
+    rail.style.setProperty("--p", Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(3));
+    let ft = 80;
+    for (let i = 0; i < marks.length; i++) {
+      const a = marks[i].getBoundingClientRect().top, fa = +marks[i].dataset.ftAt, next = marks[i + 1];
+      if (mid < a) break;
+      if (!next) { ft = fa; break; }
+      const b = next.getBoundingClientRect().top, fb = +next.dataset.ftAt;
+      if (mid < b) { ft = fa + (fb - fa) * ((mid - a) / (b - a)); break; }
+    }
+    ftEl.textContent = `${Math.round(ft)} ft`;
+  }
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   addEventListener("resize", upd);
   upd();
 
-  /* ---------- floating call button ---------- */
+  /* ---------- floating call button hides near other call buttons ---------- */
   const fab = $(".fab"), on = new Set();
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target)));
     fab.classList.toggle("hide", on.size > 0);
   });
-  [$(".hero .cta"), $(".note-card"), $(".card"), $(".close"), $(".foot")].forEach((el) => io.observe(el));
+  [$(".acts"), sms, $(".where"), $(".foot")].forEach((el) => io.observe(el));
 }
