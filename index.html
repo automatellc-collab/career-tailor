@@ -77,15 +77,12 @@
           <img src="assets/dumpster.webp" alt="The black C.T. Services dump trailer, side view, on a dirt drive" width="851" height="504">
           <svg viewBox="0 0 851 504" aria-hidden="true">
             <defs>
-              <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
-              <clipPath id="wall"><path d="M77 160h548v140H77z"/></clipPath>
+              
+              
             </defs>
-            <g clip-path="url(#wall)">
-              <image data-pile href="assets/load-pile.webp" x="77" y="300" width="548" height="181" preserveAspectRatio="xMidYMin slice"/>
-              <rect data-shade x="77" y="160" width="548" height="140" fill="url(#shade)"/>
-            </g>
-            <clipPath id="moundclip"><path data-mound-clip d="M77 160 Q 351 160 625 160 Z"/></clipPath>
-            <image data-pile-over href="assets/load-pile.webp" x="77" y="60" width="548" height="181" preserveAspectRatio="xMidYMin slice" clip-path="url(#moundclip)" opacity="0"/>
+            <clipPath id="loadclip"><path d="M77 160h548v140H77z"/><path data-mound-clip d="M77 160 Q 351 160 625 160 Z"/></clipPath>
+            <g clip-path="url(#loadclip)" data-layers></g>
+            <g data-labels></g>
             <path class="over" data-over d="M77 160 Q 351 160 625 160 Z" fill="none" stroke="#ff4a3d" stroke-width="3" stroke-dasharray="8 5"/>
             <path d="M68 160h566" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="10 6"/>
           </svg>

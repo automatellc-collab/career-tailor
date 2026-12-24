@@ -17,6 +17,9 @@
     { id: "brush", n: "Brush or limbs", u: "per pickup load", yd: 2.5, c: "#5b7a3a" }
   ];
   const count = Object.fromEntries(ITEMS.map((i) => [i.id, 0]));
+  const NS = "http://www.w3.org/2000/svg";
+  let order = []; // item types in the order they went in
+  const sync = () => { order = order.filter((id) => count[id] > 0); ITEMS.forEach((i) => { if (count[i.id] && !order.includes(i.id)) order.push(i.id); }); };
   let chosen = null; // size the visitor picked on a tag, or null to let the load decide
 
   /* ---------- item list ---------- */
@@ -26,7 +29,7 @@
     const b = e.target.closest("button"); if (!b) return;
     const id = b.dataset.inc || b.dataset.dec;
     count[id] = Math.max(0, Math.min(20, count[id] + (b.dataset.inc ? 1 : -1)));
-    render();
+    sync(); render();
   });
 
   /* ---------- tags ---------- */
@@ -37,7 +40,7 @@
   }));
 
   /* ---------- render ---------- */
-  const pile = $("[data-pile]"), shade = $("[data-shade]"), pileOver = $("[data-pile-over]"), moundClip = $("[data-mound-clip]"), over = $("[data-over]"), pct = $("[data-pct]");
+  const layers = $("[data-layers]"), labels = $("[data-labels]"), moundClip = $("[data-mound-clip]"), over = $("[data-over]"), pct = $("[data-pct]");
   const ydEl = $("[data-yd]"), capEl = $("[data-cap]"), msg = $("[data-msg]");
   const form = $("[data-form]"), preview = $("[data-preview]"), sms = $("[data-sms]");
   const fmtDate = (d) => d ? new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
@@ -53,17 +56,34 @@
     });
     $$("[data-cnt]").forEach((o) => (o.textContent = count[o.dataset.cnt]));
 
-    // the pile rises inside the real trailer wall: floor y 300, top rail y 160
-    const frac = total / size, inFrac = Math.min(1, frac);
-    const top = 300 - inFrac * 140;
-    pile.setAttribute("y", top);
-    shade.style.opacity = total ? 1 : 0;
-    const peak = 160 - Math.min(100, Math.max(0, frac - 1) * 240);
+    // stack one layer per item type, in the order they were added; floor y 300, top rail y 160
+    const frac = total / size;
+    const peak = Math.max(14, 300 - frac * 140);
     const d = `M77 160 Q 351 ${peak * 2 - 160} 625 160 Z`;
     moundClip.setAttribute("d", d); over.setAttribute("d", d);
-    pileOver.setAttribute("y", peak - 6);
-    pileOver.setAttribute("opacity", frac > 1 ? 1 : 0);
     over.style.opacity = frac > 1 ? 1 : 0;
+    layers.innerHTML = ""; labels.innerHTML = "";
+    let y = 300;
+    for (const id of order) {
+      const i = ITEMS.find((x) => x.id === id);
+      const h = (i.yd * count[id] / size) * 140;
+      y -= h;
+      const im = document.createElementNS(NS, "image");
+      im.setAttribute("href", `assets/fill-${id}.webp`);
+      im.setAttribute("x", 77); im.setAttribute("y", y); im.setAttribute("width", 548); im.setAttribute("height", h);
+      im.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      layers.appendChild(im);
+      const seam = document.createElementNS(NS, "rect");
+      seam.setAttribute("x", 77); seam.setAttribute("y", y); seam.setAttribute("width", 548); seam.setAttribute("height", 2);
+      seam.setAttribute("fill", "rgba(0,0,0,.55)");
+      layers.appendChild(seam);
+      if (h >= 16) {
+        const label = `${i.n} × ${count[id]}`, w = label.length * 6.6 + 14, cy = Math.max(y + h / 2, peak + 12);
+        const g = document.createElementNS(NS, "g");
+        g.innerHTML = `<rect x="${351 - w / 2}" y="${cy - 9}" width="${w}" height="18" rx="3" fill="rgba(25,23,20,.82)"/><text x="351" y="${cy + 4}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#fff">${label}</text>`;
+        labels.appendChild(g);
+      }
+    }
     pct.textContent = total ? (frac > 1 ? `Over the rail by ${Math.round((frac - 1) * 100)}%` : `${Math.round(frac * 100)}% full`) : "Empty";
     pct.classList.toggle("over", frac > 1);
     ydEl.textContent = r1(total); capEl.textContent = size;
@@ -95,7 +115,7 @@
   $("[data-season]").addEventListener("click", () => {
     Object.keys(count).forEach((k) => (count[k] = 0));
     Object.assign(count, { boxes: 3, bags: 2, couch: 1, appliance: 1 });
-    render();
+    order = ["appliance", "couch", "boxes", "bags"]; render();
     $("#load").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   form.addEventListener("input", render);
