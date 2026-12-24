@@ -48,7 +48,7 @@
   function render() {
     const used = ITEMS.filter((i) => count[i.id]);
     const total = used.reduce((s, i) => s + i.yd * count[i.id], 0);
-    const size = chosen || (total > 14 ? 20 : 14);
+    const size = chosen || (total > 15 ? 20 : 15);
     $$("[data-tag]").forEach((t) => {
       const on = chosen === +t.dataset.tag;
       t.classList.toggle("picked", on);
