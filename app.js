@@ -3,6 +3,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PHONE = "+17065231706";
+  const vid = $(".hero-vid");
+  if (vid && matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.removeAttribute("autoplay"); vid.pause(); }
   const ZONES = {
     wires: { t: "branches near power lines", risky: true },
     crown: { t: "browning or thin at the top", risky: false },
