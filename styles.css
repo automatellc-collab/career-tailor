@@ -70,17 +70,19 @@ h2 { font-size: clamp(32px, 4vw, 50px); font-weight: 700; color: var(--pine); }
 .ck-head { max-width: 1240px; margin: 0 auto 26px; display: grid; gap: 10px; }
 .ck-head > p:last-child { color: #cfe0cf; max-width: 34em; }
 .ck-body { max-width: 1240px; margin-inline: auto; display: grid; gap: 26px; }
-.tree { width: 100%; max-width: 460px; justify-self: center; background: linear-gradient(#bcdcfb, #e3f0fc 80%); border-radius: 18px; }
+.tree { width: 100%; max-width: 480px; justify-self: center; background: #f7f4ea; border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.2), 0 18px 40px rgba(0,0,0,.25); }
+.tree .ink path { fill: none; stroke: #2b2a26; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tree .ink .thin { stroke-width: 1.4; }
+.tree .ink .hatch { stroke-width: 1; opacity: .6; }
 .tree .z { cursor: pointer; outline: none; }
 .tree .hit { fill: transparent; }
-.tree .leaf { fill: #3f7d3c; stroke: #1f4a2c; stroke-width: 3; transition: fill .15s; }
-.tree .wood { stroke: #5b3d26; }
-.tree .fillwood { fill: #7a5536; stroke-width: 3; }
-.tree .z:hover .leaf, .tree .z:focus-visible .leaf { fill: #4f9447; }
-.tree .z:focus-visible .hit, .tree .z:hover .hit { fill: rgba(255,255,255,.35); }
-.tree .z[aria-pressed="true"] .hit { fill: rgba(230,160,30,.45); }
-.tree .z[aria-pressed="true"] .leaf { fill: #c9a53a; }
-.tree .z[aria-pressed="true"] .fillwood { fill: #d08a2c; }
+.tree .mk { fill: #f7f4ea; stroke: #1f4a2c; stroke-width: 2.5; transition: fill .15s, r .15s; }
+.tree .ld { stroke: #1f4a2c; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.tree .tl { font: 600 16px var(--body); fill: #1f4a2c; }
+.tree .z:hover .mk, .tree .z:focus-visible .mk { fill: #cfe3c0; }
+.tree .z:focus-visible .tl { text-decoration: underline; }
+.tree .z[aria-pressed="true"] .mk { fill: #e39b16; stroke: #7a4b00; }
+.tree .z[aria-pressed="true"] .tl { font-weight: 800; fill: #7a4b00; }
 .ck-form { display: grid; gap: 18px; align-content: start; }
 .picked { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
 .picked li { padding: 7px 12px; border-radius: 8px; background: #f0c45c; color: #2a1d06; font-weight: 600; font-size: 15.5px; }
