@@ -3,8 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PHONE = "+17065231710";
-  const NS = "http://www.w3.org/2000/svg";
-  // rough cubic-yard guesses per unit, labeled as guesses on the page
+    // rough cubic-yard guesses per unit, labeled as guesses on the page
   const ITEMS = [
     { id: "couch", n: "Couch or chair", u: "each", yd: 1.5, c: "#7a5a3a" },
     { id: "mattress", n: "Mattress", u: "each", yd: 0.75, c: "#9b8f7a" },
@@ -38,9 +37,9 @@
   }));
 
   /* ---------- render ---------- */
-  const stack = $("[data-stack]"), ydEl = $("[data-yd]"), capEl = $("[data-cap]"), msg = $("[data-msg]");
+  const lvl = $("[data-lvl]"), grit = $("[data-lvl-grit]"), lvlLine = $("[data-lvl-line]"), over = $("[data-over]"), pct = $("[data-pct]");
+  const ydEl = $("[data-yd]"), capEl = $("[data-cap]"), msg = $("[data-msg]");
   const form = $("[data-form]"), preview = $("[data-preview]"), sms = $("[data-sms]");
-  const TOP = 40, BOT = 226, H = BOT - TOP;
   const fmtDate = (d) => d ? new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
   const r1 = (n) => Math.round(n * 10) / 10;
   function render() {
@@ -54,32 +53,17 @@
     });
     $$("[data-cnt]").forEach((o) => (o.textContent = count[o.dataset.cnt]));
 
-    // stack layers from the floor up; space above the fill line shows overflow
-    stack.innerHTML = "";
-    let y = BOT;
-    for (const i of used) {
-      const h = (i.yd * count[i.id] / size) * H;
-      y -= h;
-      const r = document.createElementNS(NS, "rect");
-      r.setAttribute("class", "layer"); r.setAttribute("x", 64); r.setAttribute("width", 512);
-      r.setAttribute("y", y); r.setAttribute("height", h); r.setAttribute("fill", i.c);
-      r.setAttribute("stroke", "#191714"); r.setAttribute("stroke-width", 1.5);
-      stack.appendChild(r);
-      if (h > 18) {
-        const t = document.createElementNS(NS, "text");
-        t.setAttribute("class", "lbl"); t.setAttribute("x", 80); t.setAttribute("y", y + h / 2 + 5);
-        t.textContent = `${i.n} × ${count[i.id]}`;
-        if (i.id === "drywall") t.setAttribute("fill", "#191714");
-        stack.appendChild(t);
-      }
-    }
-    if (y < TOP) {
-      const o = document.createElementNS(NS, "rect");
-      o.setAttribute("x", 64); o.setAttribute("width", 512); o.setAttribute("y", Math.max(0, y)); o.setAttribute("height", TOP - Math.max(0, y));
-      o.setAttribute("fill", "rgba(211,38,31,.55)");
-      stack.appendChild(o);
-    }
-
+    // level inside the real trailer wall: y 300 (floor) to 160 (top rail)
+    const frac = total / size, inFrac = Math.min(1, frac);
+    const top = 300 - inFrac * 140;
+    [lvl, grit].forEach((r) => { r.setAttribute("y", top); r.setAttribute("height", 300 - top); });
+    lvlLine.setAttribute("y1", top); lvlLine.setAttribute("y2", top);
+    lvlLine.style.opacity = total ? 1 : 0;
+    const peak = 160 - Math.min(110, Math.max(0, frac - 1) * 260);
+    over.setAttribute("d", `M77 160 Q 351 ${peak * 2 - 160} 625 160 Z`);
+    over.style.opacity = frac > 1 ? 1 : 0;
+    pct.textContent = total ? (frac > 1 ? `Over the rail by ${Math.round((frac - 1) * 100)}%` : `${Math.round(frac * 100)}% full`) : "Empty";
+    pct.classList.toggle("over", frac > 1);
     ydEl.textContent = r1(total); capEl.textContent = size;
     const heavy = used.some((i) => i.heavy);
     let m;

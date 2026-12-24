@@ -65,16 +65,6 @@
     </div>
   </section>
 
-  <!-- THE REAL TRAILER, annotated -->
-  <section class="real" aria-label="The trailer">
-    <figure class="annot">
-      <img src="assets/dumpster.webp" alt="The black C.T. Services dump trailer with red and white reflective stripes, parked on a dirt drive by a pasture" width="851" height="504">
-      <span class="pin p1"><b>Do not over fill</b>It's painted on the side for a reason.</span>
-      <span class="pin p2"><b>Gooseneck hitch</b>Pulled by Jay's own truck.</span>
-      <span class="pin p3"><b>Dual axles</b>Dumps out the back when it's done.</span>
-    </figure>
-  </section>
-
   <!-- LOAD BUILDER -->
   <section class="load" id="load" aria-labelledby="l-t">
     <div class="load-head">
@@ -83,19 +73,24 @@
     </div>
     <div class="load-body">
       <div class="bed-wrap">
-        <svg class="bed" viewBox="0 0 640 300" role="img" aria-label="Side view of the trailer showing how full it would be" data-bed>
-          <defs><clipPath id="box"><path d="M64 0h512v226H64z"/></clipPath></defs>
-          <g data-stack clip-path="url(#box)"></g>
-          <path d="M60 40v190h520V40" fill="none" stroke="#191714" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M40 40h580" stroke="#d3261f" stroke-width="4" stroke-dasharray="14 8"/>
-          <text x="600" y="28" text-anchor="end" font-size="16" font-weight="800" fill="#d3261f" font-family="Archivo, sans-serif">DO NOT OVER FILL</text>
-          <path d="M40 238h560" stroke="#191714" stroke-width="10"/>
-          <path d="M596 238 l26 -40 h14" stroke="#191714" stroke-width="10" fill="none"/>
-          <g stroke="#fff" stroke-width="5"><path d="M60 230h30M150 230h30M240 230h30"/></g>
-          <g stroke="#d3261f" stroke-width="5"><path d="M105 230h30M195 230h30M285 230h30"/></g>
-          <g fill="#191714"><circle cx="390" cy="262" r="24"/><circle cx="452" cy="262" r="24"/></g>
-          <g fill="#8a8478"><circle cx="390" cy="262" r="9"/><circle cx="452" cy="262" r="9"/></g>
-        </svg>
+        <div class="bed">
+          <img src="assets/dumpster.webp" alt="The black C.T. Services dump trailer, side view, on a dirt drive" width="851" height="504">
+          <svg viewBox="0 0 851 504" aria-hidden="true">
+            <defs>
+              <filter id="grit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .24  0 0 0 -1.4 1.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+              <linearGradient id="loadfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b59a74"/><stop offset="1" stop-color="#6e5a40"/></linearGradient>
+              <clipPath id="wall"><path d="M77 160h548v140H77z"/></clipPath>
+            </defs>
+            <g clip-path="url(#wall)">
+              <rect class="lvl" data-lvl x="77" y="300" width="548" height="0" fill="#f0b13a" opacity=".42"/>
+              <rect class="lvl" data-lvl-grit x="77" y="300" width="548" height="0" fill="#000" filter="url(#grit)" opacity=".18"/>
+            </g>
+            <path class="over" data-over d="M77 160 Q 351 160 625 160 Z" fill="rgba(211,38,31,.28)" stroke="#ff4a3d" stroke-width="2.5" stroke-dasharray="8 5"/>
+            <path d="M68 160h566" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="10 6"/>
+            <line data-lvl-line x1="77" x2="625" y1="300" y2="300" stroke="#fff" stroke-width="2"/>
+          </svg>
+          <span class="pct" data-pct>Empty</span>
+        </div>
         <div class="gauge">
           <p class="g-num"><b data-yd>0</b> of <span data-cap>14</span> yards</p>
           <p class="g-msg" data-msg>Empty. Tap something to start.</p>
