@@ -37,7 +37,7 @@
   }));
 
   /* ---------- render ---------- */
-  const lvl = $("[data-lvl]"), grit = $("[data-lvl-grit]"), lvlLine = $("[data-lvl-line]"), over = $("[data-over]"), pct = $("[data-pct]");
+  const pile = $("[data-pile]"), shade = $("[data-shade]"), pileOver = $("[data-pile-over]"), moundClip = $("[data-mound-clip]"), over = $("[data-over]"), pct = $("[data-pct]");
   const ydEl = $("[data-yd]"), capEl = $("[data-cap]"), msg = $("[data-msg]");
   const form = $("[data-form]"), preview = $("[data-preview]"), sms = $("[data-sms]");
   const fmtDate = (d) => d ? new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
@@ -53,14 +53,16 @@
     });
     $$("[data-cnt]").forEach((o) => (o.textContent = count[o.dataset.cnt]));
 
-    // level inside the real trailer wall: y 300 (floor) to 160 (top rail)
+    // the pile rises inside the real trailer wall: floor y 300, top rail y 160
     const frac = total / size, inFrac = Math.min(1, frac);
     const top = 300 - inFrac * 140;
-    [lvl, grit].forEach((r) => { r.setAttribute("y", top); r.setAttribute("height", 300 - top); });
-    lvlLine.setAttribute("y1", top); lvlLine.setAttribute("y2", top);
-    lvlLine.style.opacity = total ? 1 : 0;
-    const peak = 160 - Math.min(110, Math.max(0, frac - 1) * 260);
-    over.setAttribute("d", `M77 160 Q 351 ${peak * 2 - 160} 625 160 Z`);
+    pile.setAttribute("y", top);
+    shade.style.opacity = total ? 1 : 0;
+    const peak = 160 - Math.min(100, Math.max(0, frac - 1) * 240);
+    const d = `M77 160 Q 351 ${peak * 2 - 160} 625 160 Z`;
+    moundClip.setAttribute("d", d); over.setAttribute("d", d);
+    pileOver.setAttribute("y", peak - 6);
+    pileOver.setAttribute("opacity", frac > 1 ? 1 : 0);
     over.style.opacity = frac > 1 ? 1 : 0;
     pct.textContent = total ? (frac > 1 ? `Over the rail by ${Math.round((frac - 1) * 100)}%` : `${Math.round(frac * 100)}% full`) : "Empty";
     pct.classList.toggle("over", frac > 1);
@@ -90,6 +92,12 @@
     preview.textContent = text;
     sms.href = `sms:${PHONE}?&body=${encodeURIComponent(text)}`;
   }
+  $("[data-season]").addEventListener("click", () => {
+    Object.keys(count).forEach((k) => (count[k] = 0));
+    Object.assign(count, { boxes: 3, bags: 2, couch: 1, appliance: 1 });
+    render();
+    $("#load").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
   form.addEventListener("input", render);
   form.addEventListener("submit", (e) => e.preventDefault());
 

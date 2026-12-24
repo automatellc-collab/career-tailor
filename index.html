@@ -77,17 +77,17 @@
           <img src="assets/dumpster.webp" alt="The black C.T. Services dump trailer, side view, on a dirt drive" width="851" height="504">
           <svg viewBox="0 0 851 504" aria-hidden="true">
             <defs>
-              <filter id="grit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .24  0 0 0 -1.4 1.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-              <linearGradient id="loadfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b59a74"/><stop offset="1" stop-color="#6e5a40"/></linearGradient>
+              <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
               <clipPath id="wall"><path d="M77 160h548v140H77z"/></clipPath>
             </defs>
             <g clip-path="url(#wall)">
-              <rect class="lvl" data-lvl x="77" y="300" width="548" height="0" fill="#f0b13a" opacity=".42"/>
-              <rect class="lvl" data-lvl-grit x="77" y="300" width="548" height="0" fill="#000" filter="url(#grit)" opacity=".18"/>
+              <image data-pile href="assets/load-pile.webp" x="77" y="300" width="548" height="181" preserveAspectRatio="xMidYMin slice"/>
+              <rect data-shade x="77" y="160" width="548" height="140" fill="url(#shade)"/>
             </g>
-            <path class="over" data-over d="M77 160 Q 351 160 625 160 Z" fill="rgba(211,38,31,.28)" stroke="#ff4a3d" stroke-width="2.5" stroke-dasharray="8 5"/>
+            <clipPath id="moundclip"><path data-mound-clip d="M77 160 Q 351 160 625 160 Z"/></clipPath>
+            <image data-pile-over href="assets/load-pile.webp" x="77" y="60" width="548" height="181" preserveAspectRatio="xMidYMin slice" clip-path="url(#moundclip)" opacity="0"/>
+            <path class="over" data-over d="M77 160 Q 351 160 625 160 Z" fill="none" stroke="#ff4a3d" stroke-width="3" stroke-dasharray="8 5"/>
             <path d="M68 160h566" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="10 6"/>
-            <line data-lvl-line x1="77" x2="625" y1="300" y2="300" stroke="#fff" stroke-width="2"/>
           </svg>
           <span class="pct" data-pct>Empty</span>
         </div>
@@ -122,6 +122,20 @@
         <p class="stub-f">Sizes are a rule of thumb. Jay confirms the size, price and drop-off when he texts back.</p>
       </div>
     </form>
+  </section>
+
+  <!-- SEASONAL -->
+  <section class="season" aria-labelledby="se-t">
+    <div class="notice">
+      <span class="tape-l" aria-hidden="true"></span><span class="tape-r" aria-hidden="true"></span>
+      <p class="n-k">January</p>
+      <h2 id="se-t">New year. Empty garage.</h2>
+      <p class="poem">The holiday boxes.
+The treadmill nobody uses.
+One weekend, one trailer, gone.</p>
+      <p><span class="fill">[Your January offer, if you run one]</span></p>
+      <button class="btn btn-red" type="button" data-season>Load a garage cleanout</button>
+    </div>
   </section>
 
   <!-- RULES as stenciled plates -->
