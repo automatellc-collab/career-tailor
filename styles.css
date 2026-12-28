@@ -1,4 +1,4 @@
-:root{
+:root{color-scheme:only light;
   --wine:#6B0F3A; --wine-d:#4E0A2A; --stone:#F2EDE8; --paper:#FBF8F5; --ink:#231A1F; --ink-2:#564B51;
   --brass:#B08A4E; --blush:#F1E3E5; --dusk:#2A1D36; --line:rgba(35,26,31,.14);
   --serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
