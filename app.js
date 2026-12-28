@@ -1,0 +1,137 @@
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* header border on scroll */
+  const bar = $('[data-bar]');
+  const onScrollBar = () => bar.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScrollBar, { passive: true }); onScrollBar();
+
+  /* sales bars grow once when they come into view */
+  const bars = $('[data-bars]');
+  if (bars && !reduce && 'IntersectionObserver' in window) {
+    bars.classList.add('pre');
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { bars.classList.remove('pre'); io.disconnect(); }
+    }, { threshold: .35 });
+    io.observe(bars);
+  }
+
+  /* tabs */
+  const tabs = $$('[data-tab]');
+  const select = t => {
+    tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      $('#' + b.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => select(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus(); e.preventDefault();
+    });
+  });
+
+  /* home value / contact message builder */
+  const T = {
+    en: {
+      hi: n => n ? `Hi Gazzy, this is ${n}.` : 'Hi Gazzy.',
+      value: (a, b) => `I'm thinking about selling my home${a ? ` ${/^(off|near|in|on)\b/i.test(a) ? a : 'on ' + a}` : ''}${b ? ` (${b} bedrooms)` : ''}. Could you tell me what it might be worth?`,
+      buy: (a, b) => `I'm looking to buy a home${b ? ` with ${b} bedrooms` : ''}${a ? ` near ${a}` : ''}. Can you help me search?`,
+      move: (a, b) => `I'm moving to Georgia and would like help finding a home${b ? ` with ${b} bedrooms` : ''}${a ? ` near ${a}` : ''}.`,
+      when: { soon: "I'd like to do this in the next 3 months.", later: "I'm planning for sometime in the next year.", looking: "I'm just looking for now." },
+      subj: { value: 'Home value request', buy: 'Help buying a home', move: 'Moving to Georgia' }
+    }
+  };
+  const form = $('[data-form]');
+  if (form) {
+    const preview = $('[data-preview]'), sms = $('[data-sms]'), mail = $('[data-mail]');
+    const addrLabel = $('[data-addr] span');
+    const build = () => {
+      const intent = form.intent.value, L = T.en;
+      const name = $('#f-name').value.trim(), raw = $('#f-addr').value.trim(), addr = intent === 'value' ? raw : raw.replace(/^(off|near|in|around)\s+/i, ''), beds = $('#f-beds').value, when = $('#f-when').value;
+      addrLabel.textContent = intent === 'value' ? 'Street or neighborhood' : 'Area you like';
+      $('#f-addr').placeholder = intent === 'value' ? 'e.g. off Dallas Hwy' : 'e.g. West Cobb';
+      const text = [L.hi(name), L[intent](addr, beds), L.when[when], L.tail].filter(Boolean).join(' ');
+      preview.textContent = text;
+      sms.href = 'sms:+16786319859?&body=' + encodeURIComponent(text);
+      mail.href = 'mailto:gazzy.parman@bhhsgeorgia.com?subject=' + encodeURIComponent(L.subj[intent]) + '&body=' + encodeURIComponent(text);
+    };
+    form.addEventListener('input', build);
+    form.addEventListener('change', build);
+    form.addEventListener('submit', e => e.preventDefault());
+    build();
+  }
+
+  /* dusk closing: sky darkens and windows come on as you scroll through */
+  const dusk = $('[data-dusk]'), street = $('[data-street]');
+  if (dusk && street) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+    // a row of Cobb-county houses: [x, width, wall height, roof type]
+    const houses = [[-20,170,92,'gable'],[170,120,70,'hip'],[300,210,110,'two'],[530,150,84,'gable'],[700,230,120,'two'],[950,140,78,'hip'],[1110,190,100,'gable'],[1320,160,86,'hip']];
+    const wins = [];
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    // trees behind
+    for (let x = 30; x < 1440; x += 120 + rnd() * 80) {
+      const h = 110 + rnd() * 70, r = 34 + rnd() * 18;
+      street.append(el('rect', { class: 't', x: x - 4, y: 260 - h * .5, width: 8, height: h * .5 }));
+      street.append(el('ellipse', { class: 't', cx: x, cy: 260 - h * .62, rx: r, ry: h * .42 }));
+    }
+    houses.forEach(([x, w, h, type]) => {
+      const base = 248, top = base - h, g = el('g', {});
+      g.append(el('rect', { class: 'h', x, y: top, width: w, height: h }));
+      const roofH = type === 'two' ? 54 : 46;
+      const d = type === 'hip'
+        ? `M${x - 10} ${top + 2} L${x + w * .25} ${top - roofH} L${x + w * .75} ${top - roofH} L${x + w + 10} ${top + 2} Z`
+        : `M${x - 12} ${top + 2} L${x + w / 2} ${top - roofH} L${x + w + 12} ${top + 2} Z`;
+      g.append(el('path', { class: 'h', d }));
+      const cols = Math.max(2, Math.floor(w / 46)), rows = type === 'two' ? 2 : 1;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const ww = 20, wh = 24, gap = (w - cols * ww) / (cols + 1);
+        const wx = x + gap + c * (ww + gap), wy = top + 18 + r * 44;
+        if (r === rows - 1 && c === Math.floor(cols / 2) && w > 140) {
+          const door = el('rect', { class: 'w', x: wx, y: base - 40, width: ww, height: 40, 'data-t': (.35 + rnd() * .5).toFixed(2) });
+          g.append(door); wins.push(door); continue;
+        }
+        const win = el('rect', { class: 'w', x: wx, y: wy, width: ww, height: wh, 'data-t': (.3 + rnd() * .6).toFixed(2) });
+        g.append(win); wins.push(win);
+      }
+      street.append(g);
+    });
+    street.append(el('rect', { class: 'h', x: 0, y: 248, width: 1440, height: 14 }));
+    // stars
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = (rnd() * 100) + '%'; s.style.top = (rnd() * 45) + '%';
+      dusk.append(s);
+    }
+    const update = () => {
+      const r = dusk.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * .35)));
+      dusk.style.setProperty('--p', p.toFixed(3));
+      dusk.classList.toggle('night', p > .3);
+      wins.forEach(w => w.classList.toggle('lit', p > +w.dataset.t));
+    };
+    if (reduce) { dusk.style.setProperty('--p', .85); dusk.classList.add('night'); wins.forEach(w => w.classList.toggle('lit', .85 > +w.dataset.t)); }
+    else { addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update(); }
+  }
+
+  /* floating text button hides when another call/text button is on screen */
+  const fab = $('.fab');
+  if (fab && 'IntersectionObserver' in window) {
+    const near = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target));
+      fab.classList.toggle('away', near.size > 0);
+    });
+    $$('.acts, .reach, .send, .dusk .btn, .o-card dl').forEach(n => io.observe(n));
+  }
+})();
