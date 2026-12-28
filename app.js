@@ -71,6 +71,57 @@
     items.forEach(el => ro.observe(el));
   }
 
+  /* example AI receptionist call. Each line shows up as it is spoken in the recording.
+     The first time it scrolls into view it plays silently; the button plays it with sound. */
+  const call = $('[data-call]');
+  if (call) {
+    const AT = [0.4, 11.38, 14.23, 18.45, 23.45, 25.52, 29.46, 31.85, 39.29];   // seconds into assets/example-call.mp3 where each line starts
+    const box = $('.ph-lines', call), lines = $$('.ph-lines li', call), sms = $('[data-call-sms]', call);
+    const clock = $('[data-call-time]', call), btn = $('[data-call-play]');
+    const audio = new Audio('assets/example-call.mp3'); audio.preload = 'none';
+    let run = 0, raf;
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const stop = () => { run++; cancelAnimationFrame(raf); audio.pause(); call.classList.remove('live'); };
+    const reset = () => {
+      call.classList.add('ready');
+      lines.forEach(l => l.classList.remove('on', 'dots')); sms.classList.remove('on'); clock.textContent = '0:00';
+    };
+    const play = withSound => {
+      stop(); const me = run; reset(); call.classList.add('live');
+      let t0 = performance.now();
+      if (withSound) { audio.currentTime = 0; audio.play().catch(() => {}); }
+      const end = AT[AT.length - 1] + 5.2;
+      const tick = () => {
+        if (me !== run) return;
+        const t = withSound && !audio.paused ? audio.currentTime : (performance.now() - t0) / 1000;
+        clock.textContent = fmt(t);
+        lines.forEach((l, i) => {
+          const was = l.className;
+          if (t >= AT[i] - 0.6) l.classList.add('on');
+          l.classList.toggle('dots', t >= AT[i] - 0.6 && t < AT[i]);
+          if (l.className !== was) box.scrollTop = box.scrollHeight;
+        });
+        if (t >= end) { call.classList.remove('live'); sms.classList.add('on'); if (btn) btn.textContent = 'Play it again with sound'; return; }
+        raf = requestAnimationFrame(tick);
+      };
+      if (withSound && audio.paused) audio.addEventListener('playing', () => { t0 = performance.now() - audio.currentTime * 1000; }, { once: true });
+      tick();
+    };
+    if (reduce) {
+      // everything is shown at once; the button still plays the recording
+      if (btn) btn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); });
+    } else {
+      reset();
+      if (btn) btn.addEventListener('click', () => play(true));
+      if ('IntersectionObserver' in window) {
+        const co = new IntersectionObserver(es => {
+          if (es.some(e => e.isIntersecting)) { co.disconnect(); if (!run) play(false); }
+        }, { threshold: .45 });
+        co.observe(call);
+      }
+    }
+  }
+
   /* tabs */
   const tabs = $$('[data-tab]');
   const select = t => {
