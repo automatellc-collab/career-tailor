@@ -18,6 +18,59 @@
     io.observe(bars);
   }
 
+  /* record numbers count up once, the first time the plaque scrolls into view.
+     The real value stays in the page for screen readers and for anyone without motion. */
+  const plaque = $('.plaque');
+  if (plaque && !reduce && 'IntersectionObserver' in window) {
+    const nums = $$('dd', plaque).filter(d => !d.classList.contains('rng')).map(dd => {
+      const txt = dd.textContent.trim(), m = txt.match(/^(\D*)([\d.]+)(\D*)$/);
+      if (!m) return null;
+      const dec = (m[2].split('.')[1] || '').length, end = parseFloat(m[2]);
+      dd.textContent = '';
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      shown.className = 'cnt';
+      shown.style.minWidth = txt.length + 'ch';   // hold the final width so nothing shifts
+      const real = document.createElement('span');
+      real.className = 'sr-only';
+      real.textContent = txt;
+      dd.append(shown, real);
+      return { shown, pre: m[1], post: m[3], end, dec };
+    }).filter(Boolean);
+    const show = (n, v) => { n.shown.textContent = n.pre + v.toFixed(n.dec) + n.post; };
+    nums.forEach(n => show(n, 0));
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(n => show(n, n.end * e));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: .5 });
+    io.observe(plaque);
+  }
+
+  /* sections and cards rise gently into place as they scroll into view */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const items = $$([
+      '.sold h2', '.sold .bars', '.paths h2', '.paths .tabs', '.paths .panel',
+      '.value h2', '.value form', '.reviews h2', '.rv li', '.duo .card',
+      '.tools h2', '.tl-grid > div', '.office h2', '.office dl'
+    ].join(','));
+    items.forEach(el => el.classList.add('rise'));
+    items.forEach(el => {
+      const sib = [...el.parentElement.children].filter(c => c.classList.contains('rise'));
+      el.style.setProperty('--d', (sib.indexOf(el) * 0.09) + 's');   // siblings follow one another
+    });
+    const ro = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+    }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => ro.observe(el));
+  }
+
   /* tabs */
   const tabs = $$('[data-tab]');
   const select = t => {
