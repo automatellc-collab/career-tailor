@@ -170,15 +170,6 @@
       when: { soon: 'Gostaria de fazer isso nos próximos 3 meses.', later: 'Estou planejando para algum momento do próximo ano.', looking: 'Por enquanto, só estou olhando.' },
       subj: { value: 'Pedido de avaliação de imóvel', buy: 'Ajuda para comprar uma casa', move: 'Mudança para a Geórgia' },
       addr: ['Rua ou bairro', 'Região que você prefere'], ph: ['ex.: Dallas Hwy', 'ex.: West Cobb']
-    },
-    fa: {
-      hi: n => n ? `سلام گزی جان، ${n} هستم.` : 'سلام گزی جان.',
-      value: (a, b) => `به فروش خانه‌ام${a ? ` در ${a}` : ''}${b ? ` (${b} خوابه)` : ''} فکر می‌کنم. می‌توانید بگویید چقدر می‌ارزد؟`,
-      buy: (a, b) => `می‌خواهم خانه‌ای${b ? ` ${b} خوابه` : ''}${a ? ` نزدیک ${a}` : ''} بخرم. می‌توانید در جستجو کمکم کنید؟`,
-      move: (a, b) => `به جورجیا نقل مکان می‌کنم و برای پیدا کردن خانه‌ای${b ? ` ${b} خوابه` : ''}${a ? ` نزدیک ${a}` : ''} کمک می‌خواهم.`,
-      when: { soon: 'می‌خواهم ظرف ۳ ماه آینده این کار را انجام دهم.', later: 'برای یک زمانی در سال آینده برنامه‌ریزی می‌کنم.', looking: 'فعلاً فقط نگاه می‌کنم.' },
-      subj: { value: 'درخواست ارزش‌گذاری خانه', buy: 'کمک برای خرید خانه', move: 'نقل مکان به جورجیا' },
-      addr: ['خیابان یا محله', 'منطقه مورد علاقه'], ph: ['مثلاً Dallas Hwy', 'مثلاً West Cobb']
     }
   };
   const LANG = (document.documentElement.lang || 'en').slice(0, 2);
