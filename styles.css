@@ -388,3 +388,4 @@ legend,.sel span{display:block;font-size:13px;font-weight:600;color:var(--ink-2)
 @media (max-width:640px){.mark.logo{width:38px;height:38px}.logo-big{width:88px;height:88px}}
 .ph-av:has(.logo-av){background:none;padding:0}
 .logo-av{width:100%;height:100%}
+@media (max-width:1200px) and (min-width:1001px){.nav{gap:18px}.nav a{font-size:14.5px}.top{gap:18px}}
