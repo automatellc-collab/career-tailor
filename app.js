@@ -75,10 +75,10 @@
      The first time it scrolls into view it plays silently; the button plays it with sound. */
   const call = $('[data-call]');
   if (call) {
-    const AT = [0.4, 11.38, 14.23, 18.45, 23.45, 25.52, 29.46, 31.85, 39.29];   // seconds into assets/example-call.mp3 where each line starts
+    const AT = JSON.parse(call.dataset.at);   // seconds into the recording where each line starts
     const box = $('.ph-lines', call), lines = $$('.ph-lines li', call), sms = $('[data-call-sms]', call);
     const clock = $('[data-call-time]', call), btn = $('[data-call-play]');
-    const audio = new Audio('assets/example-call.mp3'); audio.preload = 'none';
+    const audio = new Audio(call.dataset.audio); audio.preload = 'none';
     let run = 0, raf;
     const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     const stop = () => { run++; cancelAnimationFrame(raf); audio.pause(); call.classList.remove('live'); };
@@ -101,7 +101,7 @@
           l.classList.toggle('dots', t >= AT[i] - 0.6 && t < AT[i]);
           if (l.className !== was) box.scrollTop = box.scrollHeight;
         });
-        if (t >= end) { call.classList.remove('live'); sms.classList.add('on'); if (btn) btn.textContent = 'Play it again with sound'; return; }
+        if (t >= end) { call.classList.remove('live'); sms.classList.add('on'); if (btn) btn.textContent = btn.dataset.again; return; }
         raf = requestAnimationFrame(tick);
       };
       if (withSound && audio.paused) audio.addEventListener('playing', () => { t0 = performance.now() - audio.currentTime * 1000; }, { once: true });
@@ -150,18 +150,47 @@
       buy: (a, b) => `I'm looking to buy a home${b ? ` with ${b} bedrooms` : ''}${a ? ` near ${a}` : ''}. Can you help me search?`,
       move: (a, b) => `I'm moving to Georgia and would like help finding a home${b ? ` with ${b} bedrooms` : ''}${a ? ` near ${a}` : ''}.`,
       when: { soon: "I'd like to do this in the next 3 months.", later: "I'm planning for sometime in the next year.", looking: "I'm just looking for now." },
-      subj: { value: 'Home value request', buy: 'Help buying a home', move: 'Moving to Georgia' }
+      subj: { value: 'Home value request', buy: 'Help buying a home', move: 'Moving to Georgia' },
+      addr: ['Street or neighborhood', 'Area you like'], ph: ['e.g. off Dallas Hwy', 'e.g. West Cobb']
+    },
+    es: {
+      hi: n => n ? `Hola, Gazzy. Soy ${n}.` : 'Hola, Gazzy.',
+      value: (a, b) => `Estoy pensando en vender mi casa${a ? ` en ${a}` : ''}${b ? ` (${b} habitaciones)` : ''}. ¿Me podría decir cuánto podría valer?`,
+      buy: (a, b) => `Busco comprar una casa${b ? ` de ${b} habitaciones` : ''}${a ? ` cerca de ${a}` : ''}. ¿Me puede ayudar a buscar?`,
+      move: (a, b) => `Me mudo a Georgia y me gustaría ayuda para encontrar una casa${b ? ` de ${b} habitaciones` : ''}${a ? ` cerca de ${a}` : ''}.`,
+      when: { soon: 'Me gustaría hacerlo en los próximos 3 meses.', later: 'Lo estoy planeando para algún momento del próximo año.', looking: 'Por ahora solo estoy mirando.' },
+      subj: { value: 'Solicitud de valor de casa', buy: 'Ayuda para comprar casa', move: 'Mudanza a Georgia' },
+      addr: ['Calle o vecindario', 'Zona que le gusta'], ph: ['p. ej., Dallas Hwy', 'p. ej., West Cobb']
+    },
+    pt: {
+      hi: n => n ? `Olá, Gazzy. Aqui é ${n}.` : 'Olá, Gazzy.',
+      value: (a, b) => `Estou pensando em vender minha casa${a ? ` em ${a}` : ''}${b ? ` (${b} quartos)` : ''}. Você pode me dizer quanto ela pode valer?`,
+      buy: (a, b) => `Quero comprar uma casa${b ? ` com ${b} quartos` : ''}${a ? ` perto de ${a}` : ''}. Pode me ajudar a procurar?`,
+      move: (a, b) => `Estou me mudando para a Geórgia e gostaria de ajuda para encontrar uma casa${b ? ` com ${b} quartos` : ''}${a ? ` perto de ${a}` : ''}.`,
+      when: { soon: 'Gostaria de fazer isso nos próximos 3 meses.', later: 'Estou planejando para algum momento do próximo ano.', looking: 'Por enquanto, só estou olhando.' },
+      subj: { value: 'Pedido de avaliação de imóvel', buy: 'Ajuda para comprar uma casa', move: 'Mudança para a Geórgia' },
+      addr: ['Rua ou bairro', 'Região que você prefere'], ph: ['ex.: Dallas Hwy', 'ex.: West Cobb']
+    },
+    fa: {
+      hi: n => n ? `سلام گزی جان، ${n} هستم.` : 'سلام گزی جان.',
+      value: (a, b) => `به فروش خانه‌ام${a ? ` در ${a}` : ''}${b ? ` (${b} خوابه)` : ''} فکر می‌کنم. می‌توانید بگویید چقدر می‌ارزد؟`,
+      buy: (a, b) => `می‌خواهم خانه‌ای${b ? ` ${b} خوابه` : ''}${a ? ` نزدیک ${a}` : ''} بخرم. می‌توانید در جستجو کمکم کنید؟`,
+      move: (a, b) => `به جورجیا نقل مکان می‌کنم و برای پیدا کردن خانه‌ای${b ? ` ${b} خوابه` : ''}${a ? ` نزدیک ${a}` : ''} کمک می‌خواهم.`,
+      when: { soon: 'می‌خواهم ظرف ۳ ماه آینده این کار را انجام دهم.', later: 'برای یک زمانی در سال آینده برنامه‌ریزی می‌کنم.', looking: 'فعلاً فقط نگاه می‌کنم.' },
+      subj: { value: 'درخواست ارزش‌گذاری خانه', buy: 'کمک برای خرید خانه', move: 'نقل مکان به جورجیا' },
+      addr: ['خیابان یا محله', 'منطقه مورد علاقه'], ph: ['مثلاً Dallas Hwy', 'مثلاً West Cobb']
     }
   };
+  const LANG = (document.documentElement.lang || 'en').slice(0, 2);
   const form = $('[data-form]');
   if (form) {
     const preview = $('[data-preview]'), sms = $('[data-sms]'), mail = $('[data-mail]');
     const addrLabel = $('[data-addr] span');
     const build = () => {
-      const intent = form.intent.value, L = T.en;
+      const intent = form.intent.value, L = T[LANG] || T.en;
       const name = $('#f-name').value.trim(), raw = $('#f-addr').value.trim(), addr = intent === 'value' ? raw : raw.replace(/^(off|near|in|around)\s+/i, ''), beds = $('#f-beds').value, when = $('#f-when').value;
-      addrLabel.textContent = intent === 'value' ? 'Street or neighborhood' : 'Area you like';
-      $('#f-addr').placeholder = intent === 'value' ? 'e.g. off Dallas Hwy' : 'e.g. West Cobb';
+      addrLabel.textContent = L.addr[intent === 'value' ? 0 : 1];
+      $('#f-addr').placeholder = L.ph[intent === 'value' ? 0 : 1];
       const text = [L.hi(name), L[intent](addr, beds), L.when[when], L.tail].filter(Boolean).join(' ');
       preview.textContent = text;
       sms.href = 'sms:+16786319859?&body=' + encodeURIComponent(text);
