@@ -30,6 +30,11 @@
     <a href="#reviews">Reviews</a>
     <a href="#area">Area</a>
   </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="pt" aria-pressed="false" lang="pt">PT</button>
+    <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+  </div>
   <a class="top-call" href="tel:+14044920655"><span class="long">404-492-0655</span><span class="short">Call</span></a>
 </header>
 
@@ -57,19 +62,19 @@
         <fieldset>
           <legend>Service</legend>
           <div class="chips">
-            <label><input type="radio" name="svc" value="a regular cleaning" checked><span>Regular</span></label>
-            <label><input type="radio" name="svc" value="a deep cleaning"><span>Deep</span></label>
-            <label><input type="radio" name="svc" value="a move in/out cleaning"><span>Move in/out</span></label>
-            <label><input type="radio" name="svc" value="a post-construction cleaning"><span>Post construction</span></label>
+            <label><input type="radio" name="svc" value="regular" checked><span>Regular</span></label>
+            <label><input type="radio" name="svc" value="deep"><span>Deep</span></label>
+            <label><input type="radio" name="svc" value="move"><span>Move in/out</span></label>
+            <label><input type="radio" name="svc" value="post"><span>Post construction</span></label>
           </div>
         </fieldset>
         <fieldset>
           <legend>How often</legend>
           <div class="chips">
-            <label><input type="radio" name="freq" value="every week"><span>Weekly</span></label>
-            <label><input type="radio" name="freq" value="every two weeks" checked><span>Every 2 weeks</span></label>
-            <label><input type="radio" name="freq" value="once a month"><span>Monthly</span></label>
-            <label><input type="radio" name="freq" value="one time"><span>One time</span></label>
+            <label><input type="radio" name="freq" value="weekly"><span>Weekly</span></label>
+            <label><input type="radio" name="freq" value="biweekly" checked><span>Every 2 weeks</span></label>
+            <label><input type="radio" name="freq" value="monthly"><span>Monthly</span></label>
+            <label><input type="radio" name="freq" value="once"><span>One time</span></label>
           </div>
         </fieldset>
         <div class="row">
@@ -81,7 +86,7 @@
           <div class="chips">
             <label><input type="checkbox" name="extra" value="laundry"><span>Laundry</span></label>
             <label><input type="checkbox" name="extra" value="organizing"><span>Organizing</span></label>
-            <label><input type="checkbox" name="extra" value="help with a party"><span>Party help</span></label>
+            <label><input type="checkbox" name="extra" value="party"><span>Party help</span></label>
           </div>
         </fieldset>
         <label class="sel"><span>Your first name</span><input name="name" autocomplete="given-name" placeholder="e.g. Jill"></label>
@@ -178,7 +183,7 @@
       <h2>The new-year reset</h2>
       <p>The tree is down and the guests are gone. Start the year with a deep clean, then keep it with visits every two weeks.</p>
       <p><span class="fill">[January offer, e.g. $25 off a first deep clean]</span></p>
-      <a class="btn btn-green" href="sms:+14044920655?&amp;body=Hi%20Evelyn%2C%20I'd%20like%20a%20new-year%20deep%20clean.%20Do%20you%20have%20openings%20in%20January%3F">Book a January deep clean</a>
+      <a class="btn btn-green" data-jan href="sms:+14044920655?&amp;body=Hi%20Evelyn%2C%20I'd%20like%20a%20new-year%20deep%20clean.%20Do%20you%20have%20openings%20in%20January%3F">Book a January deep clean</a>
     </div>
     <div class="card area" id="area">
       <img class="sign" src="assets/ea-sign.webp" alt="The lit EA sign on a marble disc at the EA office" width="370" height="410" loading="lazy">
