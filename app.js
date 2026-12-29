@@ -58,6 +58,13 @@
     'More than 1,500 home cleanings a year. Yours could be next.':['Mais de 1.500 limpezas por ano. A próxima pode ser a sua.','Más de 1.500 limpiezas al año. La próxima puede ser la suya.'],
     'Text Evelyn':['Mandar mensagem para a Evelyn','Escribir a Evelyn'],'1,500+':['1.500+','1.500+'],
     'Reviews are quoted from the EA Facebook page. Demo site by Auto-Mate Labs.':['As avaliações foram copiadas da página da EA no Facebook. Site demonstrativo por Auto-Mate Labs.','Las reseñas se citan de la página de EA en Facebook. Sitio de demostración por Auto-Mate Labs.'],
+    'On the job':['Mão na massa','Manos a la obra'],
+    'See the team at work':['Veja a equipe trabalhando','Vea al equipo trabajando'],
+    'Meet Evelyn’s crew, then watch the detail they bring to a bathroom: tile, tub and fixtures, wiped until they shine. Tap a video to play it.':['Conheça a equipe da Evelyn e veja o cuidado que ela tem com um banheiro: azulejos, banheira e metais, limpos até brilhar. Toque em um vídeo para assistir.','Conozca al equipo de Evelyn y vea el detalle que pone en un baño: azulejos, bañera y grifería, limpios hasta brillar. Toque un video para verlo.'],
+    'Meet the team':['Conheça a equipe','Conozca al equipo'],
+    'Bathroom detail':['Banheiro nos detalhes','Baño al detalle'],
+    "More videos on EA's Facebook →":['Mais vídeos no Facebook da EA →','Más videos en el Facebook de EA →'],
+    'Videos':['Vídeos','Videos'],
     'Tap the green button to hear a sample call':['Toque no botão verde para ouvir uma ligação de exemplo','Toque el botón verde para escuchar una llamada de ejemplo']
   };
   const MSG = {
