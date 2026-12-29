@@ -50,15 +50,15 @@
     'Read the reviews on Facebook':['Ler as avaliações no Facebook','Leer las reseñas en Facebook'],
     'January':['Janeiro','Enero'],'The new-year reset':['Recomeço de ano novo','Renovación de año nuevo'],
     'The tree is down and the guests are gone. Start the year with a deep clean, then keep it with visits every two weeks.':['A árvore já foi guardada e as visitas foram embora. Comece o ano com uma limpeza profunda e mantenha tudo em ordem com visitas a cada duas semanas.','El árbol ya se guardó y las visitas se fueron. Empiece el año con una limpieza profunda y manténgalo con visitas cada dos semanas.'],
-    '[January offer, e.g. $25 off a first deep clean]':['[Oferta de janeiro, ex.: US$25 de desconto na primeira limpeza profunda]','[Oferta de enero, p. ej. US$25 de descuento en la primera limpieza profunda]'],
     'Book a January deep clean':['Agendar limpeza profunda em janeiro','Reservar limpieza profunda en enero'],
     'Where we clean':['Onde limpamos','Dónde limpiamos'],'Based in':['Sede','Ubicación'],'Serving':['Atendemos','Atendemos'],
     'Marietta, East Cobb and Atlanta homes':['Casas em Marietta, East Cobb e Atlanta','Casas en Marietta, East Cobb y Atlanta'],
-    'Call or text':['Ligue ou mande mensagem','Llame o escriba'],'Hours':['Horário','Horario'],'[Your hours]':['[Seu horário]','[Su horario]'],'Follow':['Siga','Síganos'],
+    'Call or text':['Ligue ou mande mensagem','Llame o escriba'],'Hours':['Horário','Horario'],'Follow':['Siga','Síganos'],
     'Your house, on its best day.':['Sua casa no seu melhor dia.','Su casa en su mejor día.'],
     'More than 1,500 home cleanings a year. Yours could be next.':['Mais de 1.500 limpezas por ano. A próxima pode ser a sua.','Más de 1.500 limpiezas al año. La próxima puede ser la suya.'],
     'Text Evelyn':['Mandar mensagem para a Evelyn','Escribir a Evelyn'],'1,500+':['1.500+','1.500+'],
-    'Reviews are quoted from the EA Facebook page. Text in dashed boxes is for Evelyn to fill in. Demo site by Auto-Mate Labs.':['As avaliações foram copiadas da página da EA no Facebook. O texto nas caixas tracejadas é para a Evelyn preencher. Site demonstrativo por Auto-Mate Labs.','Las reseñas se citan de la página de EA en Facebook. El texto en recuadros punteados es para que Evelyn lo complete. Sitio de demostración por Auto-Mate Labs.']
+    'Reviews are quoted from the EA Facebook page. Demo site by Auto-Mate Labs.':['As avaliações foram copiadas da página da EA no Facebook. Site demonstrativo por Auto-Mate Labs.','Las reseñas se citan de la página de EA en Facebook. Sitio de demostración por Auto-Mate Labs.'],
+    'Tap the green button to hear a sample call':['Toque no botão verde para ouvir uma ligação de exemplo','Toque el botón verde para escuchar una llamada de ejemplo']
   };
   const MSG = {
     en: { hi: n => `Hi Evelyn${n ? `, this is ${n}` : ''}.`, want: (s, w, b, t) => ` I'd like ${s}${w} for a ${b} bed, ${t} bath home.`, also: l => ` I'd also like ${l}.`, ask: ' Could you send me a price?', and: ' and ',
@@ -331,4 +331,43 @@
     new MutationObserver(() => { if (!live) { const l = ['pt', 'es'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'; status.textContent = TXT[l].idle; } })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
+
+  /* entrance animations: each part eases in once, the first time it reaches the screen.
+     Without JavaScript, or with reduced motion, everything simply shows. */
+  const parts = $$('[data-anim]');
+  if (!reduce && 'IntersectionObserver' in window && parts.length) {
+    document.documentElement.classList.add('anim');
+    $$('.dots').forEach(dl => $$('dt', dl).forEach((dt, i) => dt.style.setProperty('--i', i)));
+    $$('.rv li').forEach((li, i) => li.style.setProperty('--i', i));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (e.target.hasAttribute('data-count')) countUp(e.target);
+    }), { threshold: .2, rootMargin: '0px 0px -6% 0px' });
+    parts.forEach(p => io.observe(p));
+  }
+
+  /* the hero numbers count up, in the reader's language (1,500+ / 1.500+) */
+  function countUp(box) {
+    $$('b', box).forEach(b => {
+      const node = b.firstChild; if (!node) return;
+      const key = orig.get(node) || node.nodeValue.trim();
+      const target = parseInt(key.replace(/\D/g, ''), 10), suffix = key.replace(/[\d,.\s]/g, '');
+      if (!target) return;
+      const t0 = performance.now(), dur = 1400 + Math.min(target, 1500) / 3;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        const sep = lang === 'en' ? ',' : '.';
+        if (k < 1) {
+          node.nodeValue = String(Math.round(target * e)).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + suffix;
+          requestAnimationFrame(step);
+        } else node.nodeValue = lang === 'en' || !TR[key] ? key : TR[key][lang === 'pt' ? 0 : 1];
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* the sample-call hint goes away once a call starts */
+  const hint = $('[data-ph-hint]'), call = $('[data-ph-call]');
+  if (hint && call) call.addEventListener('click', () => { hint.hidden = true; });
 })();

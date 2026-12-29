@@ -48,7 +48,7 @@
         <p class="kicker">House cleaning in Marietta and Atlanta</p>
         <h1 id="h-t">Coming home should feel like checking in.</h1>
         <p class="lead">Evelyn Arantes and her team clean, organize and do the laundry, then leave the little hotel touches that clients notice the moment they walk in.</p>
-        <ul class="facts">
+        <ul class="facts" data-anim data-count>
           <li><b>16+</b><span>years cleaning homes</span></li>
           <li><b>127</b><span>homes cared for every month</span></li>
           <li><b>1,500+</b><span>home cleanings a year</span></li>
@@ -100,11 +100,11 @@
 
   <!-- SERVICES: room-service menu -->
   <section class="menu" id="services" aria-labelledby="sv-t">
-    <div class="menu-head">
+    <div class="menu-head" data-anim>
       <h2 id="sv-t">The housekeeping menu</h2>
       <p>Every visit is quoted by text. Tell Evelyn the home and what it needs, and she'll send a price.</p>
     </div>
-    <div class="menu-cols">
+    <div class="menu-cols" data-anim>
       <div>
         <h3>Cleanings</h3>
         <dl class="dots">
@@ -128,10 +128,10 @@
 
   <!-- TEAM -->
   <section class="team" id="team" aria-labelledby="tm-t">
-    <figure class="team-photo">
+    <figure class="team-photo" data-anim>
       <img src="assets/team.webp" alt="Evelyn Arantes and six members of the EA team in matching black EA uniforms" width="819" height="1456" loading="lazy">
     </figure>
-    <div class="team-copy">
+    <div class="team-copy" data-anim>
       <h2 id="tm-t">Evelyn and the EA team</h2>
       <p>Evelyn has cleaned homes for more than 16 years. Today she leads a team of women in matching EA uniforms who take care of 127 houses every month, from weekly cleanings to party days.</p>
       <p>She still answers the phone herself. Text her and you're talking to the owner.</p>
@@ -144,15 +144,15 @@
 
   <!-- HOTEL TOUCH -->
   <section class="touch" aria-labelledby="ht-t">
-    <div class="touch-in">
+    <div class="touch-in" data-anim>
       <svg class="fold" viewBox="0 0 220 220" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="40" y="70" width="140" height="100" rx="6"/>
-          <ellipse cx="40" cy="120" rx="14" ry="50"/>
-          <ellipse cx="40" cy="120" rx="5" ry="18"/>
-          <path d="M180 82 L180 158 L206 120 Z"/>
-          <path d="M180 82 L196 105" opacity=".5"/>
-          <path d="M60 70v100M80 70v100" opacity=".25"/>
+          <rect pathLength="1" style="--d:0" x="40" y="70" width="140" height="100" rx="6"/>
+          <ellipse pathLength="1" style="--d:.25" cx="40" cy="120" rx="14" ry="50"/>
+          <ellipse pathLength="1" style="--d:.45" cx="40" cy="120" rx="5" ry="18"/>
+          <path class="tip" pathLength="1" style="--d:.9" d="M180 82 L180 158 L206 120 Z"/>
+          <path pathLength="1" style="--d:1.2" d="M180 82 L196 105" opacity=".5"/>
+          <path pathLength="1" style="--d:.6" d="M60 70v100M80 70v100" opacity=".25"/>
         </g>
       </svg>
       <div>
@@ -165,11 +165,11 @@
 
   <!-- REVIEWS -->
   <section class="reviews" id="reviews" aria-labelledby="rv-t">
-    <div class="rv-head">
+    <div class="rv-head" data-anim>
       <h2 id="rv-t">What clients wrote</h2>
       <p>Word for word, from EA's Facebook page.</p>
     </div>
-    <ul class="rv">
+    <ul class="rv" data-anim>
       <li><blockquote>“I love coming home after Evelyn has been there because my house is spotless.”</blockquote><cite>Jill Corbin Studwell</cite></li>
       <li><blockquote>“There was no residue left on the floors. She is punctual, reliable and professional with a great attitude.”</blockquote><cite>Kelly McDowall-Mesidor</cite></li>
       <li><blockquote>“Every time they come they leave my home looking renewed and very clean!”</blockquote><cite>Thaisa Rediguieri</cite></li>
@@ -180,7 +180,7 @@
   <!-- AI RECEPTIONIST SAMPLE -->
   <section class="recep" id="receptionist" aria-labelledby="ar-t">
     <div class="recep-in">
-      <div class="recep-copy">
+      <div class="recep-copy" data-anim>
         <p class="c-k">Sample</p>
         <h2 id="ar-t">Call her AI receptionist</h2>
         <p>This is a sample of the receptionist that answers EA's phone when Evelyn is busy cleaning. Turn your sound on, tap the green button and pick what to say.</p>
@@ -202,6 +202,7 @@
           <div class="ph-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ph-log" data-ph-log aria-live="polite"></div>
           <div class="ph-opts" data-ph-opts></div>
+          <p class="ph-hint" data-ph-hint>Tap the green button to hear a sample call</p>
           <div class="ph-keys">
             <button type="button" class="ph-call" data-ph-call aria-label="Start the sample call"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button>
             <button type="button" class="ph-end" data-ph-end aria-label="Hang up" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9 11.5 11.5 0 0 0-2.66 1.85 1 1 0 0 1-1.41 0L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.49a1 1 0 0 1-1.41 0 11.3 11.3 0 0 0-2.66-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></button>
@@ -213,21 +214,19 @@
 
   <!-- SEASONAL + AREA -->
   <section class="duo" aria-label="January and service area">
-    <div class="card season">
+    <div class="card season" data-anim>
       <p class="c-k">January</p>
       <h2>The new-year reset</h2>
       <p>The tree is down and the guests are gone. Start the year with a deep clean, then keep it with visits every two weeks.</p>
-      <p><span class="fill">[January offer, e.g. $25 off a first deep clean]</span></p>
       <a class="btn btn-green" data-jan href="sms:+14044920655?&amp;body=Hi%20Evelyn%2C%20I'd%20like%20a%20new-year%20deep%20clean.%20Do%20you%20have%20openings%20in%20January%3F">Book a January deep clean</a>
     </div>
-    <div class="card area" id="area">
+    <div class="card area" id="area" data-anim>
       <img class="sign" src="assets/ea-sign.webp" alt="The lit EA sign on a marble disc at the EA office" width="370" height="410" loading="lazy">
       <h2>Where we clean</h2>
       <dl>
         <div><dt>Based in</dt><dd>Marietta, GA 30066</dd></div>
         <div><dt>Serving</dt><dd>Marietta, East Cobb and Atlanta homes</dd></div>
         <div><dt>Call or text</dt><dd><a href="tel:+14044920655">404-492-0655</a></dd></div>
-        <div><dt>Hours</dt><dd><span class="fill">[Your hours]</span></dd></div>
         <div><dt>Follow</dt><dd><a href="https://www.instagram.com/ea.cleaningservices/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/CleaningServices.EA" target="_blank" rel="noopener">Facebook</a></dd></div>
       </dl>
     </div>
@@ -247,7 +246,7 @@
 
 <footer class="foot">
   <p><b>EA Cleaning Services by Evelyn Arantes</b> · Marietta, GA 30066 · <a href="tel:+14044920655">404-492-0655</a></p>
-  <p class="small">Reviews are quoted from the EA Facebook page. Text in dashed boxes is for Evelyn to fill in. Demo site by Auto-Mate Labs.</p>
+  <p class="small">Reviews are quoted from the EA Facebook page. Demo site by Auto-Mate Labs.</p>
 </footer>
 
 <div class="chat" data-chat>
