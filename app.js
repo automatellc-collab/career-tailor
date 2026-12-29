@@ -143,14 +143,94 @@
     }
   }
 
-  /* floating text button hides when another call/text button is on screen */
-  const fab = $('.fab');
-  if (fab && 'IntersectionObserver' in window) {
-    const near = new Set();
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target));
-      fab.classList.toggle('away', near.size > 0);
-    });
-    $$('.hanger .btn, .season .btn, .area dl, .glass-under .btn').forEach(n => io.observe(n));
+  /* sample assistant: answers from EA's real info, hands anything else to Evelyn */
+  const chat = $('[data-chat]');
+  if (chat) {
+    const C = {
+      en: { launch: 'Ask EA', title: 'EA Assistant', sub: "Sample · answers from EA's real info", label: 'Your question', ph: 'Ask about prices, services, areas…',
+        hello: "Hi! I'm EA's assistant. Ask me about services, prices or where we clean, or tell me your home size and I'll write your request to Evelyn.",
+        quick: ['Prices', 'Services', 'Where do you clean?', 'Book a cleaning', 'Talk to Evelyn'],
+        price: "Evelyn quotes every home by text, based on its size and the service. Tell me your bedrooms and bathrooms (e.g. “3 bed 2 bath”) and I'll write the request for you.",
+        services: 'Regular cleaning (weekly, every 2 weeks or monthly), deep cleaning, move in/out and post-construction. On request: laundry, organizing and help with parties.',
+        area: 'EA is based in Marietta (30066) and cleans homes in Marietta, East Cobb and Atlanta.',
+        about: 'Evelyn has cleaned homes for 16+ years. Her team takes care of 127 houses every month.',
+        book: 'The quickest way is the door-hanger card at the top: pick the service and home size and it writes the text for you. Or tap below to text Evelyn now.',
+        extras: 'Yes. Laundry, organizing and party help can be added to any visit.',
+        quote: (b, t) => `Here's your request: a ${b} bed, ${t} bath home. Tap below and it opens a text to Evelyn, ready to send.`,
+        fallback: "That's a good one for Evelyn herself. Tap below and your question goes to her by text.",
+        evelyn: 'Evelyn answers the phone herself: 404-492-0655. Tap below to text her.',
+        textBtn: 'Text Evelyn', callBtn: 'Call', qmsg: (b, t) => `Hi Evelyn, I'd like a price for cleaning a ${b} bed, ${t} bath home.`, ask: q => `Hi Evelyn, I have a question: ${q}` },
+      pt: { launch: 'Pergunte à EA', title: 'Assistente EA', sub: 'Exemplo · respostas com informações reais da EA', label: 'Sua pergunta', ph: 'Pergunte sobre preços, serviços, regiões…',
+        hello: 'Oi! Sou a assistente da EA. Pergunte sobre serviços, preços ou onde atendemos, ou me diga o tamanho da sua casa e eu escrevo o pedido para a Evelyn.',
+        quick: ['Preços', 'Serviços', 'Onde vocês atendem?', 'Agendar limpeza', 'Falar com a Evelyn'],
+        price: 'A Evelyn faz o orçamento de cada casa por mensagem, de acordo com o tamanho e o serviço. Me diga quantos quartos e banheiros (ex.: “3 quartos 2 banheiros”) e eu escrevo o pedido.',
+        services: 'Limpeza regular (semanal, quinzenal ou mensal), limpeza profunda, mudança e pós-obra. Sob pedido: lavanderia, organização e ajuda em festas.',
+        area: 'A EA fica em Marietta (30066) e atende casas em Marietta, East Cobb e Atlanta.',
+        about: 'A Evelyn limpa casas há mais de 16 anos. A equipe cuida de 127 casas por mês.',
+        book: 'O jeito mais rápido é o cartão de porta lá em cima: escolha o serviço e o tamanho da casa e ele escreve a mensagem. Ou toque abaixo para mandar mensagem agora.',
+        extras: 'Sim. Lavanderia, organização e ajuda em festas podem ser adicionadas a qualquer visita.',
+        quote: (b, t) => `Seu pedido: casa de ${b} quartos e ${t} banheiros. Toque abaixo para abrir a mensagem para a Evelyn, pronta para enviar.`,
+        fallback: 'Essa é uma boa pergunta para a própria Evelyn. Toque abaixo e ela recebe por mensagem.',
+        evelyn: 'A Evelyn mesma atende: 404-492-0655. Toque abaixo para mandar mensagem.',
+        textBtn: 'Mandar mensagem', callBtn: 'Ligar', qmsg: (b, t) => `Oi Evelyn, gostaria de um orçamento para limpar uma casa de ${b} quartos e ${t} banheiros.`, ask: q => `Oi Evelyn, tenho uma pergunta: ${q}` },
+      es: { launch: 'Pregunte a EA', title: 'Asistente EA', sub: 'Ejemplo · respuestas con información real de EA', label: 'Su pregunta', ph: 'Pregunte por precios, servicios, zonas…',
+        hello: '¡Hola! Soy la asistente de EA. Pregunte por servicios, precios o dónde limpiamos, o dígame el tamaño de su casa y le escribo el pedido a Evelyn.',
+        quick: ['Precios', 'Servicios', '¿Dónde limpian?', 'Reservar limpieza', 'Hablar con Evelyn'],
+        price: 'Evelyn cotiza cada casa por mensaje, según el tamaño y el servicio. Dígame cuántas habitaciones y baños (p. ej. “3 habitaciones 2 baños”) y le escribo el pedido.',
+        services: 'Limpieza regular (semanal, cada 2 semanas o mensual), limpieza profunda, mudanza y post-obra. A pedido: lavandería, organización y ayuda en fiestas.',
+        area: 'EA está en Marietta (30066) y limpia casas en Marietta, East Cobb y Atlanta.',
+        about: 'Evelyn limpia casas desde hace más de 16 años. Su equipo cuida 127 casas cada mes.',
+        book: 'Lo más rápido es la tarjeta de puerta de arriba: elija el servicio y el tamaño de la casa y escribe el mensaje. O toque abajo para escribirle ahora.',
+        extras: 'Sí. Lavandería, organización y ayuda en fiestas se pueden agregar a cualquier visita.',
+        quote: (b, t) => `Su pedido: casa de ${b} habitaciones y ${t} baños. Toque abajo para abrir el mensaje a Evelyn, listo para enviar.`,
+        fallback: 'Esa es buena pregunta para Evelyn. Toque abajo y le llega por mensaje.',
+        evelyn: 'Evelyn misma contesta: 404-492-0655. Toque abajo para escribirle.',
+        textBtn: 'Escribir a Evelyn', callBtn: 'Llamar', qmsg: (b, t) => `Hola Evelyn, quisiera un precio para limpiar una casa de ${b} habitaciones y ${t} baños.`, ask: q => `Hola Evelyn, tengo una pregunta: ${q}` }
+    };
+    const log = $('[data-log]', chat), quick = $('[data-quick]', chat), panel = $('#chat-panel'), launch = $('[data-chat-open]'), input = $('[data-chat-in]');
+    const L = () => C[document.documentElement.lang] || C.en;
+    const bubble = (who, text, actions) => {
+      const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text;
+      if (actions) { const a = document.createElement('div'); a.className = 'msg-acts';
+        actions.forEach(([label, href]) => { const x = document.createElement('a'); x.href = href; x.textContent = label; a.append(x); }); d.append(a); }
+      log.append(d); log.scrollTop = log.scrollHeight;
+    };
+    const smsA = body => [L().textBtn, `sms:${PHONE}?&body=${encodeURIComponent(body)}`];
+    const reply = q => {
+      const s = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), M = L();
+      const b = s.match(/(\d)\s*(bed|br|quarto|habitac|dorm)/), t = s.match(/(\d)\s*(bath|ba\b|banheiro|bano)/);
+      if (b && t) return [M.quote(b[1], t[1]), [smsA(M.qmsg(b[1], t[1]))]];
+      if (/price|cost|how much|quote|rate|preco|orcamento|quanto|precio|cuanto|cotiz/.test(s)) return [M.price];
+      if (/laundr|organiz|party|parties|lavand|organiza|festa|fiesta/.test(s)) return [M.extras];
+      if (/service|offer|deep|move|construct|servico|servicio|profunda|mudan|obra/.test(s)) return [M.services];
+      if (/where|area|cobb|marietta|atlanta|kennesaw|roswell|zip|onde|regiao|donde|zona/.test(s)) return [M.area];
+      if (/book|schedule|appoint|availab|agend|marcar|reserv|cita/.test(s)) return [M.book, [smsA('')]];
+      if (/year|experience|how long|team|who|anos|experien|equipe|equipo/.test(s)) return [M.about];
+      if (/evelyn|owner|call|phone|talk|human|person|ligar|falar|llamar|hablar/.test(s)) return [M.evelyn, [smsA(''), [M.callBtn, `tel:${PHONE}`]]];
+      return [M.fallback, [smsA(M.ask(q))]];
+    };
+    const send = q => {
+      if (!q.trim()) return;
+      bubble('me', q);
+      const typing = document.createElement('div'); typing.className = 'msg bot typing'; typing.innerHTML = '<i></i><i></i><i></i>'; log.append(typing); log.scrollTop = log.scrollHeight;
+      setTimeout(() => { typing.remove(); const [a, acts] = reply(q); bubble('bot', a, acts); }, reduce ? 0 : 650);
+    };
+    const paint = () => {
+      const M = L();
+      $$('[data-t]', chat).forEach(n => { n.textContent = M[n.dataset.t]; });
+      input.placeholder = M.ph; panel.setAttribute('aria-label', M.title);
+      quick.innerHTML = ''; M.quick.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => send(q); quick.append(b); });
+    };
+    const open = o => {
+      panel.hidden = !o; launch.setAttribute('aria-expanded', o); chat.classList.toggle('open', o);
+      if (o) { if (!log.children.length) bubble('bot', L().hello); setTimeout(() => input.focus({ preventScroll: true }), 50); }
+      else launch.focus();
+    };
+    launch.addEventListener('click', () => open(panel.hidden));
+    $('[data-chat-close]', chat).addEventListener('click', () => open(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+    $('[data-chat-form]', chat).addEventListener('submit', e => { e.preventDefault(); send(input.value); input.value = ''; });
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    paint();
   }
 })();
