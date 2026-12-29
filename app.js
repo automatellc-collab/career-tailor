@@ -11,6 +11,13 @@
 
   /* language: EN / PT / ES */
   const TR = {
+    'AI receptionist':['Recepcionista IA','Recepcionista IA'],'Sample':['Exemplo','Ejemplo'],
+    'Call her AI receptionist':['Ligue para a recepcionista IA','Llame a la recepcionista IA'],
+    "This is a sample of the receptionist that answers EA's phone when Evelyn is busy cleaning. Turn your sound on, tap the green button and pick what to say.":['Este é um exemplo da recepcionista que atende o telefone da EA quando a Evelyn está ocupada limpando. Ligue o som, toque no botão verde e escolha o que dizer.','Este es un ejemplo de la recepcionista que contesta el teléfono de EA cuando Evelyn está ocupada limpiando. Suba el volumen, toque el botón verde y elija qué decir.'],
+    'It answers in English, Portuguese or Spanish, matching the language button at the top.':['Ela atende em inglês, português ou espanhol, conforme o botão de idioma lá em cima.','Contesta en inglés, portugués o español, según el botón de idioma de arriba.'],
+    'What Evelyn gets by text, seconds later':['O que a Evelyn recebe por mensagem, segundos depois','Lo que Evelyn recibe por mensaje, segundos después'],
+    'Sample with a computer voice. Powered by RingCatch.':['Exemplo com voz de computador. Feito com RingCatch.','Ejemplo con voz de computadora. Hecho con RingCatch.'],
+    'EA Cleaning':['EA Cleaning','EA Cleaning'],
     'Services':['Serviços','Servicios'],'The team':['A equipe','El equipo'],'Reviews':['Avaliações','Reseñas'],'Area':['Região','Zona'],'Call':['Ligar','Llamar'],
     'House cleaning in Marietta and Atlanta':['Limpeza de casas em Marietta e Atlanta','Limpieza de casas en Marietta y Atlanta'],
     'Coming home should feel like checking in.':['Chegar em casa deveria ser como fazer check-in.','Llegar a casa debería sentirse como hacer check-in.'],
@@ -232,5 +239,96 @@
     $('[data-chat-form]', chat).addEventListener('submit', e => { e.preventDefault(); send(input.value); input.value = ''; });
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     paint();
+  }
+
+  /* AI receptionist sample call */
+  const phone = $('[data-phone]');
+  if (phone) {
+    const O = {
+      price: ["I'd like a price for a cleaning", 'Queria um orçamento de limpeza', 'Quisiera un precio para una limpieza'],
+      area: ['Do you clean in my area?', 'Vocês atendem na minha região?', '¿Limpian en mi zona?'],
+      laundry: ['Can you also do laundry?', 'Vocês também lavam roupa?', '¿También lavan ropa?'],
+      evelyn: ['Can I speak to Evelyn?', 'Posso falar com a Evelyn?', '¿Puedo hablar con Evelyn?'],
+      deep3: ['3 bedrooms, 2 baths, deep clean', '3 quartos, 2 banheiros, limpeza profunda', '3 habitaciones, 2 baños, limpieza profunda'],
+      jill: ['Jill, at this number', 'Jill, neste número', 'Jill, a este número'],
+      no: ["No, that's all. Thanks!", 'Não, é só isso. Obrigada!', 'No, eso es todo. ¡Gracias!'],
+      zip: ['30062', '30062', '30062'],
+      yes: ['Yes, please', 'Sim, por favor', 'Sí, por favor'],
+      name: ["It's Jill", 'É a Jill', 'Soy Jill']
+    };
+    const FLOW = { r0: [['price', 'r1'], ['area', 'rb'], ['laundry', 'rc'], ['evelyn', 'rd']], r1: [['deep3', 'r2']], r2: [['jill', 'r3']], r2b: [['jill', 'r3']],
+      r3: [['no', 'rend']], rb: [['zip', 'rb2']], rb2: [['yes', 'r2b']], rc: [['yes', 'r2b']], rd: [['name', 'rd2']], rend: [], rd2: [] };
+    const TXT = {
+      en: { r0: "Thanks for calling EA Cleaning Services, this is Evelyn's assistant. How can I help you today?", r1: 'Happy to help! How many bedrooms and bathrooms is your home, and is this a regular cleaning or a deep clean?', r2: "Perfect. A deep clean for a three bedroom, two bath home. Evelyn quotes every home personally. What's the best name and number to text you the price?", r2b: "Great. What's the best name and number for Evelyn to text you?", r3: "Thanks, Jill. I've sent Evelyn your details, and she'll text you a price shortly. Is there anything else I can help with?", rend: 'Wonderful. Thanks for calling EA Cleaning, and have a great day!', rb: "We're based in Marietta, and we clean homes across Marietta, East Cobb and Atlanta. What's your zip code?", rb2: 'Great, 30062 is right in our area. Would you like Evelyn to text you a price?', rc: 'Yes! Laundry, organizing and party help can be added to any visit. Would you like Evelyn to send you a price?', rd: "Evelyn is with a client right now, but I'll send her your message right away so she can call you back. What's your name?", rd2: 'Thanks, Jill. Evelyn will call you back soon. Have a great day!',
+        ring: 'Calling…', talk: 'AI receptionist · on call', ended: 'Call ended', idle: 'AI receptionist', again: 'Call again',
+        lead: { head: 'New lead from your AI receptionist', name: 'Name: Jill', phone: 'Phone: (678) 555-0142', want: 'Wants: a price', deep: 'Job: deep clean, 3 bed / 2 bath', area: 'Zip: 30062 (in your area)', laundry: 'Add-on: laundry', cb: 'Wants: a call back from you', reply: 'Reply to this text to send her the price.' } },
+      pt: { r0: 'Obrigada por ligar para a EA Cleaning Services, aqui é a assistente da Evelyn. Como posso ajudar?', r1: 'Claro! Quantos quartos e banheiros tem a sua casa, e é uma limpeza regular ou profunda?', r2: 'Perfeito. Uma limpeza profunda para uma casa de três quartos e dois banheiros. A Evelyn faz cada orçamento pessoalmente. Qual o melhor nome e número para enviar o preço por mensagem?', r2b: 'Ótimo. Qual o melhor nome e número para a Evelyn mandar mensagem?', r3: 'Obrigada, Jill. Já enviei seus dados para a Evelyn, e ela vai mandar o preço por mensagem em breve. Posso ajudar com mais alguma coisa?', rend: 'Maravilha. Obrigada por ligar para a EA Cleaning. Tenha um ótimo dia!', rb: 'Estamos em Marietta, e atendemos casas em Marietta, East Cobb e Atlanta. Qual é o seu CEP?', rb2: 'Ótimo, o CEP 30062 fica na nossa região. Quer que a Evelyn mande um orçamento por mensagem?', rc: 'Sim! Lavanderia, organização e ajuda em festas podem ser adicionadas a qualquer visita. Quer que a Evelyn mande um orçamento?', rd: 'A Evelyn está com uma cliente agora, mas vou mandar sua mensagem para ela agora mesmo, para ela retornar a ligação. Qual é o seu nome?', rd2: 'Obrigada, Jill. A Evelyn vai retornar sua ligação em breve. Tenha um ótimo dia!',
+        ring: 'Chamando…', talk: 'Recepcionista IA · em ligação', ended: 'Ligação encerrada', idle: 'Recepcionista IA', again: 'Ligar de novo',
+        lead: { head: 'Novo cliente pela recepcionista IA', name: 'Nome: Jill', phone: 'Telefone: (678) 555-0142', want: 'Quer: um orçamento', deep: 'Serviço: limpeza profunda, 3 quartos / 2 banheiros', area: 'CEP: 30062 (na sua região)', laundry: 'Extra: lavanderia', cb: 'Quer: que você retorne a ligação', reply: 'Responda esta mensagem para mandar o preço.' } },
+      es: { r0: 'Gracias por llamar a EA Cleaning Services, habla la asistente de Evelyn. ¿En qué le puedo ayudar?', r1: '¡Con gusto! ¿Cuántas habitaciones y baños tiene su casa, y es una limpieza regular o profunda?', r2: 'Perfecto. Una limpieza profunda para una casa de tres habitaciones y dos baños. Evelyn cotiza cada casa personalmente. ¿A qué nombre y número le enviamos el precio por mensaje?', r2b: 'Muy bien. ¿A qué nombre y número le puede escribir Evelyn?', r3: 'Gracias, Jill. Ya le envié sus datos a Evelyn, y ella le mandará el precio por mensaje muy pronto. ¿Le puedo ayudar con algo más?', rend: 'Excelente. Gracias por llamar a EA Cleaning. ¡Que tenga un gran día!', rb: 'Estamos en Marietta, y limpiamos casas en Marietta, East Cobb y Atlanta. ¿Cuál es su código postal?', rb2: 'Perfecto, el código 30062 está en nuestra zona. ¿Quiere que Evelyn le envíe un precio por mensaje?', rc: 'Sí. Lavandería, organización y ayuda en fiestas se pueden agregar a cualquier visita. ¿Quiere que Evelyn le envíe un precio?', rd: 'Evelyn está con una clienta ahora, pero le envío su mensaje enseguida para que le devuelva la llamada. ¿Cuál es su nombre?', rd2: 'Gracias, Jill. Evelyn le devolverá la llamada muy pronto. ¡Que tenga un gran día!',
+        ring: 'Llamando…', talk: 'Recepcionista IA · en llamada', ended: 'Llamada terminada', idle: 'Recepcionista IA', again: 'Llamar otra vez',
+        lead: { head: 'Nuevo cliente por la recepcionista IA', name: 'Nombre: Jill', phone: 'Teléfono: (678) 555-0142', want: 'Quiere: un precio', deep: 'Trabajo: limpieza profunda, 3 habitaciones / 2 baños', area: 'Código postal: 30062 (en su zona)', laundry: 'Extra: lavandería', cb: 'Quiere: que usted le devuelva la llamada', reply: 'Responda este mensaje para enviarle el precio.' } }
+    };
+    const logEl = $('[data-ph-log]'), opts = $('[data-ph-opts]'), status = $('[data-ph-status]'), callB = $('[data-ph-call]'), endB = $('[data-ph-end]');
+    const leadBox = $('[data-lead]'), leadBody = $('[data-lead-body]');
+    let L, T, audio, seen, live = false, actx;
+    const idx = () => ({ en: 0, pt: 1, es: 2 })[L];
+    const line = (cls, t) => { const p = document.createElement('p'); p.className = cls; p.textContent = t; logEl.append(p); logEl.scrollTop = logEl.scrollHeight; };
+    const ring = () => new Promise(res => {
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const t0 = actx.currentTime;
+        [0, 1.6].forEach(off => [440, 480].forEach(f => {
+          const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.value = 0;
+          g.gain.setValueAtTime(0, t0 + off); g.gain.linearRampToValueAtTime(.05, t0 + off + .05); g.gain.setValueAtTime(.05, t0 + off + 1); g.gain.linearRampToValueAtTime(0, t0 + off + 1.05);
+          o.connect(g).connect(actx.destination); o.start(t0 + off); o.stop(t0 + off + 1.1);
+        }));
+      } catch (e) {}
+      setTimeout(res, 2900);
+    });
+    const leadText = () => {
+      const D = T.lead, out = [D.head, '', D.name, D.phone];
+      if (seen.has('rd')) out.push(D.cb); else out.push(D.want);
+      if (seen.has('r1')) out.push(D.deep);
+      if (seen.has('rb')) out.push(D.area);
+      if (seen.has('rc')) out.push(D.laundry);
+      if (!seen.has('rd')) out.push('', D.reply);
+      return out.join('\n');
+    };
+    const finish = () => {
+      live = false; phone.classList.remove('speaking'); status.textContent = T.ended; opts.innerHTML = '';
+      endB.hidden = true; callB.hidden = false; callB.setAttribute('aria-label', T.again);
+      leadBody.textContent = leadText(); leadBox.hidden = false;
+      if (innerWidth < 1000) setTimeout(() => leadBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 700);
+    };
+    const say = key => {
+      if (!live) return;
+      seen.add(key); line('ai', T[key]); opts.innerHTML = ''; phone.classList.add('speaking');
+      const next = () => {
+        if (!live) return;
+        phone.classList.remove('speaking');
+        const choices = FLOW[key];
+        if (!choices.length) { setTimeout(finish, 600); return; }
+        choices.forEach(([o, to]) => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = O[o][idx()];
+          b.onclick = () => { line('you', O[o][idx()]); opts.innerHTML = ''; setTimeout(() => say(to), 450); };
+          opts.append(b);
+        });
+      };
+      audio = new Audio(`assets/voice/${L}-${key}.mp3`);
+      audio.onended = next; audio.onerror = next;
+      audio.play().catch(next);
+    };
+    const start = async () => {
+      L = ['pt', 'es'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'; T = TXT[L];
+      seen = new Set(); live = true; logEl.innerHTML = ''; opts.innerHTML = ''; leadBox.hidden = true;
+      callB.hidden = true; endB.hidden = false; status.textContent = T.ring;
+      await ring(); if (!live) return;
+      status.textContent = T.talk; say('r0');
+    };
+    callB.addEventListener('click', start);
+    endB.addEventListener('click', () => { if (audio) audio.pause(); finish(); });
+    new MutationObserver(() => { if (!live) { const l = ['pt', 'es'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'; status.textContent = TXT[l].idle; } })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 })();
