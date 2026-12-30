@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organic Living and Wellness · Holistic Medicine &amp; Organic Spa · East Cobb</title>
+<meta name="description" content="Naturopathic medicine, acupuncture and an organic spa under one roof in East Cobb. Dr. Trang Tran, ND, L.Ac. Head spa, facials, zero-gravity pedicures, massage and cupping. Call or text (678) 636-9568.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["DaySpa","MedicalClinic"],"name":"Organic Living and Wellness","telephone":"+1-678-636-9568","email":"orglivewell@gmail.com","address":{"@type":"PostalAddress","streetAddress":"3829 Roswell Rd","addressLocality":"Marietta","addressRegion":"GA","postalCode":"30062","addressCountry":"US"},"openingHours":"Mo-Sa 10:00-18:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"82"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="logo" href="#main" aria-label="Organic Living and Wellness, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 31V18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 20c0-6 4-9 10-9 0 6-4 9-10 9zM20 22c0-5-3-7-8-7 0 5 3 7 8 7z" fill="currentColor"/></svg>
+    <span>Organic Living<br>&amp; Wellness</span>
+  </a>
+  <p class="open" data-open>Open Mon–Sat, 10–6</p>
+  <nav class="links" aria-label="Main"><a href="#inside">Medicine</a><a href="#outside">Spa</a><a href="#prices">Prices</a><a href="#visit">Visit</a></nav>
+  <a class="btn btn-coral" href="#plan">Plan a visit</a>
+</header>
+
+<main id="main">
+
+  <!-- TWO DOORS -->
+  <section class="doors" aria-label="Two sides of Organic Living and Wellness">
+    <a class="door door-in" id="inside" href="#plan" data-side="in">
+      <img src="assets/treatment-room.webp" alt="A dim treatment room with a green blanket on the table and a soft chair" width="634" height="476">
+      <div class="door-copy">
+        <p class="door-k">Holistic medicine</p>
+        <h1>Feel better <em>inside.</em></h1>
+        <p>Naturopathic medicine and acupuncture with Dr. Trang Tran, for digestion, sleep, stress, pain and more. First visits run up to 90 minutes.</p>
+        <span class="door-go">Plan a medical visit</span>
+      </div>
+    </a>
+    <a class="door door-out" id="outside" href="#plan" data-side="out">
+      <img src="assets/polish-wall.webp" alt="A lit wall of organic nail polish in a dark green hallway" width="634" height="476">
+      <div class="door-copy">
+        <p class="door-k">Organic spa</p>
+        <h2 class="h1">Look good <em>outside.</em></h2>
+        <p>Japanese head spa, facials, zero-gravity pedicures, massage and cupping, with organic products and no harsh chemicals.</p>
+        <span class="door-go">Plan a spa visit</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- DR TRAN -->
+  <section class="doctor" aria-labelledby="dr-t">
+    <div class="dr-text">
+      <h2 id="dr-t">One owner, both doors.</h2>
+      <p>Dr. Trang Tran is a Doctor of Naturopathic Medicine and a licensed acupuncturist. She paid her way through school as a nail technician, then added aesthetics, massage and cupping. In 2019 she opened Organic Living and Wellness in East Cobb to bring all of it under one roof. You'll often see her husband and sons helping out too.</p>
+    </div>
+    <dl class="dr-facts">
+      <div><dt>Credentials</dt><dd>ND, L.Ac.</dd></div>
+      <div><dt>In East Cobb since</dt><dd>2019</dd></div>
+      <div><dt>Insurance for acupuncture</dt><dd class="ins">Aetna · Anthem Blue Cross · UnitedHealthcare · Humana · VA</dd></div>
+      <div><dt>Google rating</dt><dd>4.8 <small>from 82 reviews</small></dd></div>
+    </dl>
+  </section>
+
+  <!-- VISIT PLANNER -->
+  <section class="plan" id="plan" aria-labelledby="pl-t">
+    <div class="plan-head">
+      <h2 id="pl-t">Plan your visit</h2>
+      <p>A few taps, then we write the text for you. Appointments are Monday to Saturday, 10 AM to 6 PM.</p>
+    </div>
+    <div class="wizard" data-wizard>
+      <ol class="dots" aria-hidden="true" data-dots></ol>
+      <div class="w-body" data-step aria-live="polite"></div>
+      <div class="w-nav">
+        <button type="button" class="btn btn-ghost" data-back hidden>Back</button>
+        <p class="w-sum" data-sum></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEAD SPA -->
+  <section class="headspa" aria-labelledby="hs-t">
+    <figure class="hs-photo"><img src="assets/lobby.webp" alt="The lobby: deep green walls, four coral-red armchairs, a gold arch shelf and a WELCOME sign" width="1411" height="634" loading="lazy"></figure>
+    <div class="hs-copy">
+      <p class="tag">New</p>
+      <h2 id="hs-t">The Japanese head spa</h2>
+      <div class="hs-toggle" role="radiogroup" aria-label="Head spa level" data-hs>
+        <label><input type="radio" name="hs" value="sig" checked><span>Signature · 75 min · $125</span></label>
+        <label><input type="radio" name="hs" value="lux"><span>Luxury · 100 min · $175</span></label>
+      </div>
+      <ol class="steps" data-hs-steps>
+        <li>Herbal foot soak</li><li>Facial massage</li><li>Gua sha stone massage</li><li>Neck, shoulder &amp; arm massage</li>
+        <li>Herbal shampoo</li><li>Herbal heat pad</li><li>Organic face mask</li><li>Head shampoo with water cycle</li>
+        <li>Steaming hair restoration</li><li>Lip mask</li>
+        <li class="lux">Back, leg &amp; foot massage</li><li class="lux">Hair growth serum</li>
+      </ol>
+      <p class="fine">Add a natural coloring shampoo: Signature $165, Luxury $215.</p>
+    </div>
+  </section>
+
+  <!-- PRICE FINDER -->
+  <section class="prices" id="prices" aria-labelledby="pr-t">
+    <div class="pr-head">
+      <h2 id="pr-t">Find a price</h2>
+      <label class="search"><span class="sr-only">Search services</span><input type="search" placeholder="Try pedicure, gel, facial, acupuncture…" data-q autocomplete="off"></label>
+      <p class="suggest">Popular: <button type="button" data-try>pedicure</button> <button type="button" data-try>head spa</button> <button type="button" data-try>massage</button> <button type="button" data-try>acupuncture</button> <button type="button" data-try>package</button></p>
+    </div>
+    <div class="pr-list" data-list aria-live="polite"></div>
+    <p class="fine">Prices from the business's current website. Gel manicure adds $20, gel pedicure $15, eye treatment on any facial $25.</p>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="words" aria-labelledby="rv-t">
+    <h2 id="rv-t" class="sr-only">Reviews</h2>
+    <figure class="q q-1"><blockquote>“The atmosphere was very calm and soothing. The decorations were beautiful gold and Rose gold tones throughout.”</blockquote><figcaption>Ginger Markert-Brusa, on her pedicure</figcaption></figure>
+    <figure class="q q-2"><blockquote>“Wonderful experience today with my mom for 2 La La Land pedicures… Best pedicure in the area for sure.”</blockquote><figcaption>Kathy Gangl</figcaption></figure>
+    <figure class="q q-3"><blockquote>“Trang is a phenomenal acupuncturist so I go monthly for that.”</blockquote><figcaption>April Montoya Vaverka</figcaption></figure>
+    <p class="rv-link"><b>4.8</b> on Google from 82 reviews · <a href="https://www.google.com/maps/search/?api=1&amp;query=Organic+Living+and+Wellness+3829+Roswell+Rd+Marietta+GA" target="_blank" rel="noopener">Read them</a></p>
+  </section>
+
+  <!-- BREATHE + VISIT -->
+  <section class="breathe" id="visit" aria-labelledby="vs-t" data-breathe>
+    <img src="assets/hallway.webp" alt="" width="357" height="476" loading="lazy" class="b-bg">
+    <div class="b-circle" aria-hidden="true"><span data-breath>Breathe in</span></div>
+    <div class="b-info">
+      <h2 id="vs-t">Take one breath, then come see us.</h2>
+      <address>3829 Roswell Rd, Marietta, GA 30062<br>Just west of Merchant's Walk (Whole Foods)</address>
+      <p>Monday to Saturday, 10 AM to 6 PM. Closed Sunday.<br>Call or text <a href="tel:+16786369568">(678) 636-9568</a> · <a href="mailto:orglivewell@gmail.com">orglivewell@gmail.com</a></p>
+      <div class="b-acts">
+        <a class="btn btn-coral" href="sms:+16786369568">Text us</a>
+        <a class="btn btn-ghost light" href="https://www.google.com/maps/dir/?api=1&amp;destination=3829+Roswell+Rd+Marietta+GA+30062" target="_blank" rel="noopener">Directions</a>
+        <a class="btn btn-ghost light" href="https://www.organiclivingandwellness.com/gift-voucher/" target="_blank" rel="noopener">Gift cards</a>
+      </div>
+      <button type="button" class="b-pause" data-pause>Pause the breathing</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Organic Living and Wellness · 3829 Roswell Rd, Marietta, GA 30062 · <a href="tel:+16786369568">(678) 636-9568</a></p>
+  <p class="fine">Services and prices from the business's current website; reviews quoted from Google. Demo redesign by Auto-Mate Labs.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
