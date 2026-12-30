@@ -237,3 +237,22 @@ h1{font-size:clamp(46px,6.4vw,92px)}
 
 .foot .made{margin-top:10px}
 .foot .made a{color:var(--amber);white-space:nowrap}
+
+/* booking request form */
+.req{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:grid;gap:12px}
+.req-h{margin:0;font:400 24px/1.1 var(--serif)}
+.req-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.req label{display:grid;gap:5px;font-size:13.5px;color:var(--ink-2)}
+.req label small{font-size:12.5px}
+.req input{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:#fff;font:400 16px var(--sans);color:var(--ink)}
+.req input:focus{outline:2px solid var(--amber-d);outline-offset:1px}
+.req .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.req .sq{width:100%;margin-top:4px}
+.req .sq:disabled{opacity:.6;cursor:progress}
+.req-msg{margin:0;font-size:14.5px}
+.req-msg:empty{display:none}
+.req-msg.good{color:#24613a;font-weight:700}
+.req-msg.bad{color:#9a3412;font-weight:700}
+.req-msg.demo{color:var(--ink);background:#EFE9E0;padding:10px 12px;border-left:3px solid var(--amber-d)}
+.req-fine{margin:0;font-size:12.5px;color:var(--ink-2)}
+@media (max-width:420px){.req-row{grid-template-columns:1fr}}

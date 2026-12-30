@@ -21,15 +21,34 @@
   /* booking: one state, two views (sentence on desktop, tap rows on phones) */
   const f = $('[data-book]');
   const BASE = { 30: 60, 60: 80, 90: 110, 120: 160 }, CB = { 60: 150, 90: 220 }, V = { 30: 110, 60: 140, 90: 170 }, F30 = { 60: 110, 90: 150 }, F60 = { 60: 140 };
-  const times = f.time;
-  const open = o != null ? o : 600, close = c != null ? c : 1290;
-  for (let m = open; m <= close - 60; m += 30) times.add(new Option(fmt(m), fmt(m)));
-  const next = Math.ceil((now + 60) / 30) * 30;
-  if (next > close - 60) f.day.value = 'tomorrow'; else if (next > open) times.selectedIndex = (next - open) / 30;
-  $$('[data-mirror]').forEach(m => { m.innerHTML = f[m.dataset.mirror].innerHTML; m.value = f[m.dataset.mirror].value; m.addEventListener('change', () => { f[m.dataset.mirror].value = m.value; run(); }); });
+  /* real dates (a calendar needs one), in the spa's time zone */
+  const ymdNY = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
+  const todayYMD = ymdNY(new Date());
+  const DAYS = [];
+  for (let i = 0; i < 14; i++) {
+    const noon = new Date(Date.parse(todayYMD + 'T12:00:00Z') + i * 86400000), ymd = noon.toISOString().slice(0, 10), w = noon.getUTCDay();
+    const label = i === 0 ? 'today' : i === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(noon);
+    if (HOURS[w]) DAYS.push({ ymd, w, label, i });
+  }
+  DAYS.forEach(d => f.day.add(new Option(d.label, d.ymd)));
+  const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const fillTimes = () => {
+    const d = DAYS.find(x => x.ymd === f.day.value) || DAYS[0], [op, cl] = HOURS[d.w], keep = f.time.value;
+    const first = d.i === 0 ? Math.max(op, Math.ceil((now + 60) / 30) * 30) : op;
+    f.time.innerHTML = '';
+    for (let m = first; m <= cl - 60; m += 30) f.time.add(new Option(fmt(m), hm(m)));
+    if ([...f.time.options].some(x => x.value === keep)) f.time.value = keep;
+    const mt = $('[data-mirror="time"]'); if (mt) { mt.innerHTML = f.time.innerHTML; mt.value = f.time.value; }
+  };
+  { const d0 = DAYS[0];
+    if (d0 && d0.i === 0 && Math.ceil((now + 60) / 30) * 30 > HOURS[d0.w][1] - 60 && DAYS[1]) f.day.value = DAYS[1].ymd; }
+  fillTimes();
+  f.day.addEventListener('change', fillTimes);
+  $$('[data-mirror]').forEach(m => { m.innerHTML = f[m.dataset.mirror].innerHTML; m.value = f[m.dataset.mirror].value; m.addEventListener('change', () => { f[m.dataset.mirror].value = m.value; if (m.dataset.mirror === 'day') fillTimes(); run(); }); });
 
   const lines = $('[data-lines]'), total = $('[data-total]'), note = $('[data-note]'), text = $('[data-text]'), dockPrice = $('[data-dock-price]'), dockText = $('[data-dock-text]');
   const opt = (name, v) => f[name].querySelector(`option[value="${v}"]`);
+  let booking = null;
   const run = () => {
     const couple = f.who.value === 'couple';
     ['foot30', 'foot60'].forEach(v => { opt('add', v).disabled = couple; });
@@ -55,7 +74,11 @@
     note.textContent = est ? 'No combo price on the menu for this one, so the two prices are added. Confirm when you call.' : 'Price from the spa menu.';
     note.classList.toggle('est', est);
     const what = `${f.len.selectedOptions[0].text} ${f.style.value} massage${couple ? ' for two' : ''}${add === 'none' ? '' : ' with ' + (couple && add === 'vichy' ? 'the Vichy shower' : addN.toLowerCase())}`;
-    const msg = `Hi! I'd like a ${what}, ${f.day.value} around ${f.time.value}. Is that available? (Menu price $${price}${est ? ', estimated' : ''})`;
+    const dayT = f.day.selectedOptions[0] ? f.day.selectedOptions[0].text : '', timeT = f.time.selectedOptions[0] ? f.time.selectedOptions[0].text : '';
+    const mins = couple && add === 'vichy' ? 60 : L + ({ vichy: 30, foot30: 30, foot60: 60 }[add] || 0);
+    booking = { date: f.day.value, time: f.time.value, minutes: mins, service: what, price: '$' + price + (est ? ' (est.)' : ''), dayT, timeT };
+    const rw = $('[data-req-when]'); if (rw) rw.textContent = `${dayT} at ${timeT}`;
+    const msg = `Hi! I'd like a ${what}, ${dayT} around ${timeT}. Is that available? (Menu price $${price}${est ? ', estimated' : ''})`;
     text.href = dockText.href = `sms:${PHONE}?&body=${encodeURIComponent(msg)}`;
     // sync tap rows
     $$('[data-seg]').forEach(g => $$('button', g).forEach(b => {
@@ -66,6 +89,33 @@
   };
   $$('[data-seg] button').forEach(b => b.addEventListener('click', () => { f[b.parentElement.dataset.seg].value = b.value; run(); }));
   f.addEventListener('change', run); f.addEventListener('submit', e => e.preventDefault()); run();
+
+  /* booking request: same day -> the spa's Google Sheet, later dates -> its Google Calendar (via Apps Script) */
+  const req = $('[data-req]');
+  if (req) {
+    const endpoint = req.dataset.endpoint.trim(), msgEl = $('[data-req-msg]'), btn = $('[data-req-btn]');
+    const say = (t, kind) => { msgEl.textContent = t; msgEl.className = 'req-msg ' + (kind || ''); };
+    req.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = req.name.value.trim(), phone = req.phone.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      if (name.length < 2) { say('Please add your name.', 'bad'); req.name.focus(); return; }
+      if (phone.length !== 10) { say('Please add a 10-digit mobile number.', 'bad'); req.phone.focus(); return; }
+      if (!booking || !booking.time) { say('Please pick a day and time above.', 'bad'); return; }
+      const sameDay = booking.date === todayYMD;
+      if (!endpoint) {
+        say(`Demo only, nothing was sent. When this is switched on, the request goes straight to the spa's ${sameDay ? 'Same-day Google Sheet' : 'Google Calendar'}. To book now, call or text.`, 'demo');
+        return;
+      }
+      btn.disabled = true; say('Sending…');
+      try {
+        const r = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ name, phone, note: req.note.value.trim(), website: req.website.value, date: booking.date, time: booking.time, minutes: booking.minutes, service: booking.service, price: booking.price }) });
+        const res = await r.json();
+        if (res.ok) { say(`Request sent for ${booking.dayT} at ${booking.timeT}. The front desk will text ${req.phone.value.trim()} to confirm.`, 'good'); req.reset(); }
+        else say(res.message || res.error || "That didn't go through. Please call or text the spa.", 'bad');
+      } catch (err) { say("That didn't go through. Please call or text the spa.", 'bad'); }
+      btn.disabled = false;
+    });
+  }
 
   /* phone dock appears after the photo strip */
   const dock = $('[data-dock]'), strip = $('.strip');
