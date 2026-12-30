@@ -145,6 +145,19 @@
   <p class="fine">Services and prices from the business's current website; reviews quoted from Google. Demo redesign by Auto-Mate Labs.</p>
 </footer>
 
+<div class="cb" data-cb>
+  <div class="cb-panel" id="cb-panel" hidden>
+    <div class="cb-top"><p><b>Front desk</b> · sample assistant, no medical advice</p><button type="button" data-cb-close aria-label="Minimize">Minimize</button></div>
+    <div class="cb-log" data-cb-log aria-live="polite"></div>
+  </div>
+  <form class="cb-bar" data-cb-form>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 20c0-6 4-9 10-9 0 6-4 9-10 9zM20 22c0-5-3-7-8-7 0 5 3 7 8 7z" fill="currentColor"/></svg>
+    <label class="sr-only" for="cb-in">Ask the front desk</label>
+    <input id="cb-in" placeholder="Ask about prices, insurance, the head spa…" autocomplete="off" aria-controls="cb-panel">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </form>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>

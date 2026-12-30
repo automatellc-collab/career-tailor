@@ -172,4 +172,48 @@
       else { bz.dataset.paused = '1'; stop(); pause.textContent = 'Resume the breathing'; word.textContent = 'Paused'; }
     });
   }
+
+  /* front-desk composer: logistics only, never medical advice; can drop a service straight into the planner */
+  const cb = $('[data-cb]'), panel = $('#cb-panel'), clog = $('[data-cb-log]'), cin = $('#cb-in');
+  const planThis = x => {
+    st.side = x.cat === 'Medicine' ? 'in' : 'out'; st.cat = x.cat; st.svc = x; st.day = st.time = null;
+    hist = st.side === 'in' ? ['side', 'svc', 'when'] : ['side', 'cat', 'svc', 'when']; render();
+    $('#plan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); minimize();
+  };
+  const cards = xs => { const w = el('div', 'cb-cards'); xs.slice(0, 3).forEach(x => { const c = el('div', 'cb-card', `<b>${esc(x.name)}</b><span>$${x.price.toLocaleString()}${x.note ? ' · ' + esc(x.note) : ''}</span>`); const b = el('button', '', 'Plan this'); b.type = 'button'; b.onclick = () => planThis(x); c.append(b); w.append(c); }); return w; };
+  const find = (...words) => S.filter(x => words.some(w => (x.name + ' ' + x.cat).toLowerCase().includes(w)));
+  const reply = q => {
+    const s = q.toLowerCase();
+    if (/(pain|anxi|depress|sleep|insomnia|digest|bloat|ibs|fertil|ivf|menopaus|migraine|headache|cure|heal|treat|diagnos|symptom|fatigue|covid|blood|thyroid|hormone|medication|drug|condition)/.test(s) && !/price|cost|how much/.test(s))
+      return ["I can't give medical advice here. That's exactly what Dr. Tran looks at in a visit: a first naturopathic visit is 60–90 minutes ($205), and a first acupuncture visit is 45–60 minutes ($140).", find('first visit')];
+    if (/insur|aetna|anthem|blue cross|united|humana|\bva\b|veteran|copay|deductible/.test(s))
+      return ['For acupuncture they accept Aetna, Anthem Blue Cross, UnitedHealthcare, Humana and the VA. Send a photo of your card before your first visit so they can check your coverage and visit limits.', find('acupuncture')];
+    if (/head ?spa|scalp|hair|japanese/.test(s)) return ['The new Japanese head spa: Signature is 75 minutes for $125 (foot soak, gua sha, herbal shampoo, steaming hair restoration and more). Luxury is 100 minutes for $175 and adds a back, leg and foot massage.', find('head spa')];
+    if (/pedi|mani|nail|gel|polish|french|zero/.test(s)) return ['Nails are done in a dark, quiet room in zero-gravity chairs, with organic polish and no formaldehyde or toluene. Pedicures start at $49; the La La Land ($75) adds a head and neck massage.', /pedi/.test(s) ? find('pedicure') : find('mani', 'gel')];
+    if (/facial|acne|skin|wrinkle|peel|micro|melasma/.test(s)) return ['Facials start with a skin assessment. The Signature Holistic Facial is $90; the Medi-Facials for acne, anti-aging or brightening are $115. Peels run $95 to $189.', find('facial')];
+    if (/cupping|cups/.test(s)) return ['Fire cupping on the back is $60 for 30–45 minutes, or $104 / $144 combined with a 30 / 60 minute massage. The marks can last from a couple of days to a few weeks.', find('cupping')];
+    if (/couple|two of us|partner|husband|wife/.test(s)) return ["Couple's massage is $168 for 60 minutes or $248 for 90. Ask for the same room when you book.", find("couple")];
+    if (/package|royal|deal|special|pack/.test(s)) return ['The Royal Spa Package (facial, massage, manicure and pedicure) is $244. Massage packs save $25 for 5 or $50 for 10.', find('package', 'pack')];
+    if (/massage|deep tissue|swedish|hot stone|pregnan|prenatal|sports/.test(s)) return ['Swedish, deep tissue, sports, head and neck, or pregnancy massage: $49 for 30 min, $89 for 60, $129 for 90. Hot stone is $10 more.', find('massage, 60', 'hot stone massage, 60')];
+    if (/hour|open|close|sunday|saturday|today|when/.test(s)) return ['Monday to Saturday, 10 AM to 6 PM. Closed Sunday. For a visit in the next 12 hours, text (678) 636-9568 for the fastest answer.', []];
+    if (/where|address|park|locat|direction|whole foods|merchant/.test(s)) return ["3829 Roswell Rd in Marietta, just west of Merchant's Walk (the Whole Foods shopping center).", []];
+    if (/gift|card|voucher|certificate/.test(s)) return ['Gift vouchers are sold on their website, and they can host small events. Call (678) 636-9568 for details.', []];
+    if (/microblad|brow|body care|wax/.test(s)) return ["They offer microblading and body care, but those prices aren't listed here. Text (678) 636-9568 and they'll send them.", []];
+    if (/price|cost|how much|cheap/.test(s)) return ['Massage from $49, pedicures from $49, facials from $90, head spa from $125. Search "Find a price" below for any service, or ask me about one.', []];
+    if (/book|appoint|schedule|reserv/.test(s)) return ['Use "Plan your visit" for a ready-to-send text, or tell me the service and I\'ll start it for you.', []];
+    return ["I'm not sure about that one. Text (678) 636-9568 and someone at the front desk will answer.", []];
+  };
+  const say = (who, text, extra) => { const m = el('div', 'cb-msg ' + who); m.append(el('p', '', esc(text))); if (extra) m.append(extra); clog.append(m); clog.scrollTop = clog.scrollHeight; };
+  const openP = () => { panel.hidden = false; cb.classList.add('is-open'); };
+  const minimize = () => { panel.hidden = true; cb.classList.remove('is-open'); };
+  $('[data-cb-form]').addEventListener('submit', e => {
+    e.preventDefault(); const q = cin.value.trim(); if (!q) return; cin.value = ''; openP();
+    say('me', q); const t = el('div', 'cb-msg desk typing', '<i></i><i></i><i></i>'); clog.append(t); clog.scrollTop = clog.scrollHeight;
+    setTimeout(() => { t.remove(); const [a, xs] = reply(q); say('desk', a, xs && xs.length ? cards(xs) : null); }, reduce ? 0 : 600);
+  });
+  cin.addEventListener('focus', () => { if (clog.children.length) openP(); });
+  $('[data-cb-close]').addEventListener('click', minimize);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) minimize(); });
+  // tuck the bar away while the planner is on screen so it never covers the form
+  new IntersectionObserver(([e]) => cb.classList.toggle('tucked', e.isIntersecting && panel.hidden), { threshold: .3 }).observe($('#plan'));
 })();
