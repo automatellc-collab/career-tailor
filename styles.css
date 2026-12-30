@@ -234,3 +234,6 @@ h1{font-size:clamp(46px,6.4vw,92px)}
   @keyframes dr-up{from{transform:translateY(40px);opacity:0}}
   .dr-head,.dr-log,.dr-sug{padding-left:56px}
 }
+
+.foot .made{margin-top:10px}
+.foot .made a{color:var(--amber);white-space:nowrap}

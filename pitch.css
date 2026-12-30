@@ -30,3 +30,23 @@
 .call{padding-top:70px}
 @media (max-width:980px){.call{grid-template-columns:1fr}}
 @media (max-width:640px){.turns li{grid-template-columns:1fr;gap:2px}}
+
+/* contact card: Vab Verma, Auto-Mate Labs */
+.contact{width:var(--wrap);margin:0 auto;padding:20px 0 110px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;border-top:1px solid var(--line);padding-top:90px}
+.ct-k{margin:0 0 10px;font-size:14px;font-weight:700;color:#2b4bff}
+.contact h2{margin-bottom:14px}
+.ct-copy p:not(.ct-k){color:var(--ink-2);max-width:30em}
+.bcard{justify-self:start;width:min(460px,100%);color:#eef0f4;font-family:var(--sans);padding:26px;border-radius:20px;background:linear-gradient(160deg,#171a22,#0b0c10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(43,75,255,.55),0 20px 40px -24px rgba(0,0,0,.5)}
+.bc-top{display:flex;align-items:center;gap:16px}
+.bc-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #2b4bff}
+.bc-name{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.bc-role{display:block;font-size:14px;color:#a0a6b2}
+.bc-mark{width:40px;height:40px;margin-left:auto;border-radius:10px}
+.bc-lines{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #22252d;display:grid;gap:8px;font-size:15.5px}
+.bc-lines a{color:#eef0f4;text-decoration:none}.bc-lines a:hover{color:#8ea0ff}
+.bc-acts{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:8px;margin-top:20px}
+.bc-btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:999px;font:700 14.5px var(--sans);color:#eef0f4;text-decoration:none;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px #2c3040;white-space:nowrap}
+.bc-btn:hover{background:rgba(255,255,255,.12)}
+.bc-main{background:linear-gradient(180deg,#4a66ff,#2b4bff);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px -10px rgba(43,75,255,.8)}
+@media (max-width:980px){.contact{grid-template-columns:1fr;gap:30px}}
+@media (max-width:640px){.bcard{padding:22px 18px}.bc-acts{grid-template-columns:1fr 1fr}.bc-acts .bc-main{grid-column:span 2}}
