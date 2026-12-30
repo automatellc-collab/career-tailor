@@ -49,9 +49,9 @@ h1{font-size:clamp(46px,6.4vw,92px)}
 .facts dt{font-size:13px;color:#A8988A;margin-bottom:4px}
 .facts dd{margin:0;font:300 40px/1 var(--serif);color:var(--amber)}
 .facts small{display:block;font:400 14px var(--sans);color:#CDBFAE;margin-top:6px}
-.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:12px;padding:0 max(24px,(100% - 1160px)/2) 60px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 max(24px,(100% - 1160px)/2) 60px}
 .strip figure{margin:0}
-.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.strip img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
 .strip figure:first-child img{object-position:72% 70%}
 .strip figcaption{margin-top:10px;font:italic 300 17px var(--serif);color:#CDBFAE}
 
