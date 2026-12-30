@@ -63,11 +63,11 @@
         <label class="blank"><span class="sr-only">Length</span><select name="len"><option value="30">30-minute</option><option value="60" selected>60-minute</option><option value="90">90-minute</option><option value="120">2-hour</option></select></label>
         <label class="blank"><span class="sr-only">Style</span><select name="style"><option value="Swedish">Swedish</option><option value="deep tissue">deep tissue</option></select></label>
         massage
-        <label class="blank"><span class="sr-only">Who</span><select name="who"><option value="me">for me</option><option value="couple">for two</option></select></label>,
-        <label class="blank"><span class="sr-only">Add-on</span><select name="add"><option value="none">nothing added</option><option value="vichy">+ Vichy shower</option><option value="foot30">+ 30 min feet</option><option value="foot60">+ 60 min feet</option></select></label>,
+        <span class="nw"><label class="blank"><span class="sr-only">Who</span><select name="who"><option value="me">for me</option><option value="couple">for two</option></select></label>,</span>
+        <span class="nw"><label class="blank"><span class="sr-only">Add-on</span><select name="add"><option value="none">nothing added</option><option value="vichy">+ Vichy shower</option><option value="foot30">+ 30 min feet</option><option value="foot60">+ 60 min feet</option></select></label>,</span>
         <label class="blank"><span class="sr-only">Day</span><select name="day" data-days></select></label>
         around
-        <label class="blank"><span class="sr-only">Time</span><select name="time" data-times></select></label>.
+        <span class="nw"><label class="blank"><span class="sr-only">Time</span><select name="time" data-times></select></label>.</span>
       </p>
 
       <div class="taps" aria-label="Choose your visit">
@@ -83,23 +83,23 @@
       <ol class="r-lines" data-lines></ol>
       <p class="r-total"><span>Total</span><b data-total>$80</b></p>
       <p class="r-note" data-note></p>
-      <form class="req" data-req data-endpoint="https://script.google.com/macros/s/AKfycbxCg5xPIc73jQjoPoQig1mV_t8D6A2-C_AMkapOdtbq58daMnwugEE3tNXYpflRjd2PcA/exec" novalidate>
-        <p class="req-h">Request this time</p>
-        <div class="req-row">
-          <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="60"></label>
-          <label><span>Mobile number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(404) 555-0123"></label>
-        </div>
-        <label><span>Anything we should know? <small>(optional)</small></span><input name="note" maxlength="300" placeholder="Pressure, injuries, a therapist you'd like"></label>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="sq sq-ink" type="submit" data-req-btn>Request <span data-req-when>this time</span></button>
-        <p class="req-msg" data-req-msg role="status" aria-live="polite"></p>
-        <p class="req-fine">The front desk texts you to confirm. Your name and number are used only for this booking.</p>
-      </form>
       <div class="r-acts">
         <a class="txt" href="tel:+14049840625">Or call (404) 984-0625</a>
         <a class="txt" data-text href="sms:+14049840625">or text this request</a>
       </div>
     </div>
+    <form class="req" data-req data-endpoint="https://script.google.com/macros/s/AKfycbxCg5xPIc73jQjoPoQig1mV_t8D6A2-C_AMkapOdtbq58daMnwugEE3tNXYpflRjd2PcA/exec" novalidate>
+      <p class="req-h">Request this time</p>
+      <div class="req-row">
+        <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="60"></label>
+        <label><span>Mobile number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(404) 555-0123"></label>
+      </div>
+      <label><span>Anything we should know? <small>(optional)</small></span><input name="note" maxlength="300" placeholder="Pressure, injuries, a therapist you'd like"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="sq sq-ink" type="submit" data-req-btn>Request <span data-req-when>this time</span></button>
+      <p class="req-msg" data-req-msg role="status" aria-live="polite"></p>
+      <p class="req-fine">The front desk texts you to confirm. Your name and number are used only for this booking.</p>
+    </form>
   </section>
 
   <!-- MENU -->

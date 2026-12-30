@@ -110,7 +110,7 @@
       try {
         const r = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ name, phone, note: req.note.value.trim(), website: req.website.value, date: booking.date, time: booking.time, minutes: booking.minutes, service: booking.service, price: booking.price }) });
         const res = await r.json();
-        if (res.ok) { say(`Request sent for ${booking.dayT} at ${booking.timeT}. The front desk will text ${req.phone.value.trim()} to confirm.`, 'good'); req.reset(); }
+        if (res.ok) { say(`Request sent for ${booking.dayT} at ${booking.timeT}. The front desk will text (${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)} to confirm.`, 'good'); req.reset(); }
         else say(res.message || res.error || "That didn't go through. Please call or text the spa.", 'bad');
       } catch (err) { say("That didn't go through. Please call or text the spa.", 'bad'); }
       btn.disabled = false;
