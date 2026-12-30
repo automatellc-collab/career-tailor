@@ -103,7 +103,7 @@
       if (!booking || !booking.time) { say('Please pick a day and time above.', 'bad'); return; }
       const sameDay = booking.date === todayYMD;
       if (!endpoint) {
-        say(`Demo only, nothing was sent. When this is switched on, the request goes straight to the spa's ${sameDay ? 'Same-day Google Sheet' : 'Google Calendar'}. To book now, call or text.`, 'demo');
+        say(`Demo only, nothing was sent. When this is switched on, the request goes straight to ${sameDay ? "today's tab in the spa's appointment sheet" : "the spa's Google Calendar"}. To book now, call or text.`, 'demo');
         return;
       }
       btn.disabled = true; say('Sending…');
