@@ -142,7 +142,6 @@
     <div class="ask-try" data-try>
       <button type="button">Couples massage</button><button type="button">Vichy shower</button><button type="button">Prenatal</button><button type="button">Parking</button><button type="button">Gift cards</button>
     </div>
-    <div class="answer" data-answer aria-live="polite" hidden></div>
   </section>
 
   <!-- REVIEWS -->
@@ -196,7 +195,27 @@
 <div class="dock" data-dock>
   <a class="d-call" href="tel:+14049840625">Call to book <span data-dock-price></span></a>
   <a class="d-text" data-dock-text href="sms:+14049840625">Text</a>
+  <button type="button" class="d-ask" data-drawer-open>Ask</button>
 </div>
+
+<button type="button" class="ask-tab" data-drawer-open aria-controls="drawer">Ask the front desk</button>
+<aside class="drawer" id="drawer" aria-label="Ask the front desk" hidden>
+  <div class="dr-paper">
+    <header class="dr-head">
+      <div><p class="dr-k">Soothing Hands · front desk notes</p><h2>Ask us anything</h2></div>
+      <button type="button" class="dr-x" data-drawer-close aria-label="Close">Close</button>
+    </header>
+    <ol class="dr-log" data-dlog aria-live="polite"></ol>
+    <div class="dr-sug" data-dsug></div>
+    <form class="dr-form" data-dform>
+      <label class="sr-only" for="dr-in">Your question</label>
+      <input id="dr-in" placeholder="Write your question…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+    <p class="dr-fine">Sample assistant. It answers only from the spa's menu and details.</p>
+  </div>
+</aside>
+<div class="scrim" data-scrim hidden></div>
 
 <script src="app.js"></script>
 </body>

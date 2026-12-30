@@ -74,8 +74,7 @@
     new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(strip);
   }
 
-  /* questions */
-  const ask = $('[data-ask]'), box = $('[data-answer]'), input = $('#ask-in');
+  /* front desk notes: a paper drawer chat (shared answers with the Questions section) */
   const callA = ['Call (404) 984-0625', `tel:${PHONE}`], priceA = ['Price my visit', '#book'];
   const A = q => {
     const s = q.toLowerCase();
@@ -93,17 +92,39 @@
     if (/book|appoint|schedule|reserv/.test(s)) return ['Bookings are by phone. Price your visit first if you like, then call.', [priceA, callA]];
     return ["That one's best for the front desk. Give them a call and they'll help.", [callA]];
   };
-  const show = q => {
-    if (!q.trim()) return;
-    const [a, acts] = A(q); box.innerHTML = '';
-    const h = document.createElement('p'); h.className = 'q'; h.textContent = q;
-    const b = document.createElement('p'); b.className = 'a'; b.textContent = a;
-    const g = document.createElement('div'); g.className = 'go';
-    acts.forEach(([l, href]) => { const x = document.createElement('a'); x.className = 'txt'; x.href = href; x.textContent = l; if (href.startsWith('http')) { x.target = '_blank'; x.rel = 'noopener'; } g.append(x); });
-    box.append(h, b, g); box.hidden = false;
+  const drawer = $('#drawer'), scrim = $('[data-scrim]'), dlog = $('[data-dlog]'), dsug = $('[data-dsug]'), din = $('#dr-in');
+  let lastFocus;
+  const jot = (who, text, acts) => {
+    const li = document.createElement('li'); li.className = who;
+    const p = document.createElement('p'); p.textContent = text; li.append(p);
+    if (acts && acts.length) { const g = document.createElement('div'); g.className = 'dr-go';
+      acts.forEach(([l, href]) => { const x = document.createElement('a'); x.href = href; x.textContent = l; if (href.startsWith('#')) x.addEventListener('click', () => openD(false)); if (href.startsWith('http')) { x.target = '_blank'; x.rel = 'noopener'; } g.append(x); });
+      li.append(g); }
+    dlog.append(li); dlog.scrollTop = dlog.scrollHeight;
   };
-  ask.addEventListener('submit', e => { e.preventDefault(); show(input.value); });
-  $$('[data-try] button').forEach(bt => bt.addEventListener('click', () => { input.value = bt.textContent; show(bt.textContent); }));
+  const askD = q => {
+    if (!q.trim()) return;
+    jot('me', q);
+    const w = document.createElement('li'); w.className = 'desk writing'; w.innerHTML = '<p>Writing…</p>'; dlog.append(w); dlog.scrollTop = dlog.scrollHeight;
+    setTimeout(() => { w.remove(); const [a, acts] = A(q); jot('desk', a, acts); }, reduce ? 0 : 700);
+  };
+  const SUG = ['How much is an hour?', 'Is the Vichy shower private?', 'Couples massage', 'Prenatal?', 'Parking', 'Gift cards'];
+  SUG.forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => askD(s); dsug.append(b); });
+  const openD = o => {
+    drawer.hidden = !o; scrim.hidden = !o; document.body.classList.toggle('drawer-open', o);
+    $$('[data-drawer-open]').forEach(b => b.setAttribute('aria-expanded', o));
+    if (o) { lastFocus = document.activeElement; if (!dlog.children.length) jot('desk', "Hi! This is the front desk. Ask about prices, the Vichy shower, couples, parking or hours, and I'll answer from our menu."); setTimeout(() => din.focus({ preventScroll: true }), 60); }
+    else if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  $$('[data-drawer-open]').forEach(b => b.addEventListener('click', () => openD(true)));
+  $('[data-drawer-close]').addEventListener('click', () => openD(false));
+  scrim.addEventListener('click', () => openD(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) openD(false); });
+  $('[data-dform]').addEventListener('submit', e => { e.preventDefault(); askD(din.value); din.value = ''; });
+  // the Questions section now hands off to the drawer
+  const ask = $('[data-ask]'), input = $('#ask-in');
+  ask.addEventListener('submit', e => { e.preventDefault(); const q = input.value; input.value = ''; openD(true); askD(q); });
+  $$('[data-try] button').forEach(bt => bt.addEventListener('click', () => { openD(true); askD(bt.textContent); }));
 
   /* review rail arrows */
   const rail = $('[data-rail]');
