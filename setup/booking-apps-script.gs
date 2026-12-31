@@ -12,6 +12,8 @@
  * Setup (once, about 10 minutes), in the Google account that owns the appointment sheet:
  *   1. Open the appointment sheet. Extensions > Apps Script. Paste this whole file and Save.
  *   2. Check SETTINGS below (alert email, calendar, opening hours, therapist names, template tab names).
+ * Days off: type OFF in a therapist's App column. In the 10:00 row = off all day; in a later row = leaving
+ * at that time. Works in today's tab and in any future day's tab that has already been made.
  *   3. Choose "setup" in the toolbar and press Run. Allow the permissions (Advanced > Go to... if Google
  *      warns that the app is unverified: it is your own script).
  *   4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Deploy.
@@ -132,7 +134,7 @@ function rateOk_(phone) {
 }
 function therName_(t) { return t ? SETTINGS.THERAPISTS[t - 1] : 'Any therapist'; }
 function fullMsg_(r) {
-  return r.therapist ? therName_(r.therapist) + ' is booked then. Please pick another time, or any therapist.'
+  return r.therapist ? therName_(r.therapist) + ' isn\'t available then. Please pick another time, or any therapist.'
     : 'That time looks fully booked. Please pick another time or call.';
 }
 
@@ -140,26 +142,30 @@ function fullMsg_(r) {
 /** What is booked on a day: today's tab (if it exists) and calendar events. */
 function dayState_(ymd) {
   const today = ymd === ymd_(new Date());
-  const sh = today ? dayTab_(ymd, false) : null;
-  const g = sh ? grid_(sh) : null;
+  const sh = dayTab_(ymd, false), tabGrid = sh ? grid_(sh) : null;
+  const g = today ? tabGrid : null;                   // today: bookings come from the tab
+  const off = tabGrid ? tabGrid.off : {};              // any day with a tab already made: days off come from it
   const evs = cal_().getEvents(at_(ymd, 0), at_(ymd, 24 * 60 - 1))
     .filter(ev => !/cancel/i.test(ev.getTitle()) && !ev.isAllDayEvent())
     // with a tab, only website requests not yet copied into it count (staff keep today in the sheet)
     .filter(ev => !g || (ev.getTag('sh-website') && !ev.getTag('sh-placed')))
     .map(ev => ({ s: ev.getStartTime().getTime(), e: ev.getEndTime().getTime(),
                   t: Number(ev.getTag('sh-ther') || 0), p: Number(ev.getTag('sh-people') || 1) }));
-  return { ymd, g, evs };
+  return { ymd, g, evs, off };
 }
 /** Therapist numbers (1..n) whose App column is empty for the whole session; null if the time rows aren't found. */
 function freeCols_(g, startMin, minutes) {
   if (g.rows[startMin] == null) return null;
   const rows = [];
   for (let m = startMin; m < startMin + minutes; m += 30) if (g.rows[m] != null) rows.push(g.rows[m]);
-  return freeOn_(g, rows);
+  return freeOn_(g, rows, startMin, minutes);
 }
-function freeOn_(g, rows) {
-  return g.appCols.map((c, i) => i + 1).filter(k => rows.every(row => String(g.v[row][g.appCols[k - 1]]).trim() === ''));
+function freeOn_(g, rows, startMin, minutes) {
+  return g.appCols.map((c, i) => i + 1).filter(k => !offFor_(g.off, k, startMin, minutes) &&
+    rows.every(row => String(g.v[row][g.appCols[k - 1]]).trim() === ''));
 }
+/** "OFF" typed in a therapist's App column = not working from that time to closing (first row = all day). */
+function offFor_(off, k, startMin, minutes) { return off[k] != null && startMin + minutes > off[k]; }
 function fits_(st, startMin, minutes, ther, people) {
   const s = at_(st.ymd, startMin).getTime(), e = s + minutes * 60000;
   const spec = {}; let generic = 0, total = 0;
@@ -171,8 +177,10 @@ function fits_(st, startMin, minutes, ther, people) {
     if (ther && !avail.includes(ther)) return false;
     return avail.length - generic >= people;
   }
-  if (ther && spec[ther]) return false;
-  return total + people <= SETTINGS.THERAPISTS.length;
+  if (ther && (spec[ther] || offFor_(st.off, ther, startMin, minutes))) return false;
+  let working = SETTINGS.THERAPISTS.length;
+  for (let k = 1; k <= SETTINGS.THERAPISTS.length; k++) if (offFor_(st.off, k, startMin, minutes)) working--;
+  return total + people <= working;
 }
 
 /* ================= today's day tab ================= */
@@ -209,7 +217,11 @@ function grid_(sh) {
     if (rows[min] == null) rows[min] = r;
     break;
   }
-  return { v, appCols, rows };
+  const off = {};
+  Object.keys(rows).map(Number).sort((a, b) => a - b).forEach(min => appCols.forEach((col, i) => {
+    if (off[i + 1] == null && /^\s*off\b/i.test(String(v[rows[min]][col]))) off[i + 1] = min;
+  }));
+  return { v, appCols, rows, off };
 }
 function placeInDayTab_(r, evId) {
   const sh = dayTab_(r.date, true); if (!sh) return null;
@@ -217,7 +229,7 @@ function placeInDayTab_(r, evId) {
   const startRow = g.rows[r.startMin]; if (startRow == null) return null;
   const span = [];
   for (let m = r.startMin; m < r.startMin + r.minutes; m += 30) { const row = g.rows[m]; if (row != null) span.push(row); }
-  const free = freeOn_(g, span);
+  const free = freeOn_(g, span, r.startMin, r.minutes);
   const chosen = r.therapist ? (free.includes(r.therapist) ? [r.therapist] : []) : free.slice(0, r.people || 1);
   if (chosen.length < (r.people || 1)) return 'full';
   const when = Utilities.formatDate(r.start, SETTINGS.TIME_ZONE, 'h:mm a'), cells = [];
