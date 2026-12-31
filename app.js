@@ -180,14 +180,10 @@
   const rail = $('[data-rail]');
   $$('[data-rv]').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.rv * (rail.querySelector('li').offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' })));
 
-  /* candlelight hallway */
-  const candle = $('[data-candle]');
-  let touched = false, t0 = performance.now(), raf;
-  const set = (x, y) => { candle.style.setProperty('--x', x + 'px'); candle.style.setProperty('--y', y + 'px'); };
-  const move = e => { const r = candle.getBoundingClientRect(), q = e.touches ? e.touches[0] : e; touched = true; set(q.clientX - r.left, q.clientY - r.top); };
-  candle.addEventListener('pointermove', move); candle.addEventListener('touchmove', move, { passive: true }); candle.addEventListener('touchstart', move, { passive: true });
-  if (!reduce) {
-    const drift = t => { if (!touched) { const r = candle.getBoundingClientRect(), s = (t - t0) / 1000; set(r.width * (.55 + .28 * Math.sin(s * .45)), r.height * (.4 + .12 * Math.sin(s * .8))); } raf = requestAnimationFrame(drift); };
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) raf = requestAnimationFrame(drift); else cancelAnimationFrame(raf); })).observe(candle);
+  /* visit photo settles in once */
+  const ph = $('.visit-ph');
+  if (ph) {
+    if (reduce || !('IntersectionObserver' in window)) ph.classList.add('on');
+    else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ph.classList.add('on'); io.disconnect(); } }), { threshold: .25 }); io.observe(ph); }
   }
 })();
