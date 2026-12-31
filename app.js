@@ -75,9 +75,9 @@
   DAYS.forEach(d => f.day.add(new Option(d.label, d.ymd)));
   const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   const slot = m => Math.max(30, Math.ceil(m / 30) * 30);   // the appointment sheet works in half hours
-  let dur = 60, open = null;   // open = start times the spa's sheet/calendar still has room for (null = not known)
+  let dur = 60, open = null, pendingT = null;   // open = start times the spa's sheet/calendar still has room for (null = not known)
   const fillTimes = () => {
-    const d = DAYS.find(x => x.ymd === f.day.value) || DAYS[0], [op, cl] = HOURS[d.w], keep = f.time.value;
+    const d = DAYS.find(x => x.ymd === f.day.value) || DAYS[0], [op, cl] = HOURS[d.w], keep = pendingT || f.time.value;
     const first = d.i === 0 ? Math.max(op, Math.ceil((now + 60) / 30) * 30) : op;
     f.time.innerHTML = '';
     for (let m = first; m <= cl - slot(dur); m += 30) if (!open || open.includes(hm(m))) f.time.add(new Option(fmt(m), hm(m)));
@@ -109,7 +109,7 @@
     const hit = seen.get(key);
     if (hit && Date.now() - hit.at < 60000) { showTimes(hit.times, label); return; }
     open = null; fillTimes();
-    if (!EP) { sayAvail(''); return; }
+    if (!EP) { pendingT = null; sayAvail(''); return; }
     sayAvail('Checking open times…', 'wait'); clearTimeout(timer);
     timer = setTimeout(async () => {
       try {
@@ -118,11 +118,11 @@
         if (!res.ok || !Array.isArray(res.times)) throw new Error('no times');
         seen.set(key, { times: res.times, at: Date.now() });
         if (want === key) showTimes(res.times, label);
-      } catch (e) { if (want === key) { open = null; fillTimes(); run(); sayAvail('Times shown are opening hours. The front desk confirms.'); } }
+      } catch (e) { if (want === key) { open = null; fillTimes(); pendingT = null; run(); sayAvail('Times shown are opening hours. The front desk confirms.'); } }
     }, 250);
   };
   const showTimes = (times, label) => {
-    open = times; fillTimes(); run();
+    open = times; fillTimes(); pendingT = null; run();
     const dayT = f.day.selectedOptions[0] ? f.day.selectedOptions[0].text : '';
     sayAvail(times.length ? `Showing open times${label ? ' with ' + label : ''}.`
       : `No open times ${dayT}${label ? ' with ' + label : ''}. Try another day${label ? ' or any therapist' : ''}, or call.`, times.length ? 'ok' : 'none');
@@ -210,10 +210,41 @@
     new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(strip);
   }
 
+  /* fill the booking form from elsewhere on the page (chat, seasonal offer) */
+  const preset = ({ svc, add, day, time } = {}) => {
+    if (svc) f.svc.value = svc; run();
+    if (add && !f.add.closest('[data-if]').hidden) f.add.value = add;
+    if (day) f.day.value = day;
+    pendingT = time || null;
+    $$('[data-mirror]').forEach(m => { if (m.dataset.mirror !== 'time') m.value = f[m.dataset.mirror].value; });
+    fillTimes(); run();
+  };
+  $$('[data-preset]').forEach(a => a.addEventListener('click', () => { const [svc, add] = a.dataset.preset.split(':'); preset({ svc, add }); }));
+  /* the next start time that still has a free therapist for 60 minutes, today or the next 3 days */
+  const nextOpen = async () => {
+    if (!EP) return null;
+    for (const d of DAYS.slice(0, 4)) {
+      const res = await (await fetch(`${EP}?action=times&date=${d.ymd}&minutes=60&therapist=0&people=1`)).json();
+      if (!res.ok || !Array.isArray(res.times)) return null;
+      const t = res.times.map(x => { const [h, m] = x.split(':').map(Number); return h * 60 + m; }).find(m => d.i !== 0 || m >= now + 60);
+      if (t != null) return { d, t };
+    }
+    return 'none';
+  };
+
   /* front desk notes: a paper drawer chat (shared answers with the Questions section) */
-  const callA = ['Call (404) 984-0625', `tel:${PHONE}`], priceA = ['Price my visit', '#book'];
+  const callA = ['Call (404) 984-0625', `tel:${PHONE}`], priceA = ['Price my visit', '#book'], bookA = ['Book online', '#book'];
   const A = q => {
     const s = q.toLowerCase();
+    if (/book|appoint|schedule|reserv|availab|opening|soonest|earliest|next (time|slot|open)|slot/.test(s)) return nextOpen().then(n => {
+      if (n && n !== 'none') {
+        const dayT = [...f.day.options].find(o => o.value === n.d.ymd).text;
+        return [`The next opening for a 60-minute massage is ${dayT} at ${fmt(n.t)}. You can book it online: pick your service and therapist, send your name and number, and the front desk texts you to confirm.`,
+          [['Book ' + dayT + ' at ' + fmt(n.t), '#book', () => preset({ day: n.d.ymd, time: hm(n.t) })], callA]];
+      }
+      if (n === 'none') return ['No 60-minute openings in the next few days online. Call and the front desk will find you a time.', [callA]];
+      return ['You can book online: pick your service, therapist, day and time, then send your name and number. The front desk texts you to confirm. Or call.', [bookA, callA]];
+    }).catch(() => ['You can book online: pick your service, therapist, day and time, then send your name and number. The front desk texts you to confirm. Or call.', [bookA, callA]]);
     if (/vichy|shower|scrub|wet|private/.test(s)) return ['Yes, the Vichy shower is in its own private wet room. Eight warm shower heads rain over you on a cushioned table, with an exfoliating body scrub. $60 as an add-on, or $110, $140 or $170 with a 30, 60 or 90-minute massage.', [priceA]];
     if (/couple|two of us|partner|husband|wife|date/.test(s)) return ["Couple's massage is $150 for 60 minutes or $220 for 90. There's also a couple's shower combo: a 30-minute massage plus the Vichy shower for two, $220.", [priceA, callA]];
     if (/prenatal|pregnan/.test(s)) return ['Yes. A 60-minute prenatal massage is $80.', [callA]];
@@ -223,9 +254,8 @@
     if (/cbd|thc/.test(s)) return ['CBD can be added to any full body massage: $20 for 1–2 areas, $40 for up to 4. The products contain no THC.', []];
     if (/gift|card|certificate|present/.test(s)) return ['Gift cards are sold online and can be sent straight to someone.', [['Buy a gift card', 'https://squareup.com/gift/ML74R4MRYKR1G/order']]];
     if (/park|where|address|locat|direction|find/.test(s)) return ["3101 Roswell Road, Suite 108, in the Olde Mill Shopping Center in Marietta. There's plenty of parking right outside.", [['Directions', 'https://www.google.com/maps/dir/?api=1&destination=3101+Roswell+Road+Suite+108+Marietta+GA+30062']]];
-    if (/hour|open|close|today|same.?day|walk/.test(s)) return [`${st.textContent}. Call for the next opening.`, [callA]];
+    if (/hour|open|close|today|same.?day|walk/.test(s)) return [`${st.textContent}. Book online and you'll only see times that are still open, or call.`, [bookA, callA]];
     if (/price|cost|how much|cheap|\$/.test(s)) return ['Full body massage, Swedish or deep tissue: $60 for 30 minutes, $80 for 60, $110 for 90, $160 for 2 hours. Hot stones and coconut oil are always free.', [priceA, ['Full menu', '#menu']]];
-    if (/book|appoint|schedule|reserv/.test(s)) return ['Bookings are by phone. Price your visit first if you like, then call.', [priceA, callA]];
     return ["That one's best for the front desk. Give them a call and they'll help.", [callA]];
   };
   const drawer = $('#drawer'), scrim = $('[data-scrim]'), dlog = $('[data-dlog]'), dsug = $('[data-dsug]'), din = $('#dr-in');
@@ -234,7 +264,7 @@
     const li = document.createElement('li'); li.className = who;
     const p = document.createElement('p'); p.textContent = text; li.append(p);
     if (acts && acts.length) { const g = document.createElement('div'); g.className = 'dr-go';
-      acts.forEach(([l, href]) => { const x = document.createElement('a'); x.href = href; x.textContent = l; if (href.startsWith('#')) x.addEventListener('click', () => openD(false)); if (href.startsWith('http')) { x.target = '_blank'; x.rel = 'noopener'; } g.append(x); });
+      acts.forEach(([l, href, fn]) => { const x = document.createElement('a'); x.href = href; x.textContent = l; if (fn) x.addEventListener('click', fn); if (href.startsWith('#')) x.addEventListener('click', () => openD(false)); if (href.startsWith('http')) { x.target = '_blank'; x.rel = 'noopener'; } g.append(x); });
       li.append(g); }
     dlog.append(li); dlog.scrollTop = dlog.scrollHeight;
   };
@@ -242,9 +272,9 @@
     if (!q.trim()) return;
     jot('me', q);
     const w = document.createElement('li'); w.className = 'desk writing'; w.innerHTML = '<p>Writing…</p>'; dlog.append(w); dlog.scrollTop = dlog.scrollHeight;
-    setTimeout(() => { w.remove(); const [a, acts] = A(q); jot('desk', a, acts); }, reduce ? 0 : 700);
+    Promise.all([Promise.resolve(A(q)), new Promise(r => setTimeout(r, reduce ? 0 : 700))]).then(([[a, acts]]) => { w.remove(); jot('desk', a, acts); });
   };
-  const SUG = ['How much is an hour?', 'Is the Vichy shower private?', 'Couples massage', 'Prenatal?', 'Parking', 'Gift cards'];
+  const SUG = ['Next opening?', 'How much is an hour?', 'Is the Vichy shower private?', 'Couples massage', 'Prenatal?', 'Parking', 'Gift cards'];
   SUG.forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => askD(s); dsug.append(b); });
   const openD = o => {
     drawer.hidden = !o; scrim.hidden = !o; document.body.classList.toggle('drawer-open', o);
