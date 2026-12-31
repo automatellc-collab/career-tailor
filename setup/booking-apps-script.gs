@@ -1,21 +1,23 @@
 /**
  * Soothing Hands: website booking requests.
- *   Same-day request  -> today's day tab of the appointment sheet (e.g. "12 30 Wed"), in the first free App
- *                        column at that time, highlighted orange with the details in a note.
- *   Later date        -> a yellow "REQUEST" event on Google Calendar. Every hour during the day, that day's
- *                        calendar requests are copied into the day tab once it exists.
+ *   Same-day request  -> today's day tab of the appointment sheet (e.g. "12 30 Wed"), in the chosen therapist's
+ *                        App column (or the first free one), highlighted orange with the details in a note.
+ *   Later date        -> a yellow "REQUEST" event on Google Calendar. Every hour, today's calendar requests are
+ *                        copied into today's tab once it exists.
+ *   Open times        -> the website asks which start times still fit (doGet ?action=times) and only offers those.
  *   Every request is logged in a "Website requests" tab and emailed.
  * Only the App column is written. Price, Employee Share, Tip and Cash columns are never touched, so totals
  * only change when the front desk confirms the booking and fills in the price as usual.
  *
  * Setup (once, about 10 minutes), in the Google account that owns the appointment sheet:
  *   1. Open the appointment sheet. Extensions > Apps Script. Paste this whole file and Save.
- *   2. Check SETTINGS below (alert email, calendar, opening hours, template tab names).
+ *   2. Check SETTINGS below (alert email, calendar, opening hours, therapist names, template tab names).
  *   3. Choose "setup" in the toolbar and press Run. Allow the permissions (Advanced > Go to... if Google
  *      warns that the app is unverified: it is your own script).
  *   4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Deploy.
  *   5. Send the Web app URL (ends in /exec) to Auto-Mate Labs; it goes into the website.
- * After editing settings later: Save, then Deploy > Manage deployments > Edit > Version: New version > Deploy.
+ * After editing later: Save, then Deploy > Manage deployments > pencil (Edit) > Version: New version > Deploy.
+ * The URL stays the same.
  */
 
 const SETTINGS = {
@@ -24,7 +26,9 @@ const SETTINGS = {
   TIME_ZONE: 'America/New_York',
   OPEN_MIN: 10 * 60,             // 10:00 AM
   CLOSE_MIN: 21 * 60 + 30,       // 9:30 PM (a session must end by closing)
-  MAX_AT_ONCE: 4,                // future dates: how many sessions may overlap on the calendar
+  // One name per App column in the day tabs, left to right. The website shows these numbers as
+  // "Therapist 1..4"; rename here and on the website when the real names are known.
+  THERAPISTS: ['Therapist 1', 'Therapist 2', 'Therapist 3', 'Therapist 4'],
   DAYS_AHEAD: 30,
   // Day tabs are named like "12 30 Wed". If today's tab doesn't exist yet:
   AUTO_CREATE_DAY_TAB: false,    // true = copy the right template and name it; false = wait for the front desk
@@ -35,7 +39,7 @@ const SETTINGS = {
 };
 
 const LOG_TAB = 'Website requests';
-const LOG_HEAD = ['Received', 'Date', 'Time', 'Ends', 'Name', 'Phone', 'Service', 'Minutes', 'Price', 'Note', 'Placed in', 'Calendar event'];
+const LOG_HEAD = ['Received', 'Date', 'Time', 'Ends', 'Name', 'Phone', 'Service', 'Minutes', 'Price', 'Note', 'Placed in', 'Calendar event', 'Therapist'];
 
 /* ================= web endpoint ================= */
 function doPost(e) {
@@ -48,16 +52,18 @@ function doPost(e) {
 
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
     try {
+      const st = dayState_(r.date);
+      if (!fits_(st, r.startMin, r.minutes, r.therapist, r.people)) return out_({ ok: false, error: 'full', message: fullMsg_(r) });
       let where, placed = null, evId = '';
-      if (r.isToday) {
+      if (r.isToday && st.g) {
         placed = placeInDayTab_(r);
-        if (placed === 'full') return out_({ ok: false, error: 'full', message: 'That time looks fully booked. Please pick another time or call.' });
+        if (placed === 'full') return out_({ ok: false, error: 'full', message: fullMsg_(r) });
         where = 'sheet';
       } else {
-        if (calendarBusy_(r) >= SETTINGS.MAX_AT_ONCE) return out_({ ok: false, error: 'full', message: 'That time looks fully booked. Please pick another time or call.' });
-        evId = addToCalendar_(r); where = 'calendar';
+        evId = addToCalendar_(r); where = 'calendar';     // a same-day request with no tab yet waits here for the hourly copy
       }
-      log_(r, placed ? placed.tab + ' ' + placed.cell : (r.isToday ? 'NOT PLACED: no tab for today' : 'Calendar'), evId);
+      log_(r, placed ? placed.tab + ' ' + placed.cell : (r.isToday ? 'Calendar (today\'s tab not found yet)' : 'Calendar'), evId);
+      CacheService.getScriptCache().remove('t' + r.date);
       alert_(r, where, placed);
       return out_({ ok: true, where: where });
     } finally { lock.releaseLock(); }
@@ -66,7 +72,33 @@ function doPost(e) {
     return out_({ ok: false, error: 'Something went wrong. Please call the spa.' });
   }
 }
-function doGet() { return out_({ ok: true, service: 'Soothing Hands booking requests' }); }
+
+/** GET ?action=times&date=YYYY-MM-DD&minutes=60&therapist=0&people=1 -> start times that are still open.
+ *  Returns times only: no names, phone numbers or bookings. */
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.action !== 'times') return out_({ ok: true, service: 'Soothing Hands booking requests' });
+  try {
+    const date = String(p.date || ''), minutes = Number(p.minutes), therapist = Number(p.therapist || 0), people = Number(p.people) === 2 ? 2 : 1;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || ![30, 60, 90, 120, 150, 180].includes(minutes) ||
+        !(therapist >= 0 && therapist <= SETTINGS.THERAPISTS.length)) return out_({ ok: false, error: 'bad request' });
+    const today = ymd_(new Date());
+    if (date < today || (at_(date, 0).getTime() - Date.now()) / 86400000 > SETTINGS.DAYS_AHEAD) return out_({ ok: true, date, times: [] });
+    const c = CacheService.getScriptCache(), key = 't' + date, sub = [minutes, therapist, people].join('_');
+    const hit = JSON.parse(c.get(key) || '{}');
+    if (hit[sub]) return out_({ ok: true, date, times: hit[sub], cached: true });
+    const st = dayState_(date), times = [];
+    for (let m = SETTINGS.OPEN_MIN; m + minutes <= SETTINGS.CLOSE_MIN; m += 30) {
+      if (at_(date, m).getTime() < Date.now() + 15 * 60000) continue;
+      if (fits_(st, m, minutes, therapist, people)) times.push(hm_(m));
+    }
+    hit[sub] = times; c.put(key, JSON.stringify(hit), 60);
+    return out_({ ok: true, date, times });
+  } catch (err) {
+    console.error(err);
+    return out_({ ok: false, error: 'unavailable' });
+  }
+}
 
 /* ================= checks ================= */
 function validate_(d) {
@@ -77,6 +109,10 @@ function validate_(d) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') || !/^\d{1,2}:\d{2}$/.test(d.time || '')) return { error: 'Please pick a day and time.' };
   const minutes = Number(d.minutes);
   if (![30, 60, 90, 120, 150, 180].includes(minutes)) return { error: 'Please pick a session length.' };
+  const people = Number(d.people) === 2 ? 2 : 1;
+  let therapist = Number(d.therapist || 0);
+  if (!(therapist >= 0 && therapist <= SETTINGS.THERAPISTS.length) || therapist % 1) return { error: 'Please pick a therapist.' };
+  if (people === 2) therapist = 0;
   const [hh, mm] = d.time.split(':').map(Number), startMin = hh * 60 + mm;
   if (startMin % 30) return { error: 'Please pick a time on the half hour.' };
   if (startMin < SETTINGS.OPEN_MIN || startMin + minutes > SETTINGS.CLOSE_MIN) return { error: 'That time is outside opening hours.' };
@@ -85,14 +121,58 @@ function validate_(d) {
   if (d.date < today) return { error: 'That day has passed.' };
   if (start.getTime() < Date.now() + 15 * 60000) return { error: 'That time has passed or is too soon. Please call the spa.' };
   if ((start.getTime() - Date.now()) / 86400000 > SETTINGS.DAYS_AHEAD) return { error: 'Please pick a date within ' + SETTINGS.DAYS_AHEAD + ' days.' };
-  return { name, phone, start, end, startMin, minutes, date: d.date, isToday: d.date === today,
-    service: String(d.service || '').slice(0, 140), price: String(d.price || '').slice(0, 20), note: String(d.note || '').slice(0, 300) };
+  return { name, phone, start, end, startMin, minutes, people, therapist, date: d.date, isToday: d.date === today,
+    service: String(d.service || '').slice(0, 160), price: String(d.price || '').slice(0, 20), note: String(d.note || '').slice(0, 300) };
 }
 function rateOk_(phone) {
   const c = CacheService.getScriptCache();
   const k = 'p' + phone, n = Number(c.get(k) || 0); if (n >= 3) return false; c.put(k, String(n + 1), 3600);
   const g = Number(c.get('all') || 0); if (g >= 40) return false; c.put('all', String(g + 1), 3600);
   return true;
+}
+function therName_(t) { return t ? SETTINGS.THERAPISTS[t - 1] : 'Any therapist'; }
+function fullMsg_(r) {
+  return r.therapist ? therName_(r.therapist) + ' is booked then. Please pick another time, or any therapist.'
+    : 'That time looks fully booked. Please pick another time or call.';
+}
+
+/* ================= availability ================= */
+/** What is booked on a day: today's tab (if it exists) and calendar events. */
+function dayState_(ymd) {
+  const today = ymd === ymd_(new Date());
+  const sh = today ? dayTab_(ymd, false) : null;
+  const g = sh ? grid_(sh) : null;
+  const evs = cal_().getEvents(at_(ymd, 0), at_(ymd, 24 * 60 - 1))
+    .filter(ev => !/cancel/i.test(ev.getTitle()) && !ev.isAllDayEvent())
+    // with a tab, only website requests not yet copied into it count (staff keep today in the sheet)
+    .filter(ev => !g || (ev.getTag('sh-website') && !ev.getTag('sh-placed')))
+    .map(ev => ({ s: ev.getStartTime().getTime(), e: ev.getEndTime().getTime(),
+                  t: Number(ev.getTag('sh-ther') || 0), p: Number(ev.getTag('sh-people') || 1) }));
+  return { ymd, g, evs };
+}
+/** Therapist numbers (1..n) whose App column is empty for the whole session; null if the time rows aren't found. */
+function freeCols_(g, startMin, minutes) {
+  if (g.rows[startMin] == null) return null;
+  const rows = [];
+  for (let m = startMin; m < startMin + minutes; m += 30) if (g.rows[m] != null) rows.push(g.rows[m]);
+  return freeOn_(g, rows);
+}
+function freeOn_(g, rows) {
+  return g.appCols.map((c, i) => i + 1).filter(k => rows.every(row => String(g.v[row][g.appCols[k - 1]]).trim() === ''));
+}
+function fits_(st, startMin, minutes, ther, people) {
+  const s = at_(st.ymd, startMin).getTime(), e = s + minutes * 60000;
+  const spec = {}; let generic = 0, total = 0;
+  st.evs.filter(x => x.s < e && x.e > s).forEach(x => { total += x.p; if (x.t) spec[x.t] = (spec[x.t] || 0) + 1; else generic += x.p; });
+  if (st.g) {
+    const free = freeCols_(st.g, startMin, minutes);
+    if (!free) return false;
+    const avail = free.filter(t => !spec[t]);
+    if (ther && !avail.includes(ther)) return false;
+    return avail.length - generic >= people;
+  }
+  if (ther && spec[ther]) return false;
+  return total + people <= SETTINGS.THERAPISTS.length;
 }
 
 /* ================= today's day tab ================= */
@@ -137,30 +217,37 @@ function placeInDayTab_(r, evId) {
   const startRow = g.rows[r.startMin]; if (startRow == null) return null;
   const span = [];
   for (let m = r.startMin; m < r.startMin + r.minutes; m += 30) { const row = g.rows[m]; if (row != null) span.push(row); }
-  const col = g.appCols.find(c => span.every(row => String(g.v[row][c]).trim() === ''));
-  if (col == null) return 'full';
-  const when = Utilities.formatDate(r.start, SETTINGS.TIME_ZONE, 'h:mm a');
-  const first = sh.getRange(startRow + 1, col + 1);
-  first.setValue('WEB REQUEST ' + r.name + ' ' + fmtPhone_(r.phone));
-  first.setBackground(SETTINGS.REQUEST_COLOR);
-  first.setNote(['Website request, NOT confirmed. Text the client to confirm.', 'When: ' + when + ' (' + r.minutes + ' min)',
-    'Name: ' + r.name, 'Phone: ' + fmtPhone_(r.phone), 'Service: ' + r.service, 'Menu price: ' + r.price,
-    r.note ? 'Note: ' + r.note : '', evId ? 'Calendar event: ' + evId : ''].filter(Boolean).join('\n'));
-  if (SETTINGS.MARK_FOLLOWING_SLOTS) span.slice(1).forEach(row => {
-    const c = sh.getRange(row + 1, col + 1); c.setValue('↳ ' + r.name); c.setBackground(SETTINGS.REQUEST_COLOR);
+  const free = freeOn_(g, span);
+  const chosen = r.therapist ? (free.includes(r.therapist) ? [r.therapist] : []) : free.slice(0, r.people || 1);
+  if (chosen.length < (r.people || 1)) return 'full';
+  const when = Utilities.formatDate(r.start, SETTINGS.TIME_ZONE, 'h:mm a'), cells = [];
+  chosen.forEach((k, i) => {
+    const col = g.appCols[k - 1];
+    const first = sh.getRange(startRow + 1, col + 1);
+    first.setValue('WEB REQUEST ' + r.name + ' ' + fmtPhone_(r.phone) + (r.people === 2 ? ' (couple, ' + (i + 1) + ' of 2)' : ''));
+    first.setBackground(SETTINGS.REQUEST_COLOR);
+    first.setNote(['Website request, NOT confirmed. Text the client to confirm.', 'When: ' + when + ' (' + r.minutes + ' min)',
+      'Name: ' + r.name, 'Phone: ' + fmtPhone_(r.phone), 'Service: ' + r.service, 'Menu price: ' + r.price,
+      'Therapist: ' + (r.therapist ? therName_(r.therapist) + ' (asked for)' : 'any'),
+      r.note ? 'Note: ' + r.note : '', evId ? 'Calendar event: ' + evId : ''].filter(Boolean).join('\n'));
+    if (SETTINGS.MARK_FOLLOWING_SLOTS) span.slice(1).forEach(row => {
+      const c = sh.getRange(row + 1, col + 1); c.setValue('↳ ' + r.name); c.setBackground(SETTINGS.REQUEST_COLOR);
+    });
+    cells.push(colName_(col + 1) + (startRow + 1));
   });
-  return { tab: sh.getName(), cell: colName_(col + 1) + (startRow + 1) };
+  return { tab: sh.getName(), cell: cells.join(' + ') };
 }
 
 /* ================= calendar ================= */
-function calendarBusy_(r) { return cal_().getEvents(r.start, r.end).filter(ev => !/cancel/i.test(ev.getTitle())).length; }
 function addToCalendar_(r) {
   const desc = ['Website booking request, not confirmed yet. Text the client to confirm.',
     'Name: ' + r.name, 'Phone: ' + fmtPhone_(r.phone), 'Service: ' + r.service, 'Menu price: ' + r.price,
-    'Minutes: ' + r.minutes, r.note ? 'Note: ' + r.note : ''].filter(Boolean).join('\n');
-  const ev = cal_().createEvent('REQUEST: ' + r.name + ' · ' + r.service, r.start, r.end, { description: desc });
+    'Minutes: ' + r.minutes, 'People: ' + r.people, 'Therapist: ' + therName_(r.therapist), r.note ? 'Note: ' + r.note : ''].filter(Boolean).join('\n');
+  const ev = cal_().createEvent('REQUEST: ' + r.name + ' · ' + r.service + (r.therapist ? ' · ' + therName_(r.therapist) : ''), r.start, r.end, { description: desc });
   ev.setColor(CalendarApp.EventColor.YELLOW);
   ev.setTag('sh-website', '1');
+  ev.setTag('sh-ther', String(r.therapist || 0));
+  ev.setTag('sh-people', String(r.people || 1));
   return ev.getId();
 }
 /** Runs every hour: today's website requests on the calendar go into today's day tab, once. */
@@ -173,10 +260,15 @@ function placeTodayFromCalendar() {
       const d = ev.getDescription(), get = k => ((d.match(new RegExp('^' + k + ': (.*)$', 'm')) || [])[1] || '');
       const start = ev.getStartTime(), startMin = Number(Utilities.formatDate(start, SETTINGS.TIME_ZONE, 'H')) * 60 + Number(Utilities.formatDate(start, SETTINGS.TIME_ZONE, 'm'));
       const r = { date: today, start, startMin, minutes: Math.round((ev.getEndTime() - start) / 60000), name: get('Name'),
-        phone: get('Phone').replace(/\D/g, ''), service: get('Service'), price: get('Menu price'), note: get('Note') };
-      const placed = placeInDayTab_(r, ev.getId());
-      if (placed && placed !== 'full') { ev.setTag('sh-placed', placed.tab + ' ' + placed.cell); markLog_(ev.getId(), placed.tab + ' ' + placed.cell); }
-      else if (placed === 'full' && !ev.getTag('sh-full-warned')) {
+        phone: get('Phone').replace(/\D/g, ''), service: get('Service'), price: get('Menu price'), note: get('Note'),
+        therapist: Number(ev.getTag('sh-ther') || 0), people: Number(ev.getTag('sh-people') || 1) };
+      let placed = placeInDayTab_(r, ev.getId()), moved = false;
+      if (placed === 'full' && r.therapist) { const asked = r.therapist; r.therapist = 0; r.note = (r.note ? r.note + ' · ' : '') + 'asked for ' + therName_(asked); placed = placeInDayTab_(r, ev.getId()); moved = placed && placed !== 'full'; }
+      if (placed && placed !== 'full') {
+        ev.setTag('sh-placed', placed.tab + ' ' + placed.cell); markLog_(ev.getId(), placed.tab + ' ' + placed.cell);
+        if (moved) MailApp.sendEmail(alertTo_(), 'Therapist was busy, request placed elsewhere: ' + r.name, r.name + ' (' + fmtPhone_(r.phone) + ') asked for a therapist who already has a booking at ' +
+          Utilities.formatDate(start, SETTINGS.TIME_ZONE, 'h:mm a') + '. Placed in ' + placed.cell + ' instead. Please check with the client.');
+      } else if (placed === 'full' && !ev.getTag('sh-full-warned')) {
         ev.setTag('sh-full-warned', '1');
         MailApp.sendEmail(alertTo_(), 'No free column for a calendar request: ' + r.name, 'Today\'s tab has no free App column at ' +
           Utilities.formatDate(start, SETTINGS.TIME_ZONE, 'h:mm a') + ' for ' + r.name + ' (' + fmtPhone_(r.phone) + '). Please place it by hand.');
@@ -188,29 +280,33 @@ function placeTodayFromCalendar() {
 /* ================= log + email ================= */
 function log_(r, placedIn, evId) {
   tab_(LOG_TAB, LOG_HEAD).appendRow([new Date(), r.date, Utilities.formatDate(r.start, SETTINGS.TIME_ZONE, 'h:mm a'),
-    Utilities.formatDate(r.end, SETTINGS.TIME_ZONE, 'h:mm a'), r.name, fmtPhone_(r.phone), r.service, r.minutes, r.price, r.note, placedIn, evId || '']);
+    Utilities.formatDate(r.end, SETTINGS.TIME_ZONE, 'h:mm a'), r.name, fmtPhone_(r.phone), r.service, r.minutes, r.price, r.note, placedIn, evId || '',
+    r.people === 2 ? 'Two therapists' : therName_(r.therapist)]);
 }
 function markLog_(evId, placedIn) {
   const sh = tab_(LOG_TAB, LOG_HEAD), n = sh.getLastRow() - 1; if (n < 1) return;
-  const vals = sh.getRange(2, 1, n, LOG_HEAD.length).getValues();
+  const vals = sh.getRange(2, 1, n, 12).getValues();
   vals.forEach((row, i) => { if (row[11] === evId) sh.getRange(i + 2, 11).setValue('Calendar, then ' + placedIn); });
 }
 function alertTo_() { return SETTINGS.ALERT_EMAIL || Session.getEffectiveUser().getEmail(); }
 function alert_(r, where, placed) {
   const to = alertTo_(); if (!to) return;
   const when = Utilities.formatDate(r.start, SETTINGS.TIME_ZONE, "EEE MMM d 'at' h:mm a");
-  const spot = where === 'calendar' ? 'added to the calendar in yellow'
-    : placed ? 'added to today\'s tab "' + placed.tab + '", cell ' + placed.cell
-    : 'NOT placed: today\'s tab was not found. Please add it by hand';
+  const spot = placed ? 'added to today\'s tab "' + placed.tab + '", cell ' + placed.cell
+    : r.isToday ? 'today\'s tab was not found, so it is on the calendar in yellow and will be copied into the tab once it exists'
+    : 'added to the calendar in yellow';
   MailApp.sendEmail(to, (r.isToday ? 'TODAY ' : '') + 'Booking request: ' + r.name + ', ' + when,
     'New website booking request (' + spot + ').\n\nWhen: ' + when + ' (' + r.minutes + ' min)\nName: ' + r.name +
-    '\nPhone: ' + fmtPhone_(r.phone) + '\nService: ' + r.service + '\nMenu price: ' + r.price + (r.note ? '\nNote: ' + r.note : '') +
+    '\nPhone: ' + fmtPhone_(r.phone) + '\nService: ' + r.service + '\nMenu price: ' + r.price +
+    '\nTherapist: ' + (r.people === 2 ? 'two therapists (couple)' : therName_(r.therapist)) + (r.note ? '\nNote: ' + r.note : '') +
     '\n\nNot confirmed yet. Text the client to confirm.');
 }
 
 /* ================= run once ================= */
 function setup() {
   tab_(LOG_TAB, LOG_HEAD); cal_();
+  const log = SpreadsheetApp.getActive().getSheetByName(LOG_TAB);
+  if (log.getLastColumn() < LOG_HEAD.length) log.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]).setFontWeight('bold');
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'placeTodayFromCalendar').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('placeTodayFromCalendar').timeBased().everyHours(1).create();
   MailApp.getRemainingDailyQuota();
@@ -218,6 +314,7 @@ function setup() {
 
 /* ================= helpers ================= */
 function ymd_(d) { return Utilities.formatDate(d, SETTINGS.TIME_ZONE, 'yyyy-MM-dd'); }
+function hm_(m) { return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
 function at_(ymd, minutes) {        // wall-clock time in the spa's time zone -> Date
   const [y, m, d] = ymd.split('-').map(Number);
   const guess = new Date(Date.UTC(y, m - 1, d, Math.floor(minutes / 60), minutes % 60));

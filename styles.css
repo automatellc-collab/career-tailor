@@ -282,3 +282,11 @@ h1{font-size:clamp(46px,6.4vw,92px)}
 
 @media (max-width:980px){.req{max-width:none}.req .sq{justify-self:stretch;min-width:0;width:100%}}
 @media (max-width:640px){.seg.seg-2 button,.seg.seg-3 button{border-top:1px solid var(--line)}.seg.seg-2 button:nth-child(-n+2),.seg.seg-3 button:nth-child(-n+3){border-top:0}.seg.seg-2 button:nth-child(odd),.seg.seg-3 button:nth-child(3n+1){border-left:0}}
+
+/* open-times line + therapist select on phones */
+.avail{margin:14px 0 0;font-size:14px;color:var(--ink-2);min-height:1.4em}
+.avail.wait::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--amber);border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .8s linear infinite}
+.avail.ok{color:#24613a}
+.avail.none{color:#9a3412;font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.full-sel{width:100%;min-height:48px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;font:500 16px var(--sans);padding:0 10px;color:var(--ink)}

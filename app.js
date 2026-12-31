@@ -30,8 +30,8 @@
       ['pre', '60-minute prenatal massage', 80, 60], ['thai', '90-minute Thai yoga massage', 120, 90],
       ['up30', '30-minute upper body massage', 60, 30], ['up60', '60-minute upper body massage', 80, 60]]],
     ['For two', [
-      ['c60', "60-minute couple's massage", 150, 60, { style: 1 }], ['c90', "90-minute couple's massage", 220, 90, { style: 1 }],
-      ['cv', "couple's shower combo: 30-min massage + 30-min Vichy shower for two", 220, 60]]],
+      ['c60', "60-minute couple's massage", 150, 60, { style: 1, people: 2 }], ['c90', "90-minute couple's massage", 220, 90, { style: 1, people: 2 }],
+      ['cv', "couple's shower combo: 30-min massage + 30-min Vichy shower for two", 220, 60, { people: 2 }]]],
     ['Vichy', [
       ['v30', '30-min massage + 30-min Vichy shower & body scrub', 110, 60, { style: 1 }],
       ['v60', '60-min massage + 30-min Vichy shower & body scrub', 140, 90, { style: 1 }],
@@ -52,7 +52,7 @@
     ['Chair', [['ch10', '10-minute chair massage', 15, 10], ['ch20', '20-minute chair massage', 30, 20]]]
   ];
   const ITEM = {};
-  MENU.forEach(([g, list]) => list.forEach(([id, n, p, m, x]) => { ITEM[id] = { id, g, n, p, m, style: !!(x && x.style), full: x && x.full }; }));
+  MENU.forEach(([g, list]) => list.forEach(([id, n, p, m, x]) => { ITEM[id] = { id, g, n, p, m, style: !!(x && x.style), full: x && x.full, people: (x && x.people) || 1 }; }));
   const SHORT = {"cv": "couple’s massage + Vichy shower", "v30": "30-min massage + Vichy shower", "v60": "60-min massage + Vichy shower", "v90": "90-min massage + Vichy shower", "htt": "head-to-toe, 60 min", "uf": "upper body + foot, 60 min", "bf30": "60-min body + 30-min foot", "bf60": "60-min body + 60-min foot", "b90f": "90-min body + 30-min foot", "hf30": "head & arms + feet, 60 min", "hf45": "head & arms + feet, 90 min", "fch": "foot + chair massage, 60 min", "fa": "45-min facial + neck massage", "fb45": "45-min massage + facial", "fb75": "75-min massage + facial", "fsf": "massage, scrub & facial, 2 hours"};   // shorter words for the desktop sentence
   const VCOMBO = { 30: 'v30', 60: 'v60', 90: 'v90' };       // full body + Vichy has a combo price on the menu
   MENU.forEach(([g, list]) => { const og = document.createElement('optgroup'); og.label = g; list.forEach(([id, n]) => og.append(new Option(SHORT[id] || n, id))); f.svc.append(og); });
@@ -75,13 +75,13 @@
   DAYS.forEach(d => f.day.add(new Option(d.label, d.ymd)));
   const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   const slot = m => Math.max(30, Math.ceil(m / 30) * 30);   // the appointment sheet works in half hours
-  let dur = 60;
+  let dur = 60, open = null;   // open = start times the spa's sheet/calendar still has room for (null = not known)
   const fillTimes = () => {
     const d = DAYS.find(x => x.ymd === f.day.value) || DAYS[0], [op, cl] = HOURS[d.w], keep = f.time.value;
     const first = d.i === 0 ? Math.max(op, Math.ceil((now + 60) / 30) * 30) : op;
     f.time.innerHTML = '';
-    for (let m = first; m <= cl - slot(dur); m += 30) f.time.add(new Option(fmt(m), hm(m)));
-    if (!f.time.options.length) f.time.add(new Option('no time left today', ''));
+    for (let m = first; m <= cl - slot(dur); m += 30) if (!open || open.includes(hm(m))) f.time.add(new Option(fmt(m), hm(m)));
+    if (!f.time.options.length) f.time.add(new Option(open ? 'fully booked' : 'no time left today', ''));
     if ([...f.time.options].some(x => x.value === keep)) f.time.value = keep;
     const mt = $('[data-mirror="time"]'); if (mt) { mt.innerHTML = f.time.innerHTML; mt.value = f.time.value; }
   };
@@ -99,12 +99,44 @@
   document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
 
   const lines = $('[data-lines]'), total = $('[data-total]'), note = $('[data-note]'), text = $('[data-text]'), dockPrice = $('[data-dock-price]'), dockText = $('[data-dock-text]');
+  /* open times: ask the spa's Google script which starts still fit (day, length, therapist, people) */
+  const reqForm = $('[data-req]'), EP = reqForm ? reqForm.dataset.endpoint.trim() : '', availEl = $('[data-avail]');
+  const seen = new Map(); let want = '', timer;
+  const sayAvail = (t, cls) => { if (availEl) { availEl.textContent = t; availEl.className = 'avail ' + (cls || ''); } };
+  const askTimes = (date, mins, ther, people, label) => {
+    const key = [date, slot(mins), ther, people].join('|');
+    if (key === want) return; want = key;
+    const hit = seen.get(key);
+    if (hit && Date.now() - hit.at < 60000) { showTimes(hit.times, label); return; }
+    open = null; fillTimes();
+    if (!EP) { sayAvail(''); return; }
+    sayAvail('Checking open times…', 'wait'); clearTimeout(timer);
+    timer = setTimeout(async () => {
+      try {
+        const u = `${EP}?action=times&date=${date}&minutes=${slot(mins)}&therapist=${ther}&people=${people}`;
+        const res = await (await fetch(u)).json();
+        if (!res.ok || !Array.isArray(res.times)) throw new Error('no times');
+        seen.set(key, { times: res.times, at: Date.now() });
+        if (want === key) showTimes(res.times, label);
+      } catch (e) { if (want === key) { open = null; fillTimes(); run(); sayAvail('Times shown are opening hours. The front desk confirms.'); } }
+    }, 250);
+  };
+  const showTimes = (times, label) => {
+    open = times; fillTimes(); run();
+    const dayT = f.day.selectedOptions[0] ? f.day.selectedOptions[0].text : '';
+    sayAvail(times.length ? `Showing open times${label ? ' with ' + label : ''}.`
+      : `No open times ${dayT}${label ? ' with ' + label : ''}. Try another day${label ? ' or any therapist' : ''}, or call.`, times.length ? 'ok' : 'none');
+  };
+
   let booking = null;
   const run = () => {
     let it = ITEM[f.svc.value] || ITEM.m60;
     if (!it.full) f.add.value = 'none';
     $$('[data-if="style"]').forEach(e => { e.hidden = !it.style; });
     $$('[data-if="full"]').forEach(e => { e.hidden = !it.full; });
+    if (it.people === 2) f.ther.value = '0';
+    $$('[data-if="one"]').forEach(e => { e.hidden = it.people === 2; });
+    const ther = +f.ther.value, therN = ther ? f.ther.selectedOptions[0].text : '';
     const add = f.add.value, vichy = add.startsWith('v'), cbd = { c2: 20, vc2: 20, c4: 40, vc4: 40 }[add] || 0;
     const sty = it.style ? ` (${f.style.value})` : '', rows = [];
     let price, mins, name;
@@ -115,14 +147,16 @@
     }
     if (cbd) { price += cbd; rows.push([cbd === 20 ? 'CBD on 1–2 areas' : 'CBD on up to 4 areas', '$' + cbd]); }
     if (it.style || it.full) rows.push(['Hot stones & coconut oil', 'Free']);
+    if (ther) rows.push(['With ' + therN, '']); else if (it.people === 2) rows.push(['Two therapists, side by side', ''])
     if (dur !== mins) { dur = mins; fillTimes(); }
+    askTimes(f.day.value, mins, ther, it.people, therN);
     lines.innerHTML = rows.map(([x, y]) => `<li><span>${x.replace(/&/g, '&amp;')}</span><span>${y}</span></li>`).join('');
     total.textContent = '$' + price; dockPrice.textContent = '· $' + price;
     note.textContent = vichy && !VCOMBO[it.full] ? 'Menu prices added together. About ' + mins + ' minutes.' : 'Price from the spa menu. About ' + mins + ' minutes.';
     note.classList.remove('est');
-    const what = name + (vichy && !VCOMBO[it.full] ? ' + Vichy shower & body scrub' : '') + (cbd ? ` + CBD on ${cbd === 20 ? '1–2 areas' : 'up to 4 areas'}` : '');
+    const what = name + (vichy && !VCOMBO[it.full] ? ' + Vichy shower & body scrub' : '') + (cbd ? ` + CBD on ${cbd === 20 ? '1–2 areas' : 'up to 4 areas'}` : '') + (ther ? `, with ${therN}` : '');
     const dayT = f.day.selectedOptions[0] ? f.day.selectedOptions[0].text : '', timeT = f.time.value ? f.time.selectedOptions[0].text : '';
-    booking = { date: f.day.value, time: f.time.value, minutes: slot(mins), service: what, price: '$' + price, dayT, timeT };
+    booking = { date: f.day.value, time: f.time.value, minutes: slot(mins), service: what, price: '$' + price, dayT, timeT, therapist: ther, people: it.people };
     const rw = $('[data-req-when]'); if (rw) rw.textContent = timeT ? `${dayT} at ${timeT}` : 'this time';
     const msg = `Hi! I'd like to book: ${what}, ${dayT} around ${timeT || 'a time that works'}. Is that available? (Menu price $${price})`;
     text.href = dockText.href = `sms:${PHONE}?&body=${encodeURIComponent(msg)}`;
@@ -159,10 +193,11 @@
       }
       btn.disabled = true; say('Sending…');
       try {
-        const r = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ name, phone, note: req.note.value.trim(), website: req.website.value, date: booking.date, time: booking.time, minutes: booking.minutes, service: booking.service, price: booking.price }) });
+        const r = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ name, phone, note: req.note.value.trim(), website: req.website.value, date: booking.date, time: booking.time, minutes: booking.minutes, service: booking.service, price: booking.price, therapist: booking.therapist, people: booking.people }) });
         const res = await r.json();
         if (res.ok) { say(`Request sent for ${booking.dayT} at ${booking.timeT}. The front desk will text (${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)} to confirm.`, 'good'); req.reset(); }
         else say(res.message || res.error || "That didn't go through. Please call or text the spa.", 'bad');
+        seen.clear(); want = ''; run();
       } catch (err) { say("That didn't go through. Please call or text the spa.", 'bad'); }
       btn.disabled = false;
     });

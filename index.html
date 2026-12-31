@@ -65,6 +65,8 @@
         <span class="nw" data-if="full"><label class="blank"><span class="sr-only">Add-on</span><select name="add">
           <option value="none">nothing added</option><option value="v">+ Vichy shower &amp; scrub</option><option value="c2">+ CBD, 1–2 areas</option>
           <option value="c4">+ CBD, up to 4 areas</option><option value="vc2">+ Vichy &amp; CBD, 1–2 areas</option><option value="vc4">+ Vichy &amp; CBD, up to 4 areas</option></select></label>,</span>
+        <span class="nw" data-if="one">with <label class="blank"><span class="sr-only">Therapist</span><select name="ther">
+          <option value="0">any therapist</option><option value="1">Therapist 1</option><option value="2">Therapist 2</option><option value="3">Therapist 3</option><option value="4">Therapist 4</option></select></label>,</span>
         <label class="blank"><span class="sr-only">Day</span><select name="day" data-days></select></label>
         around
         <span class="nw"><label class="blank"><span class="sr-only">Time</span><select name="time" data-times></select></label>.</span>
@@ -75,8 +77,10 @@
         <fieldset><legend>Service</legend><div class="pick" data-pick></div></fieldset>
         <fieldset data-if="style"><legend>Style</legend><div class="seg" data-seg="style"><button type="button" value="Swedish">Swedish</button><button type="button" value="deep tissue">Deep tissue</button></div></fieldset>
         <fieldset data-if="full"><legend>Add</legend><div class="seg seg-2" data-seg="add"><button type="button" value="none">Nothing</button><button type="button" value="v">Vichy shower</button><button type="button" value="c2">CBD 1–2 areas</button><button type="button" value="c4">CBD up to 4</button><button type="button" value="vc2">Vichy + CBD 1–2</button><button type="button" value="vc4">Vichy + CBD 4</button></div></fieldset>
+        <fieldset data-if="one"><legend>Therapist</legend><select class="full-sel" aria-label="Therapist" data-mirror="ther"></select></fieldset>
         <fieldset><legend>When</legend><div class="when"><select aria-label="Day" data-mirror="day"></select><select aria-label="Time" data-mirror="time"></select></div></fieldset>
       </div>
+      <p class="avail" data-avail aria-live="polite"></p>
     </form>
 
     <div class="receipt" aria-live="polite">
