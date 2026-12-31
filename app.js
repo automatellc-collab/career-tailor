@@ -21,6 +21,48 @@
   /* booking: one state, two views (sentence on desktop, tap rows on phones) */
   const f = $('[data-book]');
   const BASE = { 30: 60, 60: 80, 90: 110, 120: 160 }, CB = { 60: 150, 90: 220 }, V = { 30: 110, 60: 140, 90: 170 }, F30 = { 60: 110, 90: 150 }, F60 = { 60: 140 };
+  /* The spa's menu, item by item. p = menu price, m = minutes, style = Swedish/deep tissue applies,
+     full = a full body massage of that length (can add Vichy or CBD). */
+  const MENU = [
+    ['Massage', [
+      ['m30', '30-minute full body massage', 60, 30, { style: 1, full: 30 }], ['m60', '60-minute full body massage', 80, 60, { style: 1, full: 60 }],
+      ['m90', '90-minute full body massage', 110, 90, { style: 1, full: 90 }], ['m120', '2-hour full body massage', 160, 120, { style: 1, full: 120 }],
+      ['pre', '60-minute prenatal massage', 80, 60], ['thai', '90-minute Thai yoga massage', 120, 90],
+      ['up30', '30-minute upper body massage', 60, 30], ['up60', '60-minute upper body massage', 80, 60]]],
+    ['For two', [
+      ['c60', "60-minute couple's massage", 150, 60, { style: 1 }], ['c90', "90-minute couple's massage", 220, 90, { style: 1 }],
+      ['cv', "couple's shower combo: 30-min massage + 30-min Vichy shower for two", 220, 60]]],
+    ['Vichy', [
+      ['v30', '30-min massage + 30-min Vichy shower & body scrub', 110, 60, { style: 1 }],
+      ['v60', '60-min massage + 30-min Vichy shower & body scrub', 140, 90, { style: 1 }],
+      ['v90', '90-min massage + Vichy shower & body scrub', 170, 120, { style: 1 }]]],
+    ['Feet', [
+      ['f30', '30-minute foot massage', 40, 30], ['f60', '60-minute foot massage', 60, 60],
+      ['htt', 'head-to-toe: 15-min head, shoulders & back + 45-min foot', 70, 60],
+      ['uf', '30-min upper body + 30-min foot massage', 80, 60],
+      ['bf30', '60-min body + 30-min foot massage', 110, 90, { style: 1 }], ['bf60', '60-min body + 60-min foot massage', 140, 120, { style: 1 }],
+      ['b90f', '90-min body + 30-min foot massage', 150, 120, { style: 1 }],
+      ['hf30', '30-min head, neck, shoulders & arms + the same on feet', 80, 60],
+      ['hf45', '45-min head, neck, shoulders & arms + the same on feet', 110, 90],
+      ['fch', '30-min foot + 30-min chair massage', 80, 60]]],
+    ['Facials', [
+      ['fa', '45-min facial + 15-min neck & shoulder massage', 100, 60],
+      ['fb45', '45-min body massage + 45-min facial', 140, 90, { style: 1 }], ['fb75', '75-min body massage + 45-min facial', 180, 120, { style: 1 }],
+      ['fsf', '45-min massage + 30-min shower & scrub + 45-min facial', 200, 120, { style: 1 }]]],
+    ['Chair', [['ch10', '10-minute chair massage', 15, 10], ['ch20', '20-minute chair massage', 30, 20]]]
+  ];
+  const ITEM = {};
+  MENU.forEach(([g, list]) => list.forEach(([id, n, p, m, x]) => { ITEM[id] = { id, g, n, p, m, style: !!(x && x.style), full: x && x.full }; }));
+  const SHORT = {"cv": "couple’s massage + Vichy shower", "v30": "30-min massage + Vichy shower", "v60": "60-min massage + Vichy shower", "v90": "90-min massage + Vichy shower", "htt": "head-to-toe, 60 min", "uf": "upper body + foot, 60 min", "bf30": "60-min body + 30-min foot", "bf60": "60-min body + 60-min foot", "b90f": "90-min body + 30-min foot", "hf30": "head & arms + feet, 60 min", "hf45": "head & arms + feet, 90 min", "fch": "foot + chair massage, 60 min", "fa": "45-min facial + neck massage", "fb45": "45-min massage + facial", "fb75": "75-min massage + facial", "fsf": "massage, scrub & facial, 2 hours"};   // shorter words for the desktop sentence
+  const VCOMBO = { 30: 'v30', 60: 'v60', 90: 'v90' };       // full body + Vichy has a combo price on the menu
+  MENU.forEach(([g, list]) => { const og = document.createElement('optgroup'); og.label = g; list.forEach(([id, n]) => og.append(new Option(SHORT[id] || n, id))); f.svc.append(og); });
+  f.svc.value = 'm60';
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const cats = $('[data-cats]'), pick = $('[data-pick]');
+  if (cats) MENU.forEach(([g]) => { const b = document.createElement('button'); b.type = 'button'; b.value = g; b.textContent = g; cats.append(b); });
+  const fillPick = g => { if (!pick) return; pick.innerHTML = ''; MENU.find(x => x[0] === g)[1].forEach(([id, n, p]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.value = id; b.innerHTML = `<span>${cap(n).replace(/&/g, '&amp;')}</span><b>$${p}</b>`; pick.append(b); }); };
+
   /* real dates (a calendar needs one), in the spa's time zone */
   const ymdNY = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
   const todayYMD = ymdNY(new Date());
@@ -32,11 +74,14 @@
   }
   DAYS.forEach(d => f.day.add(new Option(d.label, d.ymd)));
   const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const slot = m => Math.max(30, Math.ceil(m / 30) * 30);   // the appointment sheet works in half hours
+  let dur = 60;
   const fillTimes = () => {
     const d = DAYS.find(x => x.ymd === f.day.value) || DAYS[0], [op, cl] = HOURS[d.w], keep = f.time.value;
     const first = d.i === 0 ? Math.max(op, Math.ceil((now + 60) / 30) * 30) : op;
     f.time.innerHTML = '';
-    for (let m = first; m <= cl - 60; m += 30) f.time.add(new Option(fmt(m), hm(m)));
+    for (let m = first; m <= cl - slot(dur); m += 30) f.time.add(new Option(fmt(m), hm(m)));
+    if (!f.time.options.length) f.time.add(new Option('no time left today', ''));
     if ([...f.time.options].some(x => x.value === keep)) f.time.value = keep;
     const mt = $('[data-mirror="time"]'); if (mt) { mt.innerHTML = f.time.innerHTML; mt.value = f.time.value; }
   };
@@ -46,47 +91,53 @@
   f.day.addEventListener('change', fillTimes);
   $$('[data-mirror]').forEach(m => { m.innerHTML = f[m.dataset.mirror].innerHTML; m.value = f[m.dataset.mirror].value; m.addEventListener('change', () => { f[m.dataset.mirror].value = m.value; if (m.dataset.mirror === 'day') fillTimes(); run(); }); });
 
+  /* each sentence blank is as wide as its chosen words, not its longest option */
+  const meas = document.createElement('canvas').getContext('2d');
+  const fit = () => { if (getComputedStyle($('.sentence')).display === 'none') return;
+    $$('.sentence select').forEach(s => { const cs = getComputedStyle(s); meas.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const t = s.selectedOptions[0] ? s.selectedOptions[0].text : ''; s.style.width = Math.ceil(meas.measureText(t).width + 30) + 'px'; }); };
+  document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
+
   const lines = $('[data-lines]'), total = $('[data-total]'), note = $('[data-note]'), text = $('[data-text]'), dockPrice = $('[data-dock-price]'), dockText = $('[data-dock-text]');
-  const opt = (name, v) => f[name].querySelector(`option[value="${v}"]`);
   let booking = null;
   const run = () => {
-    const couple = f.who.value === 'couple';
-    ['foot30', 'foot60'].forEach(v => { opt('add', v).disabled = couple; });
-    if (couple && f.add.value.startsWith('foot')) f.add.value = 'none';
-    [30, 60, 90, 120].forEach(v => { opt('len', v).disabled = couple && (f.add.value === 'vichy' ? v !== 30 : !(v in CB)); });
-    if (opt('len', f.len.value).disabled) f.len.value = couple && f.add.value === 'vichy' ? '30' : '60';
-    const L = +f.len.value, add = f.add.value, rows = [];
-    let price, est = false;
-    const addN = { vichy: 'Vichy shower + body scrub', foot30: '30-min foot massage', foot60: '60-min foot massage' }[add];
-    if (couple) {
-      if (add === 'vichy') { price = 220; rows.push(["Couple's shower combo, 30 + 30 for two", '$220']); }
-      else { price = CB[L]; rows.push([`${L}-min couple's ${f.style.value}`, '$' + price]); }
-    } else {
-      const combo = { vichy: V, foot30: F30, foot60: F60 }[add];
-      const addP = { vichy: 60, foot30: 40, foot60: 60 }[add];
-      if (add === 'none') { price = BASE[L]; rows.push([`${L === 120 ? '2-hour' : L + '-min'} ${f.style.value}`, '$' + price]); }
-      else if (combo[L]) { price = combo[L]; rows.push([`${L}-min ${f.style.value} + ${addN}`, '$' + price]); }
-      else { price = BASE[L] + addP; est = true; rows.push([`${L === 120 ? '2-hour' : L + '-min'} ${f.style.value}`, '$' + BASE[L]], [addN, '$' + addP]); }
+    let it = ITEM[f.svc.value] || ITEM.m60;
+    if (!it.full) f.add.value = 'none';
+    $$('[data-if="style"]').forEach(e => { e.hidden = !it.style; });
+    $$('[data-if="full"]').forEach(e => { e.hidden = !it.full; });
+    const add = f.add.value, vichy = add.startsWith('v'), cbd = { c2: 20, vc2: 20, c4: 40, vc4: 40 }[add] || 0;
+    const sty = it.style ? ` (${f.style.value})` : '', rows = [];
+    let price, mins, name;
+    if (vichy && VCOMBO[it.full]) { const c = ITEM[VCOMBO[it.full]]; price = c.p; mins = c.m; name = cap(c.n) + sty; rows.push([name, '$' + price]); }
+    else {
+      price = it.p; mins = it.m; name = cap(it.n) + sty; rows.push([name, '$' + it.p]);
+      if (vichy) { price += 60; mins += 30; rows.push(['Vichy shower + body scrub add-on', '$60']); }
     }
-    rows.push(['Hot stones & coconut oil', 'Free']);
-    lines.innerHTML = rows.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
+    if (cbd) { price += cbd; rows.push([cbd === 20 ? 'CBD on 1–2 areas' : 'CBD on up to 4 areas', '$' + cbd]); }
+    if (it.style || it.full) rows.push(['Hot stones & coconut oil', 'Free']);
+    if (dur !== mins) { dur = mins; fillTimes(); }
+    lines.innerHTML = rows.map(([x, y]) => `<li><span>${x.replace(/&/g, '&amp;')}</span><span>${y}</span></li>`).join('');
     total.textContent = '$' + price; dockPrice.textContent = '· $' + price;
-    note.textContent = est ? 'No combo price on the menu for this one, so the two prices are added. Confirm when you call.' : 'Price from the spa menu.';
-    note.classList.toggle('est', est);
-    const what = `${f.len.selectedOptions[0].text} ${f.style.value} massage${couple ? ' for two' : ''}${add === 'none' ? '' : ' with ' + (couple && add === 'vichy' ? 'the Vichy shower' : addN.toLowerCase())}`;
-    const dayT = f.day.selectedOptions[0] ? f.day.selectedOptions[0].text : '', timeT = f.time.selectedOptions[0] ? f.time.selectedOptions[0].text : '';
-    const mins = couple && add === 'vichy' ? 60 : L + ({ vichy: 30, foot30: 30, foot60: 60 }[add] || 0);
-    booking = { date: f.day.value, time: f.time.value, minutes: mins, service: what, price: '$' + price + (est ? ' (est.)' : ''), dayT, timeT };
-    const rw = $('[data-req-when]'); if (rw) rw.textContent = `${dayT} at ${timeT}`;
-    const msg = `Hi! I'd like a ${what}, ${dayT} around ${timeT}. Is that available? (Menu price $${price}${est ? ', estimated' : ''})`;
+    note.textContent = vichy && !VCOMBO[it.full] ? 'Menu prices added together. About ' + mins + ' minutes.' : 'Price from the spa menu. About ' + mins + ' minutes.';
+    note.classList.remove('est');
+    const what = name + (vichy && !VCOMBO[it.full] ? ' + Vichy shower & body scrub' : '') + (cbd ? ` + CBD on ${cbd === 20 ? '1–2 areas' : 'up to 4 areas'}` : '');
+    const dayT = f.day.selectedOptions[0] ? f.day.selectedOptions[0].text : '', timeT = f.time.value ? f.time.selectedOptions[0].text : '';
+    booking = { date: f.day.value, time: f.time.value, minutes: slot(mins), service: what, price: '$' + price, dayT, timeT };
+    const rw = $('[data-req-when]'); if (rw) rw.textContent = timeT ? `${dayT} at ${timeT}` : 'this time';
+    const msg = `Hi! I'd like to book: ${what}, ${dayT} around ${timeT || 'a time that works'}. Is that available? (Menu price $${price})`;
     text.href = dockText.href = `sms:${PHONE}?&body=${encodeURIComponent(msg)}`;
-    // sync tap rows
-    $$('[data-seg]').forEach(g => $$('button', g).forEach(b => {
-      b.setAttribute('aria-pressed', b.value === f[g.dataset.seg].value);
-      const o = opt(g.dataset.seg, b.value); b.disabled = !!(o && o.disabled);
-    }));
+    // sync the phone view
+    if (cats) { if (!pick.querySelector(`[value="${it.id}"]`)) fillPick(it.g);
+      $$('button', cats).forEach(b => b.setAttribute('aria-pressed', b.value === it.g));
+      $$('button', pick).forEach(b => b.setAttribute('aria-pressed', b.value === it.id)); }
+    $$('[data-seg]').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', b.value === f[g.dataset.seg].value)));
     $$('[data-mirror]').forEach(m => { m.value = f[m.dataset.mirror].value; });
+    fit();
   };
+  if (cats) {
+    cats.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fillPick(b.value); f.svc.value = MENU.find(x => x[0] === b.value)[1][0][0]; run(); });
+    pick.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f.svc.value = b.value; run(); });
+  }
   $$('[data-seg] button').forEach(b => b.addEventListener('click', () => { f[b.parentElement.dataset.seg].value = b.value; run(); }));
   f.addEventListener('change', run); f.addEventListener('submit', e => e.preventDefault()); run();
 
@@ -100,7 +151,7 @@
       const name = req.name.value.trim(), phone = req.phone.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
       if (name.length < 2) { say('Please add your name.', 'bad'); req.name.focus(); return; }
       if (phone.length !== 10) { say('Please add a 10-digit mobile number.', 'bad'); req.phone.focus(); return; }
-      if (!booking || !booking.time) { say('Please pick a day and time above.', 'bad'); return; }
+      if (!booking || !booking.time) { say('Please pick a day and time with room for this service, or call the spa.', 'bad'); return; }
       const sameDay = booking.date === todayYMD;
       if (!endpoint) {
         say(`Demo only, nothing was sent. When this is switched on, the request goes straight to ${sameDay ? "today's tab in the spa's appointment sheet" : "the spa's Google Calendar"}. To book now, call or text.`, 'demo');

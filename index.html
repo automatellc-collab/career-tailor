@@ -59,22 +59,22 @@
     <h2 id="bk-t">Price your visit before you call.</h2>
     <form data-book novalidate>
       <p class="sentence">
-        I'd like a
-        <label class="blank"><span class="sr-only">Length</span><select name="len"><option value="30">30-minute</option><option value="60" selected>60-minute</option><option value="90">90-minute</option><option value="120">2-hour</option></select></label>
-        <label class="blank"><span class="sr-only">Style</span><select name="style"><option value="Swedish">Swedish</option><option value="deep tissue">deep tissue</option></select></label>
-        massage
-        <span class="nw"><label class="blank"><span class="sr-only">Who</span><select name="who"><option value="me">for me</option><option value="couple">for two</option></select></label>,</span>
-        <span class="nw"><label class="blank"><span class="sr-only">Add-on</span><select name="add"><option value="none">nothing added</option><option value="vichy">+ Vichy shower</option><option value="foot30">+ 30 min feet</option><option value="foot60">+ 60 min feet</option></select></label>,</span>
+        I'd like
+        <span class="nw"><label class="blank"><span class="sr-only">Service</span><select name="svc" data-svc></select></label><span data-if="style">,</span></span>
+        <span class="nw" data-if="style"><label class="blank"><span class="sr-only">Style</span><select name="style"><option value="Swedish">Swedish</option><option value="deep tissue">deep tissue</option></select></label>,</span>
+        <span class="nw" data-if="full"><label class="blank"><span class="sr-only">Add-on</span><select name="add">
+          <option value="none">nothing added</option><option value="v">+ Vichy shower &amp; scrub</option><option value="c2">+ CBD, 1–2 areas</option>
+          <option value="c4">+ CBD, up to 4 areas</option><option value="vc2">+ Vichy &amp; CBD, 1–2 areas</option><option value="vc4">+ Vichy &amp; CBD, up to 4 areas</option></select></label>,</span>
         <label class="blank"><span class="sr-only">Day</span><select name="day" data-days></select></label>
         around
         <span class="nw"><label class="blank"><span class="sr-only">Time</span><select name="time" data-times></select></label>.</span>
       </p>
 
       <div class="taps" aria-label="Choose your visit">
-        <fieldset><legend>Length</legend><div class="seg" data-seg="len"><button type="button" value="30">30 min</button><button type="button" value="60">60</button><button type="button" value="90">90</button><button type="button" value="120">2 hr</button></div></fieldset>
-        <fieldset><legend>Style</legend><div class="seg" data-seg="style"><button type="button" value="Swedish">Swedish</button><button type="button" value="deep tissue">Deep tissue</button></div></fieldset>
-        <fieldset><legend>Who</legend><div class="seg" data-seg="who"><button type="button" value="me">Just me</button><button type="button" value="couple">Two of us</button></div></fieldset>
-        <fieldset><legend>Add</legend><div class="seg seg-4" data-seg="add"><button type="button" value="none">Nothing</button><button type="button" value="vichy">Vichy shower</button><button type="button" value="foot30">Feet 30</button><button type="button" value="foot60">Feet 60</button></div></fieldset>
+        <fieldset><legend>Type</legend><div class="seg seg-3" data-cats></div></fieldset>
+        <fieldset><legend>Service</legend><div class="pick" data-pick></div></fieldset>
+        <fieldset data-if="style"><legend>Style</legend><div class="seg" data-seg="style"><button type="button" value="Swedish">Swedish</button><button type="button" value="deep tissue">Deep tissue</button></div></fieldset>
+        <fieldset data-if="full"><legend>Add</legend><div class="seg seg-2" data-seg="add"><button type="button" value="none">Nothing</button><button type="button" value="v">Vichy shower</button><button type="button" value="c2">CBD 1–2 areas</button><button type="button" value="c4">CBD up to 4</button><button type="button" value="vc2">Vichy + CBD 1–2</button><button type="button" value="vc4">Vichy + CBD 4</button></div></fieldset>
         <fieldset><legend>When</legend><div class="when"><select aria-label="Day" data-mirror="day"></select><select aria-label="Time" data-mirror="time"></select></div></fieldset>
       </div>
     </form>

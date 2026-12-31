@@ -68,7 +68,9 @@ h1{font-size:clamp(46px,6.4vw,92px)}
 .blank select{appearance:none;-webkit-appearance:none;max-width:100%;font:inherit;font-style:italic;color:var(--amber-d);background:transparent;border:0;border-bottom:2px solid var(--amber);padding:0 24px 0 2px;cursor:pointer;border-radius:0}
 .blank::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:2px solid var(--amber-d);border-bottom:2px solid var(--amber-d);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .blank select:hover{background:rgba(215,154,78,.1)}
-.blank option{font:400 16px var(--sans);font-style:normal;color:var(--ink)}
+.blank option,.blank optgroup{font:400 16px var(--sans);font-style:normal;color:var(--ink)}
+.blank optgroup{font-weight:700}
+[data-if][hidden]{display:none!important}
 .taps{display:none}
 .receipt{position:sticky;top:24px;background:var(--paper);padding:28px 26px 34px;box-shadow:0 24px 40px -28px rgba(36,27,21,.45);
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 8px 0,transparent 6px,#000 6.5px) bottom/16px 10px repeat-x;
@@ -182,7 +184,13 @@ h1{font-size:clamp(46px,6.4vw,92px)}
   .taps fieldset{border:0;margin:0;padding:0}
   .taps legend{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px;padding:0}
   .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
-  .seg-4{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .seg-4,.seg-2{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .seg-3{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+  .pick{display:grid;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
+  .pick button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:10px 14px;text-align:left;font:500 15px/1.3 var(--sans);background:none;border:0;border-top:1px solid var(--line);color:var(--ink);cursor:pointer}
+  .pick button:first-child{border-top:0}
+  .pick button b{font-weight:700;white-space:nowrap}
+  .pick button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
   .seg button{min-height:48px;font:500 15px var(--sans);background:none;border:0;border-left:1px solid var(--line);color:var(--ink);cursor:pointer}
   .seg-4 button:nth-child(odd){border-left:0}
   .seg-4 button:nth-child(n+3){border-top:1px solid var(--line)}
@@ -273,3 +281,4 @@ h1{font-size:clamp(46px,6.4vw,92px)}
 @media (max-width:420px){.req-row{grid-template-columns:1fr}}
 
 @media (max-width:980px){.req{max-width:none}.req .sq{justify-self:stretch;min-width:0;width:100%}}
+@media (max-width:640px){.seg.seg-2 button,.seg.seg-3 button{border-top:1px solid var(--line)}.seg.seg-2 button:nth-child(-n+2),.seg.seg-3 button:nth-child(-n+3){border-top:0}.seg.seg-2 button:nth-child(odd),.seg.seg-3 button:nth-child(3n+1){border-left:0}}
