@@ -180,10 +180,23 @@
   const rail = $('[data-rail]');
   $$('[data-rv]').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.rv * (rail.querySelector('li').offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' })));
 
-  /* visit photo settles in once */
-  const ph = $('.visit-ph');
-  if (ph) {
-    if (reduce || !('IntersectionObserver' in window)) ph.classList.add('on');
-    else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ph.classList.add('on'); io.disconnect(); } }), { threshold: .25 }); io.observe(ph); }
+  /* walkthrough reel: plays only while on screen, pausable, no autoplay with reduced motion */
+  const reel = $('[data-reel]');
+  if (reel) {
+    const v = reel.querySelector('video'), btn = $('[data-reel-btn]'), cap = $('[data-reel-cap]');
+    const CAPS = [[0, 'Suite 108, Olde Mill Shopping Center'], [3, 'Down the hallway'], [6, 'Massage rooms'], [12, 'Vichy shower & body scrub'], [15, 'Foot massage lounge']];
+    let wanted = !reduce, shown = '';
+    const label = () => { const p = v.paused; btn.classList.toggle('paused', p); btn.setAttribute('aria-label', p ? 'Play the walkthrough' : 'Pause the walkthrough'); };
+    v.addEventListener('timeupdate', () => {
+      const t = v.currentTime; let txt = CAPS[0][1]; CAPS.forEach(([s, x]) => { if (t >= s) txt = x; });
+      if (txt !== shown) { shown = txt; cap.classList.add('swap'); setTimeout(() => { cap.textContent = txt; cap.classList.remove('swap'); }, reduce ? 0 : 450); }
+    });
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    btn.addEventListener('click', () => { wanted = v.paused; wanted ? v.play().catch(() => {}) : v.pause(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; if (wanted) v.play().catch(() => {}); }
+      else v.pause();
+    }), { threshold: .35 }).observe(reel);
+    label();
   }
 })();
