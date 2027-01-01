@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hockaday Farms · Beef & farm stand · Social Circle, GA</title>
+<meta name="description" content="Family-owned cattle farm in Social Circle, Georgia. USDA-inspected, all-natural beef by the quarter, half or bundle, and an honor-system farm stand in summer. Order online, pick up at the farm.">
+<meta name="theme-color" content="#23402f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#order">Skip to ordering</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Hockaday Farms home">
+    <span class="brand-seal"><img src="img/skull.png" alt="" width="30" height="27"></span>
+    <span class="brand-name">Hockaday Farms</span>
+  </a>
+  <nav class="top-nav" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#planner">Will it fit?</a>
+    <a href="#stand">Farm stand</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart aria-label="Open your order">
+    <span class="cb-l">Your </span>order <span class="cart-count" data-cart-count>0</span>
+  </button>
+</header>
+
+<main>
+  <!-- HERO: his cow + calf, with an order board written like his honor-system sign -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-photo">
+      <img src="img/cow-calf.jpg" alt="A black Angus cow and her calf standing in a Hockaday Farms pasture at golden hour" width="900" height="900">
+      <p class="hero-place">Social Circle, Georgia</p>
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-h">Beef raised in the pasture out back. <span>Order it here, pick it up at the farm.</span></h1>
+      <p class="lede">Hockaday Farms is a family-owned cattle farm. Our beef is all natural, USDA inspected and vacuum sealed. Buy a quarter, a half or a bundle, and pay when you pick it up.</p>
+
+      <div class="board" aria-label="Order board">
+        <span class="zip zip--l" aria-hidden="true"></span><span class="zip zip--r" aria-hidden="true"></span>
+        <p class="board-title">Order board</p>
+        <ul class="board-list">
+          <li><span>Quarter beef</span><em>by hanging weight</em></li>
+          <li><span>Half beef</span><em>by hanging weight</em></li>
+          <li><span>Steak bundle</span><em data-price="steak">$225</em></li>
+          <li><span>Ground beef, 25 lb</span><em data-price="g25">$185</em></li>
+        </ul>
+        <a class="btn btn--ink" href="#order">Start an order</a>
+        <p class="board-note">Limited quantities. Pay with Venmo, Apple Pay, PayPal or cash.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seals as text, not copied badges -->
+  <ul class="seals" aria-label="About our beef">
+    <li><b>USDA</b><span>inspected</span></li>
+    <li><b>All</b><span>natural</span></li>
+    <li><b>Vacuum</b><span>sealed</span></li>
+    <li><b>Georgia</b><span>grown</span></li>
+    <li><b>Farm</b><span>to freezer</span></li>
+  </ul>
+
+  <!-- HOW: a real sequence, so numbers are earned -->
+  <section class="how" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How buying a share of beef works</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <h3>Reserve it here</h3>
+        <p>Pick a quarter, a half or a bundle and choose a pickup week. Your order goes straight to Blake.</p>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <h3>We get it ready</h3>
+        <p>Processed at a USDA-inspected facility, then vacuum sealed so it keeps well in your freezer. Blake texts you when it's ready.</p>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <h3>Pick up and pay</h3>
+        <p>Pick it up at the farm and pay with Venmo, Apple Pay, PayPal or cash. Quarters and halves are priced by hanging weight.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ORDER: the online ordering system -->
+  <section class="order" id="order" aria-labelledby="order-h">
+    <div class="order-head">
+      <h2 id="order-h">Order for pickup</h2>
+      <p>Add what you want, pick a week, and send it. Nothing is charged online.</p>
+    </div>
+    <div class="shop-tabs" role="tablist" aria-label="Shop">
+      <button role="tab" id="tab-beef" aria-controls="shop-beef" aria-selected="true" type="button">Beef</button>
+      <button role="tab" id="tab-stand" aria-controls="shop-stand" aria-selected="false" type="button">Farm stand <small data-stand-badge></small></button>
+    </div>
+    <div class="shop" id="shop-beef" role="tabpanel" aria-labelledby="tab-beef" data-shop="beef"></div>
+    <div class="shop" id="shop-stand" role="tabpanel" aria-labelledby="tab-stand" data-shop="stand" hidden></div>
+    <p class="shop-more">Need something smaller? Smaller packages come and go. <button type="button" class="linkish" data-chat-ask="smaller">Ask what's available</button></p>
+  </section>
+
+  <!-- CENTERPIECE: the freezer planner -->
+  <section class="planner" id="planner" aria-labelledby="planner-h">
+    <div class="planner-copy">
+      <h2 id="planner-h">Will it fit in your freezer?</h2>
+      <p>The first thing people ask about a quarter or a half. Pick a share and tell us how you eat. We'll show roughly how much beef it is, how much freezer it needs, and how long it lasts.</p>
+      <form class="pl-form" data-planner>
+        <fieldset>
+          <legend>Share</legend>
+          <div class="seg" data-pl-share>
+            <label><input type="radio" name="share" value="g25"><span>25 lb ground</span></label>
+            <label><input type="radio" name="share" value="steak"><span>Steak bundle</span></label>
+            <label><input type="radio" name="share" value="quarter" checked><span>Quarter</span></label>
+            <label><input type="radio" name="share" value="half"><span>Half</span></label>
+          </div>
+        </fieldset>
+        <label class="range">People at your table <output data-pl-out="people">4</output>
+          <input type="range" name="people" min="1" max="8" value="4">
+        </label>
+        <label class="range">Beef nights a week <output data-pl-out="nights">3</output>
+          <input type="range" name="nights" min="1" max="7" value="3">
+        </label>
+      </form>
+    </div>
+    <div class="planner-out" aria-live="polite">
+      <div class="freezer" aria-hidden="true">
+        <div class="freezer-lid"></div>
+        <div class="freezer-box"><div class="freezer-fill" data-pl-fill></div><div class="freezer-packs" data-pl-packs></div></div>
+        <span class="freezer-label" data-pl-fz>7 cu ft chest freezer</span>
+      </div>
+      <dl class="pl-stats">
+        <div><dt>Beef to take home</dt><dd data-pl="lbs">about 100 lb</dd></div>
+        <div><dt>Freezer space</dt><dd data-pl="cuft">about 3 cu ft</dd></div>
+        <div><dt>Lasts your family</dt><dd data-pl="months">about 5 months</dd></div>
+      </dl>
+      <p class="pl-verdict" data-pl="verdict"></p>
+      <p class="pl-fine">Estimates only. Every animal is different, so your actual weight will vary. Blake can give you real numbers.</p>
+      <button class="btn btn--ink" type="button" data-pl-add>Add this to my order</button>
+    </div>
+  </section>
+
+  <!-- SEASONAL -->
+  <section class="season" aria-labelledby="season-h">
+    <p class="marker" data-season-tag>This season</p>
+    <h2 id="season-h" data-season-title>Ground beef bundles</h2>
+    <p data-season-body>Stock the freezer with vacuum-packed 1 lb flat packages. 25 lb for $185 or 50 lb for $350.</p>
+    <button class="btn btn--ghost" type="button" data-season-add>Add a bundle</button>
+  </section>
+
+  <!-- FARM STAND -->
+  <section class="stand" id="stand" aria-labelledby="stand-h">
+    <div class="stand-head">
+      <h2 id="stand-h">The honor-system farm stand</h2>
+      <p class="stand-status" data-stand-status></p>
+    </div>
+    <div class="stand-grid">
+      <figure class="stand-sign">
+        <img src="img/honor-sign.jpg" alt="The Hockaday Farms honor-system sign on the back of a farm cart, with baskets of peaches, cantaloupes and watermelons" width="930" height="930" loading="lazy">
+      </figure>
+      <div class="stand-rules">
+        <h3>How it works</h3>
+        <ol>
+          <li>Everything's under the folding tent by the driveway at 26 Social Circle Fairplay Rd.</li>
+          <li>Pick out what you want and empty the basket into a grocery bag. Leave the basket.</li>
+          <li>Put your money in the box on the post. Cash, check or Venmo.</li>
+        </ol>
+        <h3>Prices</h3>
+        <ul class="price-list">
+          <li><span>Per basket: onions, green beans, tomatoes, cucumbers, zucchini, apples, yellow squash, bell peppers, long hot peppers</span><b>$5</b></li>
+          <li><span>Georgia-grown peaches, per basket</span><b>$10</b></li>
+          <li><span>Watermelon, each</span><b>$8</b></li>
+          <li><span>Cantaloupe, each</span><b>$5</b></li>
+          <li><span>Corn, per dozen</span><b>$6</b></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stand-photos" aria-label="Produce from the stand">
+      <li><img src="img/baskets.jpg" alt="Baskets of carrots, onions, okra, banana peppers and sweet potatoes on the grass" width="819" height="819" loading="lazy"></li>
+      <li><img src="img/peaches.jpg" alt="Baskets of Georgia peaches and apples with cantaloupes and watermelons behind" width="819" height="819" loading="lazy"></li>
+      <li><img src="img/corn.jpg" alt="A pile of fresh sweet corn in the husk" width="819" height="819" loading="lazy"></li>
+      <li><img src="img/watermelon.jpg" alt="Watermelons in the bed of a truck" width="819" height="819" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <!-- DOUBTS -->
+  <section class="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">Before you order</h2>
+    <div class="qa">
+      <details>
+        <summary>What does "priced by hanging weight" mean?</summary>
+        <p>Hanging weight is the weight of the carcass after processing begins, before it's cut and packaged. Quarters and halves are priced by that weight, so the final price depends on your animal. Blake will tell you the price per pound and your total before pickup.</p>
+      </details>
+      <details>
+        <summary>How much meat is in a quarter or a half?</summary>
+        <p>It varies from animal to animal. Try the freezer planner above for a rough idea, or ask Blake for the numbers on the current animals.</p>
+      </details>
+      <details>
+        <summary>Is it grass fed?</summary>
+        <p>Our bundles have been 100% grass-fed beef, and grass-fed, grain-finished beef has also been available. Ask which you're getting when you order.</p>
+      </details>
+      <details>
+        <summary>Can I buy less than a quarter?</summary>
+        <p>Yes, when we have it. Bundles and smaller packages depend on what's available, so send us a message and we'll tell you what's in the freezer.</p>
+      </details>
+      <details>
+        <summary>How do pickup and payment work?</summary>
+        <p>Pick up at the farm in Social Circle during the week you choose. Blake confirms the day by text. Pay at pickup with Venmo, Apple Pay, PayPal or cash.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- VISIT: sunset scroll lives here, at the end -->
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="visit-sky" aria-hidden="true"></div>
+    <div class="visit-in">
+      <h2 id="visit-h">Come out to the farm</h2>
+      <address>
+        <a href="https://maps.google.com/maps?q=26+Social+Circle+Fairplay+Rd,+Social+Circle,+GA+30025" target="_blank" rel="noopener">26 Social Circle Fairplay Rd<br>Social Circle, GA 30025</a>
+      </address>
+      <ul class="visit-links">
+        <li><a href="tel:+16789825762">Call Blake · (678) 982-5762</a></li>
+        <li><a href="sms:+16789825762">Text Blake</a></li>
+        <li><a href="mailto:hockadayfarms@yahoo.com">hockadayfarms@yahoo.com</a></li>
+      </ul>
+      <ul class="social">
+        <li><a href="https://www.facebook.com/profile.php?id=100087279771368" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/hockadayfarms" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <img class="visit-field" src="img/pasture.jpg" alt="Rolling green pasture at Hockaday Farms under a cloudy sky" width="810" height="1081" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="img/logo-white.png" alt="Hockaday Farms, all natural, locally grown, Social Circle, Georgia" width="700" height="509" loading="lazy">
+  <p>© <span data-year></span> Hockaday Farms · Family owned in Social Circle, Georgia</p>
+</footer>
+
+<!-- Phone dock -->
+<nav class="dock" aria-label="Quick actions">
+  <a href="tel:+16789825762">Call</a>
+  <a href="sms:+16789825762">Text</a>
+  <button type="button" data-open-cart>Order <span class="cart-count" data-cart-count>0</span></button>
+</nav>
+
+<!-- Cart + checkout sheet -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="cart" data-cart aria-labelledby="cart-h" aria-hidden="true" tabindex="-1">
+  <div class="cart-top">
+    <h2 id="cart-h">Your order</h2>
+    <button type="button" class="x" data-close-cart aria-label="Close">×</button>
+  </div>
+  <div class="cart-body" data-cart-body></div>
+</aside>
+
+<!-- Mailbox chat -->
+<div class="mail" data-mail>
+  <button class="mailbox" type="button" data-mail-toggle aria-expanded="false" aria-controls="mail-panel" aria-label="Ask the farm a question">
+    <svg viewBox="0 0 64 48" aria-hidden="true"><path class="mb-body" d="M8 20a14 14 0 0 1 28 0v22H8z"/><path class="mb-door" d="M8 20a14 14 0 0 1 28 0v22H8z"/><path class="mb-side" d="M22 6h26a14 14 0 0 1 14 14v22H36V20A14 14 0 0 0 22 6z"/><rect class="mb-post" x="30" y="42" width="6" height="6"/><g class="mb-flag"><rect x="46" y="12" width="3" height="20" rx="1"/><rect x="46" y="12" width="12" height="7" rx="1"/></g></svg>
+    <span class="mail-label">Ask the farm</span>
+  </button>
+  <section class="mail-panel" id="mail-panel" data-mail-panel aria-label="Ask the farm" hidden>
+    <header class="mp-head">
+      <p><b>Ask the farm</b><span>Answers from what's on this page. For anything else, text Blake.</span></p>
+      <button type="button" class="x" data-mail-toggle aria-label="Close">×</button>
+    </header>
+    <div class="mp-log" data-mail-log role="log" aria-live="polite"></div>
+    <div class="mp-chips" data-mail-chips></div>
+    <form class="mp-form" data-mail-form>
+      <input name="q" autocomplete="off" placeholder="Ask about beef, pickup, prices…" aria-label="Your question">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
